@@ -57,6 +57,3 @@ Registering a code tells ECCE where an already supported code is. Adding a new c
 	\item the job script's part for the code, how it is started and with which files.
 \end{enumerate}
 ORCA, MOPAC and the newer codes were added this way, and the problems met on the way are kept in ECCE's developer notes as a checklist for the next one. In practice the parser is most of the work, because a code's output changes between versions, and the parser has to be tested against real outputs of the versions people use. New codes are added when a course or a research project needs them, and the place to ask for one is ECCE's issue tracker.
-
-\section{Coupling with other codes}
-The coupling of Chapter~\ref{ch:coupling} depends on every code in the chain being registered on the machine where it runs, which need not be the same for all of them: xTB on \texttt{localhost} and ORCA on a cluster is a common pair. A calculation made with \menu{New from This} in another code is launched on whatever machine that code is registered on, so a chain can cross machines without any extra setup.

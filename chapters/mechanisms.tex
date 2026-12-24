@@ -80,6 +80,3 @@ To compute a reaction of your own the same way:
 	\item Compare the energies in the Energy Calculator, and for Gibbs energies at a chosen temperature make sure every structure has frequencies.
 \end{enumerate}
 If the search does not find the right saddle point, the \menu{Runtype Details} of the transition-state search can start it along a chosen mode, or along the mode that moves a given bond, angle or torsion.
-
-\section{Coupling with other codes}
-ECCE-QM is limited to molecules of a few tens of atoms. For a larger system, the same chain is run with ORCA or Gaussian, and a common shortcut is to locate the transition state with a cheaper method, such as xTB, and refine it with density functional theory. For reactions in solution, an implicit solvent changes the barriers substantially, and Chapter~\ref{ch:reaction-rates} turns activation Gibbs energies into rate constants.

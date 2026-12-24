@@ -52,6 +52,3 @@ The second system is the fibril of five A$\beta$(17--42) chains in the PDB entry
 \XXX[run on Kebnekaise: wall time of the pull and of the windows; PMF with its plateau; binding free energy; figures]
 
 The binding free energy is read as the depth of the deepest minimum below the plateau at large distance, and only if the PMF has levelled off there. If it is still rising where the sampling stops, the chain has not yet been pulled far enough, and the pull has to be repeated in a longer box. Note that the shortest distance GROMACS measures is through the periodic box, so a pull cannot go beyond half the box length, which is why the box is long in the direction of the pull and the fibril sits near one end.
-
-\section{Coupling with other codes}
-The free energy from umbrella sampling is what docking (Chapter~\ref{ch:docking}) can only estimate, and the two are often used together: docking proposes a pose, and umbrella sampling measures how strongly it binds. The windows are independent jobs, so they are the natural part of the workflow to send to a cluster, while the preparation and the analysis stay on the desktop.

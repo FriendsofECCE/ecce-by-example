@@ -205,12 +205,6 @@ STUB = r"""\chapter{%(title)s}%(mark)s
 
 \section{Results}
 
-\section{Coupling with other codes}
-%% What feeds this calculation (a cheaper screen, a structure from another code)
-%% and what it feeds (refinement, a property from the code best at it); which
-%% hand-off is made (usually by hand: a new calculation from this one's
-%% structure or orbitals in another code); a workflow only where it pays.
-
 """
 def main():
     os.makedirs(os.path.join(HERE, "chapters"), exist_ok=True)

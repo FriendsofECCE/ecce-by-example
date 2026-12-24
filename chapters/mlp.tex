@@ -49,6 +49,3 @@ With the relaxed cell, select \texttt{si-mace} and choose \menu{New from This > 
 \section{Vibrations and dynamics}
 \index{Molecular dynamics!MACE}
 The same calculation with the run type \menu{Vibration} gives harmonic frequencies by finite differences, and \menu{Molecular Dynamics} runs NVT dynamics with a Bussi thermostat, or NVE, with ECCE's own integrator, for times far beyond what DFT dynamics can reach. Both inherit the model's accuracy: they are good for structures close to its training data, and a sign of trouble is a structure that drifts into arrangements no crystal database contains.
-
-\section{Coupling with other codes}
-MACE is a step in a chain rather than an end point: it screens or pre-relaxes for Quantum ESPRESSO and CP2K (Chapters~\ref{ch:qe-settings} and \ref{ch:cp2k}), and its relaxed cells give quick diffraction patterns (Chapter~\ref{ch:diffraction}). In a workflow, an MLP step passes its final structure and cell to the next step like any other code.

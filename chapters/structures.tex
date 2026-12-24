@@ -54,6 +54,3 @@ A calculation that ran outside ECCE can be brought in whole: \menu{File > Import
 \section{Before a calculation}
 \index{Charge}\index{Multiplicity}
 Three checks save most failed first runs. Hydrogens: structures from crystal files and the PDB often have none, and a calculation on a molecule without its hydrogens is a calculation on a radical. A clean geometry: atoms placed by hand are far from any minimum, and \menu{Build > Clean} gives the optimiser a reasonable start. Charge and multiplicity: the Calculation Editor shows the formula, the number of electrons, the charge and the multiplicity of the structure, and an odd number of electrons with a singlet multiplicity is the commonest setup error of all.
-
-\section{Coupling with other codes}
-A structure is the thing that passes between codes. Once one calculation is finished, its final structure goes on with \menu{New from This} (Chapter~\ref{ch:organizer}), so the structure is built only once, at the start of a chain. To combine parts of two calculations, for example a cluster from one and a counter-ion from another, \menu{Edit > Take Coordinates From...} copies the coordinates of chosen atoms from a calculation with the same atoms in the same order, optionally after aligning the two.

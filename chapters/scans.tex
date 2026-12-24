@@ -63,8 +63,3 @@ The frequency calculation at the 100° structure finds exactly one imaginary fre
 The optimisation started from the 30° point of the scan, now with the torsion free, ends at 32.8°, \SI{14.2}{kJ/mol} above s-trans, and its lowest frequency, \SI{163}{cm^{-1}}, is real. The gauche form is therefore a true minimum, and the planar s-cis structure is the small barrier between the two mirror-image gauche forms.
 
 Since the s-cis side lies about \SI{14}{kJ/mol} above s-trans, only a small fraction of butadiene is s-cis at room temperature, but a barrier of \SI{30}{kJ/mol} is crossed many millions of times per second, so the two forms are in fast equilibrium and the s-cis form is always at hand to react.
-
-\section{Coupling with other codes}
-A torsional scan at the DFT level is cheap for butadiene but grows quickly with the size of the molecule and the number of rotatable bonds. For a larger molecule, a conformer search with CREST (Chapter~\ref{ch:crest}) finds the low-lying conformers first, and a scan in ORCA then describes the barrier between the two that matter. The optimised structures can also start a calculation in another code with \menu{New from This > Continue in Another Code...}, for example to look at the orbitals of the s-trans and gauche forms (Chapter~\ref{ch:density-views}).
-
-The calculations of this chapter are kept in the book's repository under \bookpath{calculations/scans}.

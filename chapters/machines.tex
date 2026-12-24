@@ -67,6 +67,3 @@ A calculation that has been set up in the Calculation Editor is started from the
 	\item[Killed] the job was cancelled, with \menu{Run Mgmt > Terminate}.
 \end{description}
 A few further states (\emph{Running?}, \emph{Waiting for Login}, \emph{Monitor Error}, \emph{System Error}) say that ECCE lost track of a job and why; they matter mostly on clusters and are explained in Chapter~\ref{ch:hpc}. Note that closing ECCE does not stop a job: the job runs on, its calculation shows \emph{Waiting for Login}, and ECCE takes it up again the next time it starts, or at once with \menu{Run Mgmt > Reconnect Selected...}.
-
-\section{Coupling with other codes}
-Everything else in this book uses the machine set up here. Once two or three codes are registered on \texttt{localhost}, the coupling of Chapter~\ref{ch:coupling} works without further setup, for example an xTB optimisation handed to ORCA with \menu{New from This}, and the same calculations can later be moved to a cluster simply by choosing another machine in the Launcher.

@@ -62,6 +62,3 @@ A GROMACS study (Chapter~\ref{ch:protein-md} and the help's GROMACS tutorial) bu
 \end{enumerate}
 Note that 100~ps is far too short for a converged diffusion coefficient: the shipped run is 5~ns long, and a diffusion coefficient needs a fit over a range of lag times many times longer than the free flight, with many time origins along the trajectory.
 \XXX[run: confirm the example path in an installed ECCE and that the stored files run as described]
-
-\section{Coupling with other codes}
-A snapshot of a liquid is a starting point for quantum chemical calculations of a molecule in its solvent shell: the box is periodic, so \menu{Build > Cut Cluster...} can cut the molecule out with its neighbours, and the cluster goes to a molecular code with \menu{New from This}. The reverse direction, charges and parameters from quantum chemistry for a molecule that the force field does not cover, is not yet done in ECCE (ECCE \#730). Coarse-grained models extend the same analyses to much longer times and larger systems.
