@@ -15,7 +15,7 @@ The voltage of a battery is determined by the energy released when an ion and an
 Nothing beyond ECCE. The calculations are carried out with ECCE-PW, and the crystal structures are taken from the Crystallography Open Database, which requires a network connection.
 
 \section{Intercalation}
-Titanium disulfide consists of layers in which each titanium atom is surrounded by six sulfur atoms. The layers are held together by weak dispersion forces, and lithium ions can enter the space between them without breaking any bonds in the layers. This process is called intercalation. During discharge, lithium metal at the anode is oxidised, the lithium ions move through the electrolyte into the cathode, and the electrons reach the cathode through the external circuit. The overall reaction is
+Titanium disulfide consists of layers in which each titanium atom is surrounded by six sulfur atoms. The layers are held together by weak dispersion forces, and lithium ions can enter the space between them without breaking any bonds in the layers. This process is called intercalation. The structures with and without lithium are shown in Figure~\ref{fig:battery-structures}. During discharge, lithium metal at the anode is oxidised, the lithium ions move through the electrolyte into the cathode, and the electrons reach the cathode through the external circuit. The overall reaction is
 \begin{equation*}
 	\ce{Li + TiS2 -> LiTiS2}
 \end{equation*}
@@ -23,6 +23,12 @@ One electron is transferred for each lithium atom, and the average voltage is th
 \begin{equation*}
 	V = \frac{E(\ce{TiS2}) + E(\ce{Li}) - E(\ce{LiTiS2})}{e}.
 \end{equation*}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{battery-voltage/structures.png}
+	\caption{The structures of \chem{TiS2} (left) and \chem{LiTiS2} (right), seen along the layers and drawn at the same scale. Titanium is blue, with the octahedron of sulfur atoms (yellow) around it, and lithium is red. The lithium ions occupy sites between the layers, and the distance between the layers increases from 5.70 to 6.19~Å. At the edges of the piece shown, some sulfur atoms are omitted.}
+	\label{fig:battery-structures}
+\end{figure}
 With energies in electronvolts, the voltage in volts is numerically equal to the reaction energy with the opposite sign. The expression uses total energies in place of Gibbs energies. For reactions between solids the difference is small, since the contributions of entropy and volume are small.
 
 \section{Procedure}
