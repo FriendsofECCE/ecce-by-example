@@ -30,12 +30,17 @@ A crystal with few atoms in its asymmetric unit is quickest to build directly. C
 \index{CIF import}
 \begin{enumerate}
 	\item Download the CIF of the crystal, for example $\alpha$-quartz from the Crystallography Open Database.
-	\item Make a calculation for the code you intend to use (Quantum ESPRESSO, CP2K, MACE), open the Builder on it, choose \menu{File > Add Structure from File...}, select \menu{Local Filesystem}, and open the file.
-	\item ECCE builds the whole unit cell from the atoms and symmetry operations in the file, or from the space-group name if the file lists no operations, and draws the cell.
-	\item Read the Builder's message area. It warns about partly occupied sites (of a site shared by several species, the one with the highest occupancy is kept), about a structure without hydrogen atoms, and about a file with more than one data block, of which only the first is read.
+	\item Make a new, empty calculation for the code you intend to use (Quantum ESPRESSO, CP2K, MACE), open the Builder on it, choose \menu{File > Add Structure from File...}, select \menu{Local Filesystem}, and open the file.
+	\item ECCE builds the whole unit cell from the atoms and symmetry operations in the file, or from the space-group name if the file lists no operations, and draws the cell. Rounded positions such as 0.6667 are set to the exact fraction. For $\alpha$-quartz the cell contains nine atoms, three silicon and six oxygen (Figure~\ref{fig:cryst-quartz}).
+	\item Read the Builder's message area. It warns about partly occupied sites (of a site shared by several species, the one with the highest occupancy is kept), about a structure without hydrogen atoms, and about a file with more than one data block, of which only the first is read. The message about hydrogen does not apply to quartz.
 	\item Save.
 \end{enumerate}
-\XXX[run: quartz from COD as the worked example; atom count and cell after import; figure]
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{crystals/quartz-cell.png}
+	\caption{The unit cell of $\alpha$-quartz, seen along $c$ (left) and from the side (right). The cell is hexagonal with $a = b = 4.913$~\AA, $c = 5.405$~\AA\ and $\gamma = 120$°. In the crystal every silicon atom (beige) is bonded to four oxygen atoms (red), and every oxygen atom to two silicon atoms. The drawing shows only the bonds within one cell. The structure is the example \texttt{qe-quartz} under \menu{General Chemistry > Diffraction}.}
+	\label{fig:cryst-quartz}
+\end{figure}
 
 The warnings matter. X-ray structures often lack hydrogens, which then have to be added before any calculation, and a disordered site in the file describes an average over many unit cells that no single periodic model can reproduce, so the highest-occupancy choice is a starting point to be thought about, not a result. \menu{File > Save As...} with the type \emph{CIF, P1} writes the cell and every atom without symmetry, which reads back as the same structure and is the form most other programs accept.
 

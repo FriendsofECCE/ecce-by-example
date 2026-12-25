@@ -26,11 +26,16 @@ A crystal scatters X-rays only in the directions where waves from successive pla
 \index{Powder pattern}\index{K-alpha doublet}
 \begin{enumerate}
 	\item In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Diffraction}. Open \texttt{qe-nacl\_powder} in the Builder.
-	\item Choose \menu{Properties > Diffraction and scattering > Diffraction}. The pane opens with the \menu{Powder} view and calculates the pattern at once: intensity against $2\theta$ for Cu radiation, with each peak labelled by its $hkl$ and a peak list below.
-	\item Move the pointer over a peak to read its $2\theta$, $d$ and $hkl$. Note that for a Cu, Mo or Co source every reflection is drawn twice, at the K$\alpha_1$ and K$\alpha_2$ wavelengths with K$\alpha_2$ at half the intensity; the two are hardly separated at low angle and resolved at high angle, as in a real diffractometer. Untick \menu{K-alpha1/K-alpha2 doublet} under \menu{Options...} for single lines.
+	\item Choose \menu{Properties > Diffraction and scattering > Diffraction}. The pane opens with the \menu{Powder} view and calculates the pattern at once: intensity against $2\theta$ for Cu radiation, with the stronger peaks labelled by their $hkl$ (Figure~\ref{fig:diff-powder}). The list of all reflections is under \menu{Options}.
+	\item Move the pointer over a peak to read its $2\theta$, $d$ and $hkl$. Note that for a Cu, Mo or Co source every reflection is drawn twice, at the K$\alpha_1$ and K$\alpha_2$ wavelengths with K$\alpha_2$ at half the intensity; the two are hardly separated at low angle and resolved at high angle, as in a real diffractometer. To see the two lines apart, open \menu{Options} and enter 100 in \menu{2$\theta$ from (°)} and 125 in \menu{2$\theta$ to (°)}. Untick \menu{K$\alpha$1/K$\alpha$2 doublet} for single lines.
 	\item To compare with a measurement, choose \menu{Experimental...} and open a measured pattern (two columns of $2\theta$ and intensity, or a PANalytical \texttt{.xrdml} or Bruker \texttt{.brml} file). It is drawn under the calculated one, scaled to the same height. Choose the \menu{Source} the measurement was made with, or the peaks will not line up.
 \end{enumerate}
-\XXX[figures: NaCl powder pattern with labels; the doublet at high angle]
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{diffraction/nacl-powder.png}
+	\caption{The powder pattern of \ce{NaCl}, calculated for Cu~K$\alpha$ radiation from 5 to 90° (top) and from 100 to 125° (bottom). Each reflection gives two lines, one for K$\alpha_1$ and one for K$\alpha_2$ with half the intensity. The two lines of the 200 reflection at 31.7° coincide, whereas those of the 620 reflection at 119.5° are 0.5° apart. The reflections with odd indices, such as 111 and 531, are weak. Each part is scaled to its own strongest reflection.}
+	\label{fig:diff-powder}
+\end{figure}
 
 For NaCl, a face-centred cubic lattice, only reflections with $h$, $k$ and $l$ all even or all odd appear, which is the systematic absence of the lattice type; among those, the all-even ones are strong, since sodium and chloride scatter in phase for them, and the all-odd ones weak, since the two ions scatter in antiphase and their contributions partly cancel.
 
@@ -38,22 +43,27 @@ For NaCl, a face-centred cubic lattice, only reflections with $h$, $k$ and $l$ a
 \index{Single crystal}\index{Precession photograph}
 \begin{enumerate}
 	\item Open \texttt{qe-nacl\_bragg} and \texttt{qe-kcl} in turn, and in the Diffraction pane choose the view \menu{Single crystal}. It draws a reciprocal-lattice layer as a precession photograph, each reflection a spot whose darkness grows with its intensity.
-	\item Under \menu{Options...}, choose the layer $hk1$ for both crystals.
+	\item Under \menu{Options}, keep \menu{Zone} at \menu{hk(l): l is the layer} and set \menu{Layer number} to 1, for both crystals. This is the layer $hk1$, shown in Figure~\ref{fig:diff-hk1}.
 \end{enumerate}
-The $hk1$ layer of a rock-salt crystal holds only all-odd reflections, the ones where cation and anion scatter in antiphase. In NaCl the two ions have different numbers of electrons (10 for \ce{Na+}, 18 for \ce{Cl-}), the cancellation is incomplete, and the spots are weak but visible, with relative intensities near 4.5 on a scale where the strongest reflection of the crystal is 100. In KCl the two ions have the same number of electrons, 18 each, their form factors are nearly equal, and the cancellation is almost complete: the relative intensities fall to about 0.3 and the photograph is nearly blank. To an X-ray pattern KCl therefore looks like a simple cubic lattice of half the cell length. W.~L.~Bragg used exactly this comparison in 1913: KCl's pattern read as a simple cubic arrangement of equal scatterers, NaCl's showed the extra, weaker reflections, and together they fixed the rock-salt structure. Because the darkness of every photograph is scaled to the strongest reflection of its own crystal, layers of different crystals can be compared directly in this way.
-\XXX[figures: hk1 of NaCl and of KCl side by side]
+The $hk1$ layer of a rock-salt crystal holds only all-odd reflections, the ones where cation and anion scatter in antiphase. In NaCl the two ions have different numbers of electrons (10 for \ce{Na+}, 18 for \ce{Cl-}), the cancellation is incomplete, and the spots are weak but visible, with relative intensities up to 4.5 on a scale where the strongest reflection of the crystal is 100. In KCl the two ions have the same number of electrons, 18 each, their form factors are nearly equal, and the cancellation is almost complete: the relative intensities are at most 0.3 and the photograph is nearly blank. To an X-ray pattern KCl therefore looks like a simple cubic lattice of half the cell length. W.~L.~Bragg used exactly this comparison in 1913: KCl's pattern read as a simple cubic arrangement of equal scatterers, NaCl's showed the extra, weaker reflections, and together they fixed the rock-salt structure. Because the darkness of every photograph is scaled to the strongest reflection of its own crystal, layers of different crystals can be compared directly in this way.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{diffraction/hk1-nacl-kcl.png}
+	\caption{The $hk1$ layer of the reciprocal lattice of \ce{NaCl} (left) and \ce{KCl} (right), drawn as precession photographs at the same scale. The darkness of a spot increases with its intensity relative to the strongest reflection of the same crystal. The four 111 reflections nearest the centre have the relative intensity 4.5 in \ce{NaCl} and 0.3 in \ce{KCl}. The spots of \ce{KCl} lie closer together because its unit cell is larger.}
+	\label{fig:diff-hk1}
+\end{figure}
 
 \section{A rotation photograph}
 \index{Detector frame}\index{Rotation method}
-The \menu{Detector frame} view shows what a rotation camera records: the crystal turns about the vertical axis through the \menu{Oscillation} range, starting at \menu{Start angle phi}, and a reflection is recorded when its reciprocal-lattice point crosses the Ewald sphere during the turn. Only the reflections that cross in that range appear, so a small oscillation of a small cell can hold very few spots; set the oscillation to 180° for a full picture, tick \menu{Label spots (hkl)} to name them, and untick \menu{Noise} for a clean frame without the simulated film grain. The pointer reports the $hkl$, $d$ and $2\theta$ of the nearest spot.
+The \menu{Detector frame} view shows what a rotation camera records: the crystal turns about the vertical axis through the \menu{Oscillation (°)} range, starting at \menu{Start angle $\varphi$ (°)}, and a reflection is recorded when its reciprocal-lattice point crosses the Ewald sphere during the turn. Only the reflections that cross in that range appear, so a small oscillation of a small cell can hold very few spots; set the oscillation to 180° for a full picture, tick \menu{Label spots (hkl)} to name them, and untick \menu{Noise} for a clean frame without the simulated film grain. The pointer reports the $hkl$, $d$ and $2\theta$ of the nearest spot.
 
 \section{Fibres and molecules}
 \index{Fibre diffraction}\index{Debye scattering}
-The \menu{Fibre} view is the pattern of molecules aligned along one axis and rotated at random about it, as in a drawn fibre. Open \texttt{xtb-b\_dna} and choose \menu{Fibre}: the pattern shows the layer lines of the helix and the cross that a helix makes, which is the pattern of Photograph~51 and the subject of Chapter~\ref{ch:t-photograph-51}; \texttt{xtb-alpha\_helix} gives the corresponding pattern of a protein helix. The \menu{Molecule (Debye scattering)} view, finally, averages over all orientations of a molecule or a cluster, which is what a gas or a disordered sample gives, and works for any structure, periodic or not.
+The \menu{Fibre} view is the pattern of molecules aligned along one axis and rotated at random about it, as in a drawn fibre. Open \texttt{xtb-b\_dna} and choose \menu{Fibre}: the pattern shows the layer lines of the helix and the cross that a helix makes, which is the pattern of Photograph~51 and the subject of Chapter~\ref{ch:t-photograph-51}; \texttt{xtb-alpha\_helix} gives the corresponding pattern of a protein helix. The \menu{Debye} view averages over all orientations of a molecule or a cluster, which is what a gas or a disordered sample gives, and works for any structure, periodic or not.
 
 \section{Conclusions}
 \begin{itemize}
-	\item Sodium chloride has weak extra reflections between the strong ones, ca 4.5 on a scale of 100.
-	\item In potassium chloride the same reflections all but vanish, ca 0.3, because K$^+$ and Cl$^-$ have 18 electrons each and scatter X-rays almost alike.
-	\item Potassium chloride therefore looks like a simple cubic crystal of half the cell. This is what puzzled and then helped the Braggs in 1913.
+	\item Sodium chloride has weak extra reflections between the strong ones, with relative intensities up to 4.5 on a scale of 100.
+	\item In potassium chloride the relative intensities of the same reflections are at most 0.3, because K$^+$ and Cl$^-$ have 18 electrons each and scatter X-rays almost alike.
+	\item Potassium chloride therefore looks like a simple cubic crystal of half the cell. The comparison of the two patterns led Bragg to both structures in 1913.
 \end{itemize}
