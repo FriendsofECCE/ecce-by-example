@@ -312,6 +312,10 @@ def check():
     missing = sorted(pages - cover)
     print("help pages: %d, covered: %d" % (len(pages), len(pages & cover)))
     for m in missing: print("not covered:", m)
+    for f in sorted(os.listdir(os.path.join(HERE, "chapters"))):   # where a chapter's calculations run
+        t = open(os.path.join(HERE, "chapters", f)).read() if f.endswith(".tex") else ""
+        if len(t.split()) > 600 and "\\checkedwith" in t and "\\runson{" not in t:
+            print("no \\runson (laptop or cluster, how long):", f)
     return 1 if (missing or version_check()) else 0
 if __name__ == "__main__":
     sys.exit(check() if sys.argv[1:] == ["check"] else main())

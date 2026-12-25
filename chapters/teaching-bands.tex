@@ -4,6 +4,7 @@
 \index{Band structure}
 \index{Metals}\index{Semiconductors}\index{Insulators}
 \eccexample{Examples > General Chemistry > Metals, semiconductors and insulators}
+\runson{any laptop}{20~seconds to a minute for each crystal}
 \checkedwith{9.8.0-dev}{8bfd45c2e}
 \helppage{ecce-pw}
 \helppage{band-structure}
@@ -23,13 +24,15 @@ The electrons fill the bands from below, two to each orbital. What matters is wh
 The finished calculations come with ECCE: in the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Metals, semiconductors and insulators}. To make silicon from the beginning:
 \begin{enumerate}
 	\item In the Organizer, select a project and choose \menu{File > New > ECCE-PW Calculation...}.
-	\item In the \menu{Builder}, place one Si atom at 0, 0, 0 and one at 1.920, 1.109, 0.784~Å. In \menu{Tools > Periodic Builder}, choose \menu{Create Lattice} and give 3.84~Å for all three edges and 60° for all three angles. Save.
+	\item Open the \menu{Builder}, choose \menu{Tools > Add from SMILES...} and type \texttt{[Si].[Si]}. This gives two silicon atoms; where they are doesn't matter yet.
+	\item Choose \menu{Tools > Periodic Builder} and press \menu{Create Lattice}. Set \menu{Cell Type} to \menu{Lattice}, and type 3.84 for \menu{a}, \menu{b} and \menu{c} and 60 for \menu{alpha}, \menu{beta} and \menu{gamma}.
+	\item Open the \menu{Atom Table} (a bar on the \menu{Structure} tab). With a lattice present, it has the columns \menu{x/a}, \menu{y/b} and \menu{z/c}, the position as a fraction of the cell. Type there 0, 0, 0 for the first atom and 0.25, 0.25, 0.25 for the second. Save.
 	\item In the \menu{Editor}, open \menu{Run Type Details}. Tick \menu{Bands along a path} and \menu{Density of states}, and leave the path empty: ECCE knows the one that suits this lattice.
 	\item Launch, and open \menu{Properties > Band Structure} when the job has finished.
 \end{enumerate}
 The cell holds two atoms, the smallest piece from which the whole crystal can be built. The cube of eight atoms known from textbooks describes the same crystal, but its bands come out folded on top of each other and can't be read.
 
-Aluminium has one atom in the cell, at 0, 0, 0, edges of 2.864~Å and the same angles. Since it is a metal, choose \menu{Smearing (metal)} under \menu{Occupations} in \menu{Theory Details}. Otherwise the program would have to fill the same number of bands everywhere, which is just what a metal doesn't do.
+The numbers come from the cube: its edge is 5.43~Å for silicon, and the small cell has edges of $5.43/\sqrt{2} = 3.84$~Å. Aluminium has one atom in the small cell, so type \texttt{[Al]}, and its edges are $4.05/\sqrt{2} = 2.864$~Å with the same angles; the atom can stay where it is. Since it is a metal, choose \menu{Smearing (metal)} under \menu{Occupations} in \menu{Theory Details}. Otherwise the program would have to fill the same number of bands everywhere, which is just what a metal doesn't do.
 
 \section{Reading the bands}
 \begin{figure}[htbp]

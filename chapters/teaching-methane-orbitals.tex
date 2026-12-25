@@ -1,3 +1,80 @@
-\chapter{Methane: canonical and localised orbitals}
+\chapter{Methane: two bands, four equal bonds}
 \label{ch:t-methane-orbitals}
-\XXX[to be written: one orbital at -25 eV and three at -14 eV, and four equal localised bonds from the same density]
+\index{Methane}
+\index{Molecular orbitals}
+\index{Localised orbitals}
+\index{Hybridisation}
+\index{Photoelectron spectroscopy}
+\runson{any laptop}{well under a minute}
+\checkedwith{9.8.0-dev}{8bfd45c2e}
+\helppage{localised-orbitals}
+\helppage{mo-diagram}
+
+Every introductory course draws methane with four equal bonds, each made of an sp$^3$ hybrid on carbon and the 1s orbital of a hydrogen. The drawing is right: the four bonds have the same length and the same strength. It also suggests that the eight valence electrons are held equally tightly, and that is wrong. When light knocks electrons out of methane, they come out at two energies, 14.5 and 23.0~eV~\cite{goethe1991}. One pair of electrons is held much more tightly than the other three.
+
+This chapter shows both sides with one calculation: the orbitals that explain the two energies, and the same electrons drawn as four equal bonds. The pictures are meant for the lesson in which a student asks how both can be true.
+
+\section*{This requires}
+Nothing beyond ECCE. The calculation is done by ECCE-QM on the computer at hand, in well under a minute.
+
+\section{The calculation}
+\begin{enumerate}
+	\item In the Organizer, select a project and choose \menu{File > New > ECCE-QM Calculation...}.
+	\item Open the \menu{Builder}, choose \menu{Tools > Add from SMILES...} and type \texttt{C}. The hydrogens are added by themselves. Save and close the Builder.
+	\item In the \menu{Editor}, choose the run type \menu{Geometry}, the functional B3LYP and the basis set 6-31G*, and launch.
+	\item When the job has finished, open it in the \menu{Builder} and choose \menu{Properties > MOs}. The table lists the orbitals with their energies. Click a row to draw it.
+\end{enumerate}
+
+\section{The orbitals: one and three}
+Methane has four filled valence orbitals. One lies at $-18.7$~eV and three lie together at $-10.5$~eV.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tabular}{@{}cccc@{}}
+		\includegraphics[width=0.23\textwidth]{teaching-methane/a1.png} &
+		\includegraphics[width=0.23\textwidth]{teaching-methane/t2-1.png} &
+		\includegraphics[width=0.23\textwidth]{teaching-methane/t2-2.png} &
+		\includegraphics[width=0.23\textwidth]{teaching-methane/t2-3.png}\\
+		$-18.7$~eV & $-10.5$~eV & $-10.5$~eV & $-10.5$~eV
+	\end{tabular}
+	\caption{The four filled valence orbitals of methane, seen from the same direction. Green and red are the two signs of the orbital. In all four, every hydrogen lies inside a lobe that also reaches the carbon, so every one of them holds all four hydrogens.}
+	\label{fig:methane-mos}
+\end{figure}
+
+Figure~\ref{fig:methane-mos} shows where the difference comes from. The lowest orbital is built on the 2s orbital of carbon. It has one sign everywhere, and all four hydrogens share it. The other three are built on the three 2p orbitals of carbon. A p orbital has a positive and a negative half with a plane between them, where no electron is found. Two of the hydrogens are in the one half and two in the other. The three orbitals are the same shape turned in three directions, and that is why they have the same energy.
+
+Since carbon has one 2s orbital, which lies low, and three 2p orbitals, which lie higher, there is one tightly held pair and there are three looser ones. The number of bands in the spectrum is the number of kinds of orbitals on carbon, not the number of bonds.
+
+\menu{Properties > MO Diagram} draws the same as energy levels (Figure~\ref{fig:methane-diagram}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.62\textwidth]{teaching-methane/diagram.png}
+	\caption{ECCE's diagram of the orbitals of methane. On the left is a simple model that shows which orbitals of carbon and of the four hydrogens combine; on the right are the energies of the calculation. The point to take from it is on the right: one filled level at $-18.69$~eV and three at $-10.49$~eV.}
+	\label{fig:methane-diagram}
+\end{figure}
+
+The two levels are 8.2~eV apart. The two measured energies are 8.5~eV apart. The levels themselves are not the energies at which the electrons come out, since the electrons that stay behind rearrange when one leaves, so it is the distance that can be compared and not the values.
+
+\section{The same electrons as four bonds}
+\begin{enumerate}
+	\item In the \menu{MOs} panel, change the box under the table from \menu{MO} to \menu{Localised MO}.
+	\item Click one of the rows named \texttt{sigma}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tabular}{@{}cc@{}}
+		\includegraphics[width=0.3\textwidth]{teaching-methane/bond-1.png} &
+		\includegraphics[width=0.3\textwidth]{teaching-methane/bond-2.png}
+	\end{tabular}
+	\caption{Two of the four bonds, from the same calculation. Each orbital belongs to one hydrogen, which is inside the large lobe, and is the hybrid of the textbook: a large lobe towards the hydrogen and a small one behind the carbon. The other two look the same.}
+	\label{fig:methane-bonds}
+\end{figure}
+
+Now the table lists four orbitals with the same energy, one for each bond, and ECCE gives the hybrid of the carbon as sp$^{3.4}$, close to the sp$^3$ of the textbook. Nothing has been calculated again. The four orbitals have been added and subtracted so that each new one covers one bond, and what the electrons do together, the density of the molecule and its energy, has not changed at all.
+
+It works in the other direction too, and this is the answer to the student's question. The four bonds are equal, but they are not independent, because they meet at the carbon. Adding all four with the same sign gives the lowest orbital in Figure~\ref{fig:methane-mos}. Adding two and subtracting two can be done in three ways, and gives the other three. An electron that is knocked out doesn't come from one bond but from all of them at once, in one of these combinations, and there are two kinds of them.
+
+\section{Which picture to use}
+Both describe the same molecule. The four bonds are the picture for shape, bond lengths and reactions, where one bond breaks and the others stay. The one and three are the picture for anything that takes a single electron out of the molecule or lifts it to another level: photoelectron spectra, ionisation and the absorption of light. The sp$^3$ hybrid is thus not wrong. It answers one of the two questions, and the wrong number of bands is what comes out when it is asked the other.

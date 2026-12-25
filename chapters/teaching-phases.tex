@@ -4,6 +4,7 @@
 \index{Argon}
 \index{Gases}\index{Liquids}\index{Solids}
 \eccexample{Examples > General Chemistry > Gases, liquids and solids}
+\runson{any laptop}{5 to 10~seconds for each run}
 \checkedwith{9.8.0-dev}{8bfd45c2e}
 \helppage{ecce-md}
 \helppage{md-analysis}
@@ -44,7 +45,14 @@ To make the gas or the liquid from the beginning:
 	\item In \menu{Run Type Details}, set \menu{Temperature} to 300~K for the gas, or 90~K for the liquid, and \menu{Steps} to 200\,000 or 80\,000. Set \menu{Equilibration steps} to a quarter of that. During the equilibration the atoms forget the regular pattern they were placed in, and it is left out of all averages.
 	\item Launch.
 \end{enumerate}
-The solid starts from a crystal instead: one argon atom in the \menu{Periodic Builder}, with 5.33~Å for all three edges, the space group \texttt{Fm-3m}, and then \menu{Replicate} to $4 \times 4 \times 4$ cells. The number of copies and the density are then ignored, since the crystal already has its box.
+The solid starts from a crystal instead:
+\begin{enumerate}
+	\item Make the calculation and add \texttt{[Ar]} in the Builder as before.
+	\item Choose \menu{Tools > Periodic Builder} and press \menu{Create Lattice}. Set \menu{Cell Type} to \menu{Lattice}, and type 5.33 for \menu{a}, \menu{b} and \menu{c}. The angles are 90 already.
+	\item Choose \texttt{Fm-3m} under \menu{Sym. Group} and press \menu{Generate}. The cell now holds four atoms.
+	\item Under \menu{Replication}, set a, b and c to 4 and press \menu{Replicate}, which gives the 256 atoms, and then \menu{Super Lattice}, which makes one large cell of them. Save.
+\end{enumerate}
+\menu{Copies of the structure} and \menu{Density} are ignored then, since the crystal already has its box. Set the temperature to 40~K and the steps to 80\,000.
 
 \section{What the eye sees}
 \begin{figure}[htbp]
