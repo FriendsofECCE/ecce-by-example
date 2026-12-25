@@ -2,6 +2,7 @@
 \sectionmark{The periodic table from calculation}
 \label{sec:periodic-trends}
 \label{sec:configurations}
+\runson{any laptop}{under 4~seconds for each atom}
 \checkedwith{9.5.3-dev}{ce2531fa0}
 \index{Periodic trends}
 \index{Periodic table|see{Periodic trends}}
@@ -228,6 +229,14 @@ Table~\ref{tab:pt-ea} gives the electron affinities from PBE0/aug-cc-pVDZ. Fluor
 
 \index{Electron affinity!negative}
 A negative EA in a finite basis set is only an indication: an unbound anion has no stable state, and its computed energy depends on the basis set. Teach the sign, not the size. Never read an EA from the anion's orbital energies: the HOMO of Li$^-$ and C$^-$ lies above zero, although both anions are bound by total energy.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Along a period the charge that the outermost electron feels rises by ca 0.3 for each element, from 1.25 in lithium to 2.61 in neon. This is why atoms shrink and hold their electrons harder.
+	\item The next electron after neon has to go into a new shell, far out and weakly held, and the trend begins again with sodium.
+	\item The calculated ionisation energies are below the measured ones for all seven atoms, by 0.05~eV for lithium and up to 1.9~eV for oxygen, fluorine and neon.
+	\item The dip from nitrogen to oxygen is there, but twice as deep as measured.
+\end{itemize}
 
 \section{History}
 \index{History!Koopmans}\index{History!Slater}\index{History!Hund}

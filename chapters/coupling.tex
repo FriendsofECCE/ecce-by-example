@@ -6,6 +6,7 @@
 \index{Screening}
 \index{Refinement}
 \index{Hand-offs between codes}
+\runson{a laptop or desktop with four cores}{about 16~minutes for the whole chain; no step is longer than 6~minutes}
 \checkedwith{9.5.3-dev}{5b6fbfa5e}
 \helppage{crest}
 \helppage{xtb}
@@ -157,3 +158,11 @@ These follow the same idea. We have not run them for this chapter.
 
 \section{Where next}
 Organic chemistry: CREST searches (Chapter~\ref{ch:crest}). Inorganic: solvation shells and counter ions (Chapter~\ref{ch:pom-solvation}). Materials: periodic codes (Chapters~\ref{ch:cp2k}, \ref{ch:mlp}, \ref{ch:crystals}). Biochemistry: docking as the first step of a funnel (Chapter~\ref{ch:docking}). Automating a chain: Chapter~\ref{ch:workflows}.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The conformers of ibuprofen fall into the same three groups with all three methods, so the cheap ones are good enough to choose which to keep.
+	\item Within the lowest group they are not: the four conformers lie within 0.12~kcal/mol, less than the error of any of the methods, and the conformer that r$^2$SCAN-3c puts lowest was only fourth with the others.
+	\item A cheap method should therefore pass on a group of structures and never a single one.
+	\item The energies are electronic. Which conformer dominates at room temperature would need frequencies as well.
+\end{itemize}

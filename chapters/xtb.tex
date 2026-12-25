@@ -1,5 +1,6 @@
 \chapter{Fast calculations with xTB}
 \label{ch:xtb}
+\runson{any laptop}{under half a minute for each optimisation, and 15~minutes for the molecular dynamics on four cores}
 \checkedwith{9.5.3-dev}{8ba601b24}
 \index{xTB}
 \index{GFN2-xTB}
@@ -74,3 +75,11 @@ The molecular dynamics run, 20~ps at 300~K from the optimised structure, took 15
 \end{figure}
 
 The calculations for this chapter are kept in the book's repository under \bookpath{calculations/xtb}. They were run through ECCE's launcher by the test machinery, on another computer for 01 to 03 and locally for 04 to 06; the setup is the one described here.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The first optimised structure of caffeine is a saddle point: a methyl group sits in the wrong position, which shows as an imaginary frequency of 65i~cm$^{-1}$. Without a frequency calculation it would have passed for the answer.
+	\item Displaced along that vibration, it falls into a minimum 1.5~kJ/mol lower.
+	\item In water the two C=O stretches move down, from 1715 and 1735 to 1630 and 1674~cm$^{-1}$.
+	\item Nothing here is compared with a measured spectrum, and energies from GFN-FF and GFN2-xTB can't be compared with each other.
+\end{itemize}

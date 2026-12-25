@@ -1,6 +1,7 @@
-\chapter{Thermochemistry: optimisation, frequencies and high-level single points}
+\chapter{Thermochemistry: is the hydrogenation of ethene favourable?}
 \chaptermark{Thermochemistry}
 \label{ch:thermochemistry}
+\runson{any laptop}{2~minutes for the three molecules}
 \checkedwith{9.5.3-dev}{23769bf69}
 \index{Thermochemistry}
 \index{Enthalpy}
@@ -83,6 +84,14 @@ The reaction entropy follows from the entropies of the three species in their \m
 	\label{fig:thermo-panel}
 \end{figure}
 
-Both calculated reaction quantities are about 12~kJ/mol too negative, while the entropy agrees. The error therefore lies in the electronic energy, not in the thermal corrections: B3LYP with a small basis set like 6-31G* binds the hydrogen too strongly in this reaction. The way to a better number is the subject of the next section.
+Both calculated reaction quantities are about 12~kJ/mol too negative, while the entropy agrees. The error therefore lies in the electronic energy, not in the thermal corrections: B3LYP with a small basis set like 6-31G* binds the hydrogen too strongly in this reaction. A better number needs a better energy for each of the three molecules, at the structures found here.
 
 The calculations for this chapter are kept in the book's repository under \bookpath{calculations/thermochemistry}. They were set up and run through ECCE's windows by the test machinery, except that the calculations themselves were made by a script.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The hydrogenation of ethene comes out at $\Delta_\mathrm{r}H = -148.3$~kJ/mol, 12~kJ/mol more exothermic than the tabulated $-136.5$.
+	\item The entropy, $-121.7$~J/(K\,mol), agrees with the tables. The error is thus in the electronic energy and not in the thermal terms.
+	\item Zero-point energy matters: it makes the reaction 36.4~kJ/mol less exothermic.
+	\item For a better reaction enthalpy, spend the effort on the energy of the three molecules, with a better method on the same structures. That calculation is not made here.
+\end{itemize}

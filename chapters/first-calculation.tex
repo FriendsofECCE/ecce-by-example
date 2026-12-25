@@ -1,5 +1,6 @@
 \chapter{Your first calculation: water}
 \label{ch:first-calculation}
+\runson{any laptop}{5~seconds}
 \checkedwith{9.5.3-dev}{23769bf69}
 \index{Builder}
 \index{Calculation Editor}
@@ -92,3 +93,11 @@ The \menu{Vibrational Frequencies} panel (figure~\ref{fig:first-vib}) lists the 
 The same calculation ships with ECCE as \texttt{ecceqm-water} in the Getting Started examples (\menu{File > Open Example Calculations}), so you can open its results without running anything.
 
 The calculation for this chapter is kept in the book's repository under \bookpath{calculations/first-calculation}. It was set up and run through ECCE's windows by the test machinery, except that the project and the calculation were made by a script and the water was entered as coordinates; the setup is the same as the one described here.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Water is found at an O--H distance of 0.969~Å and an angle of 103.8°. The measured values are 0.958~Å and 104.5°, so the bonds come out ca 1~\% too long, which is typical of this method.
+	\item There is no imaginary frequency, so the structure is a minimum and not a saddle point.
+	\item The bend at 1711~cm$^{-1}$ gives the strongest infrared band and the symmetric stretch at 3718~cm$^{-1}$ a very weak one.
+	\item All calculated frequencies lie above the measured ones. The calculation doesn't say how much of that is the method and how much is the harmonic approximation.
+\end{itemize}

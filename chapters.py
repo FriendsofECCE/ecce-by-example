@@ -53,7 +53,7 @@ PLAN = [
   "results-file-format si-export citing-ecce", "results.h5|Supporting Information|Citing ECCE|Export"),
 ]),
 ("Physical chemistry", [
- ("thermochemistry", "Thermochemistry: optimisation, frequencies and high-level single points", "Organic Chemistry > Reactions",
+ ("thermochemistry", "Thermochemistry: is the hydrogenation of ethene favourable?", "Organic Chemistry > Reactions",
   "thermochemistry energy-calculator compare-energies", "Thermochemistry|Enthalpy|Gibbs energy|Zero-point energy|Energy calculator|Single point"),
  ("reaction-rates", "Transition states, reaction paths and rate constants", "Workflows > SN2 Cl- and CH3Br",
   "", "Transition state|IRC|QST2|QST3|Eyring equation|Rate constant|Imaginary frequency"),

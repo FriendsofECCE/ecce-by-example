@@ -1,5 +1,6 @@
 \chapter{Periodic structures in CP2K}
 \label{ch:cp2k}
+\runson{a desktop computer or a good laptop with four cores}{4~minutes for the energy and 15 for the optimisation}
 \checkedwith{9.5.3-dev}{8ba601b24}
 \index{CP2K}
 \index{GTH pseudopotentials}
@@ -71,3 +72,11 @@ Diffraction gives a check that does not depend on energies (figures~\ref{fig:cp2
 \end{figure}
 
 The calculations for this chapter are kept in the book's repository under \texttt{calculations/cp2k}. They were run through ECCE's launcher by the test machinery on another computer, with the decks that ECCE's Calculation Editor writes for these settings.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The measured structure of quartz is close to the minimum of the calculation but not at it. Relaxing the atoms lowers the energy by 2.9~kJ/mol for each SiO$_2$.
+	\item The Si--O bonds become 0.02~Å longer, which is what this functional usually does.
+	\item The strongest line of the calculated powder pattern, at 26.6° with Cu~K$\alpha$, is the (101) reflection of quartz.
+	\item The cell was kept as measured, so the calculation says nothing about the size of the cell.
+\end{itemize}

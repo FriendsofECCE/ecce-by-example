@@ -1,5 +1,6 @@
 \chapter{IR and Raman spectra and mode symmetry}
 \label{ch:vibrations}
+\runson{any laptop}{two and a half minutes}
 \checkedwith{9.5.3-dev}{23769bf69}
 \index{IR spectrum}
 \index{Raman spectrum}
@@ -84,3 +85,10 @@ The two spectra look quite different (figure~\ref{fig:vib-window}). The IR spect
 Every calculated wavenumber is higher than the measured one, by 3 to 6\,\%: the ratio of measured to calculated lies between 0.94 and 0.97. A single \menu{Scale factor} of about 0.96 in the spectrum window therefore brings the whole calculated spectrum close to the measured one, and this is what a scale factor is for. Note that it corrects positions only; the intensities are those of the harmonic calculation.
 
 The calculation for this chapter is kept in the book's repository under \bookpath{calculations/vibrations}. It was set up and run through ECCE's windows by the test machinery, except that the calculation itself was made by a script.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The C=O stretch of formaldehyde, 1851~cm$^{-1}$, is strong in the infrared and weak in the Raman spectrum, and the symmetric C--H stretch, 2912~cm$^{-1}$, dominates the Raman spectrum. The two methods complement each other.
+	\item The depolarisation ratio tells which vibrations keep the symmetry of the molecule: it is 0.75 for the three that don't and lower for the three that do.
+	\item All wavenumbers are 3 to 6~\% too high. For this molecule a factor of ca 0.96 corrects them; for another one it has to be checked again.
+\end{itemize}

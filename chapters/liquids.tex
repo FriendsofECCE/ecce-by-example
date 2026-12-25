@@ -6,6 +6,7 @@
 \index{RDF}
 \index{Density}
 \eccexample{Examples > General Chemistry > Gases, liquids and solids}
+\runson{a desktop computer with six to eight cores; opening the stored runs needs only a laptop}{70~minutes for water, one and a half for argon and 3 for decane}
 \checkedwith{9.5.3-dev}{4c8b4b851}
 \helppage{gromacs-first-calculation}
 \helppage{gromacs-calculation-from-files}
@@ -62,3 +63,10 @@ A GROMACS study (Chapter~\ref{ch:protein-md} and the help's GROMACS tutorial) bu
 \end{enumerate}
 Note that 100~ps is far too short for a converged diffusion coefficient: the shipped run is 5~ns long, and a diffusion coefficient needs a fit over a range of lag times many times longer than the free flight, with many time origins along the trajectory.
 \XXX[run: confirm the example path in an installed ECCE and that the stored files run as described]
+
+\section{Conclusions}
+\begin{itemize}
+	\item Water diffuses at $2.5 \times 10^{-5}$~cm$^2$/s at 298~K with the SPC/E model, close to the measured $2.3 \times 10^{-5}$.
+	\item Decane is the slowest of the three liquids, $0.8 \times 10^{-5}$~cm$^2$/s: its chains have to slide past each other.
+	\item A diffusion coefficient needs a long run. These are 2 to 5~ns long, while a first test of 100~ps says little.
+\end{itemize}

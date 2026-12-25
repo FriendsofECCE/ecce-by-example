@@ -10,14 +10,14 @@
 \helppage{md-analysis}
 \helppage{md-speeds-and-diffusion}
 
-A gas is thin, a liquid flows and a solid keeps its shape. What do the atoms do that makes them so? This chapter simulates the same 256 argon atoms three times, as a gas, a liquid and a crystal, and shows that two simple measurements tell the three apart: how the neighbours of an atom are arranged, and how far an atom gets. Neither the speed of the atoms nor how closely they are packed does it alone. The pictures are meant for the classroom, and each simulation takes seconds.
+Gases, liquids and solids differ in density and in the way they respond to a force, and both properties follow from the arrangement and the motion of the atoms. This chapter simulates 256 argon atoms as a gas, a liquid and a crystal and compares two quantities: the radial distribution function, which describes how the neighbours of an atom are arranged, and the mean-square displacement, which describes how far an atom moves. Together they distinguish the three states of matter. Each simulation takes a few seconds, and the figures are intended for use in the classroom.
 
 \section*{This requires}
 Nothing beyond ECCE. ECCE-MD, the molecular dynamics program that comes with it, runs on the computer at hand.
 
 \section{Three runs}
 \index{Molecular dynamics}
-Molecular dynamics works out the force on every atom from the positions of the others, moves all atoms a very short time ahead (here 2~fs), and does it again, many thousand times. Argon is the simplest substance to do this with. Its atoms form no bonds, attract each other weakly when they are close, and repel each other when they touch.
+In a molecular dynamics simulation, the force on every atom is calculated from the positions of all the others, the atoms are moved according to Newton's equations over a short time step, here 2~fs, and the procedure is repeated many thousand times. Argon is well suited as an example, since its atoms form no chemical bonds and interact only through weak attraction at moderate distances and strong repulsion at short ones.
 
 The finished runs come with ECCE. In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Gases, liquids and solids}. The three are called \texttt{argon\_gas}, \texttt{argon\_liquid} and \texttt{argon\_solid}, and Table~\ref{tab:three-argons} lists what differs between them.
 
@@ -54,20 +54,20 @@ The solid starts from a crystal instead:
 \end{enumerate}
 \menu{Copies of the structure} and \menu{Density} are ignored then, since the crystal already has its box. Set the temperature to 40~K and the steps to 80\,000.
 
-\section{What the eye sees}
+\section{Density}
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\textwidth]{teaching-phases/states.png}
-	\caption{The same 256 atoms as a gas, a liquid and a solid, drawn at one scale. Between the liquid and the solid there is hardly any difference in size; the gas needs 43 times the space of the liquid.}
+	\caption{The same 256 atoms as a gas, a liquid and a solid, drawn at one scale. The gas occupies 43 times the volume of the liquid, whereas the volumes of the liquid and the solid differ by only a quarter.}
 	\label{fig:three-argons}
 \end{figure}
-Figure~\ref{fig:three-argons} shows the end of each run. The gas is almost empty. If its atoms were spread evenly they would be 13~Å apart, more than three times the distance at which two argon atoms touch. In the liquid and the solid the atoms do touch, and this is why neither can be compressed much. From the size of the box alone, the liquid would pass for a solid that is a little loose.
+Figure~\ref{fig:three-argons} shows the final structure of each run. In the gas, the average distance between neighbouring atoms is ca 13~Å, more than three times the distance at which two argon atoms are in contact. In the liquid and in the solid the atoms are in contact with each other, which explains why neither can be compressed to any great extent. The density alone thus separates the gas from the other two, but not the liquid from the solid.
 
-Play each run with \menu{Geometry Trace}. The gas atoms fly straight until two of them happen to meet. In the solid, every atom trembles about its own place. The liquid is the odd one: it is as crowded as the solid, but the atoms change places.
+The trajectories can be played with \menu{Geometry Trace}. In the gas, the atoms move in straight lines between occasional collisions. In the solid, each atom vibrates about a fixed position. In the liquid the atoms are packed almost as closely as in the solid, but they gradually exchange places.
 
-\section{How the neighbours are arranged}
+\section{Arrangement of the atoms}
 \index{Radial distribution function}
-The radial distribution function $g(r)$ puts numbers on the picture. Stand on one atom, count the atoms at a distance $r$, and compare with the number that would be there if all atoms were spread at random. If $g(r) = 1$ the atom has no influence at that distance.
+The radial distribution function $g(r)$ is the density of atoms at a distance $r$ from a given atom, divided by the average density of the system. A value of 1 means that the atoms at that distance are distributed at random.
 \begin{enumerate}
 	\item Open the run in the Builder. In \menu{Properties}, choose \menu{MD Analysis}.
 	\item Under \menu{Analysis}, choose \menu{Radial distribution g(r)}, and press \menu{Run}.
@@ -75,43 +75,41 @@ The radial distribution function $g(r)$ puts numbers on the picture. Stand on on
 \begin{figure}[htbp]
 	\centering
 	\XXX[figure: g(r) of the gas, the liquid and the solid]
-	\caption{The radial distribution function of argon as a gas, a liquid and a solid. All three are zero below ca 3~Å, because two atoms can't be in the same place. After that the gas has one low peak, the liquid a few that fade away, and the solid sharp peaks all the way out.}
+	\caption{The radial distribution function of argon as a gas, a liquid and a solid. All three are zero below ca 3~Å because of the repulsion between the atoms. The gas has a single low peak, the liquid a few peaks of decreasing height, and the solid sharp peaks up to the largest distance.}
 	\label{fig:argon-gr}
 \end{figure}
-Figure~\ref{fig:argon-gr} gives each state a signature. In the gas there is one low peak at 3.9~Å: two atoms that meet attract each other and stay together a little longer than chance would have it. Beyond that, an atom doesn't know that the others exist. In the solid the peaks are sharp and go on to the edge of the box, since an atom's position fixes those of all the others. The liquid lies between. An atom has about 12 close neighbours just as in the solid, at 3.7~Å, but the peaks that follow are lower and wider, and a few atoms away the order is gone.
+The three functions in Figure~\ref{fig:argon-gr} are clearly different. In the gas there is one low peak at ca 3.9~Å, caused by the attraction between pairs of atoms, and at larger distances the atoms are distributed at random. In the solid there are sharp peaks at all distances, since the positions of all atoms are fixed by the crystal lattice. The liquid is intermediate. Each atom has about 12 nearest neighbours at 3.7~Å, as in the solid, but the following peaks are lower and broader, and beyond a few atomic diameters the function approaches 1. A liquid thus has short-range order but no long-range order.
 
-In other words, a liquid looks like a solid from close by and like a gas from afar.
-
-\section{How far an atom gets}
+\section{Motion of the atoms}
 \index{Mean-square displacement}\index{Diffusion coefficient}
-The arrangement alone doesn't tell why a liquid flows: a glass is just as disordered, and it doesn't. For that we have to look at the motion.
+The radial distribution function does not explain why a liquid flows, since that of a glass is very similar. The difference lies in the motion of the atoms, which is measured by the mean-square displacement, the square of the distance an atom has moved after a given time, averaged over all atoms.
 \begin{enumerate}
 	\item With \texttt{argon\_liquid} open, choose \menu{Properties > Displacement (MSD)}.
-	\item Choose \menu{Compare...} and tick the other two, and tick \menu{Log-log}, since the three differ by a factor of a million.
+	\item Choose \menu{Compare...} and select the other two runs. Select \menu{Log-log}, since the displacements differ by several orders of magnitude.
 \end{enumerate}
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=0.85\textwidth]{teaching-phases/msd.png}
-	\caption{The mean-square displacement: the square of the distance an atom has moved after a given time, averaged over all atoms. Both axes are logarithmic, so that each step upwards is a hundred times the one before. The dashed lines mark the part of the gas's curve that gives its diffusion coefficient. The solid's curve (bottom) is flat; those of the liquid and the gas rise.}
+	\caption{The mean-square displacement in argon as a gas, a liquid and a solid, on logarithmic axes. That of the solid (bottom) is constant, while those of the liquid and the gas increase with time. The dashed lines mark the interval from which the diffusion coefficient of the gas was determined.}
 	\label{fig:argon-msd}
 \end{figure}
-The solid's curve in Figure~\ref{fig:argon-msd} is flat. However long we wait, its atoms are 0.4~Å from where they started, a tenth of the distance to the next atom. The liquid's curve rises: twice the time, twice the squared distance, which is the mark of a random walk. Every atom is pushed about by its neighbours and forgets where it was heading. The slope gives a diffusion coefficient of $2.3 \times 10^{-5}$~cm$^2$/s; other runs from other random starts give 5~\% more or less, with a mean of 2.1. During the whole run an atom of the liquid gets ca 14~Å, four atoms away. The curve of the gas is steeper at first, while the atoms fly freely, and then rises like the liquid's when they have had time to collide, but at the end an atom of the gas has come about twenty times as far in the same time.
+For the solid in Figure~\ref{fig:argon-msd} the displacement is constant. The atoms remain within ca 0.4~Å of their lattice positions, a tenth of the distance to the nearest neighbour. For the liquid the mean-square displacement is proportional to time, which is characteristic of a random walk: each atom is deflected continually by its neighbours, and its direction of motion is soon lost. The slope gives a diffusion coefficient of $2.3 \times 10^{-5}$~cm$^2$/s. Runs with other random starting velocities vary by ca 5~\%, with a mean of $2.1 \times 10^{-5}$~cm$^2$/s. During the 160~ps of the simulation an atom of the liquid moves ca 14~Å, or about four atomic diameters. In the gas the displacement increases more steeply at short times, when the atoms move freely, and becomes proportional to time once they have collided. After the same time an atom of the gas has moved about twenty times as far as one of the liquid.
 
-This is the difference between a liquid and a solid. Both are full of atoms that touch, but only in the liquid do the atoms leave their neighbours.
+The ability of the atoms to leave their neighbours is what distinguishes a liquid from a solid of nearly the same density.
 
-\section{What does not tell them apart}
+\section{Speed of the atoms}
 \index{Speed Distribution}
-It is tempting to say that the atoms of a solid stand still. They don't. The mean speed of argon depends on the temperature alone, and is 399~m/s in the gas at 300~K, 218~m/s in the liquid at 90~K and still 146~m/s in the solid at 40~K. An atom in the crystal thus moves at more than 500~km/h, but it is turned back after a fraction of an ångström. \menu{Properties > Speed Distribution} shows the speeds of each run together with the curve that Maxwell and Boltzmann predict, and that curve contains the temperature and the mass of the atom, but nothing about its neighbours.
+The speed of the atoms does not distinguish the three states, since it depends only on the temperature and the mass of the atoms. The mean speed of argon is 399~m/s at 300~K, 218~m/s at 90~K and 146~m/s at 40~K, so the atoms of the crystal also move rapidly, but over distances of less than an ångström. \menu{Properties > Speed Distribution} shows the distribution of the speeds in each run together with the Maxwell--Boltzmann distribution for the same temperature, and the two agree for all three states.
 
-\section{What the simulation leaves out}
-The runs show three states but not how one turns into another. The box has a fixed size and no surface, so the liquid can't boil and the crystal has no edge from which to melt. The pressure can also puzzle: in such a small box it swings by a hundred bar from one moment to the next, and only its average means anything. For the gas that average is 19.7~bar, against 20.0 for an ideal gas of the same density and temperature. The atoms of a real gas attract each other, and this lowers the pressure a little.
+\section{Limitations}
+The simulations do not show transitions between the states. The volume is fixed and the periodic system has no surface, so that the liquid cannot evaporate and the crystal has no surface at which melting could begin. In a system of this size the pressure fluctuates by ca 100~bar, and only its average is meaningful. For the gas the average is 19.7~bar, slightly below the 20.0~bar of an ideal gas of the same density and temperature, as expected for atoms that attract each other.
 
 \section{Conclusions}
 \begin{itemize}
-	\item A gas is empty: at 300~K and 20~bar the atoms are 13~Å apart on average, and the liquid takes 43 times less space.
-	\item A liquid is as crowded as a solid. Its atoms have about 12 close neighbours, as in the crystal, but the order ends a few atoms away.
-	\item What makes a liquid flow is that its atoms leave their neighbours: they travel ca 14~Å in 160~ps, while those of the solid stay within 0.4~Å.
-	\item The speed of the atoms doesn't tell the three apart. It depends on the temperature alone.
+	\item In the gas the atoms are on average 13~Å apart, and the liquid occupies a volume 43 times smaller.
+	\item The liquid and the solid have similar densities, and in both an atom has about 12 nearest neighbours, but only the solid has long-range order.
+	\item In the liquid the atoms move ca 14~Å in 160~ps, whereas in the solid they remain within 0.4~Å of their positions. This difference in mobility is the reason why a liquid flows.
+	\item The speed of the atoms depends only on their mass and the temperature and does not distinguish the three states.
 \end{itemize}
 
 \section{History}

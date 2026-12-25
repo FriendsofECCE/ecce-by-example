@@ -3,6 +3,7 @@
 \index{Maxwell-Boltzmann distribution}
 \index{Speed distribution|see{Maxwell-Boltzmann distribution}}
 \index{Kinetic theory of gases}
+\runson{any laptop}{2 to 9~minutes for each gas, half an hour for all six}
 \checkedwith{9.5.3-dev}{668d0de76}
 \eccexample{Examples > General Chemistry > Gases, liquids and solids}
 \helppage{md-speeds-and-diffusion}
@@ -113,6 +114,14 @@ The last frames of the slab runs show the phases. At \SI{40}{K} the argon is a s
 
 \section{In class}
 Show helium and argon over each other and ask which curve belongs to which gas before the legend is read; then ask why the lighter gas has the lower curve. Then ask which of the two gases has the larger entropy: most students pick helium, the faster one. The slab runs answer whether the atoms of a solid move more slowly than those of a gas at the same temperature: they do not.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The speeds of the simulated atoms follow the curve of Maxwell and Boltzmann, with mean values that agree to better than 0.05~\%.
+	\item Helium is 3.16 times faster than argon at the same temperature, the square root of the ratio of the masses.
+	\item Cold argon is slower: 145~m/s on average at 40~K and 399 at 300~K.
+	\item The simulation holds the temperature fixed. It shows which speeds belong to a temperature, and not how a gas gets there.
+\end{itemize}
 
 \section{History}
 Maxwell derived the distribution in 1860 from two assumptions, that the three components of the velocity are independent of each other and that no direction is preferred \cite{maxwell1860}. Boltzmann extended it in 1868 to molecules in a field of force and showed in 1872 that collisions drive a gas towards it. The distribution was measured directly in atomic beams of potassium and thallium by Miller and Kusch in 1955, with a rotating cylinder cut by helical slots that let through only atoms of one speed \cite{miller1955}.

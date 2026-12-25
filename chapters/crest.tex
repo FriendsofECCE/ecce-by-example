@@ -4,6 +4,7 @@
 \index{CREST}
 \index{Conformer search}
 \index{Boltzmann weights}
+\runson{any laptop}{3~minutes for each search}
 \checkedwith{9.5.3-dev}{d26701ae0}
 \helppage{crest}
 
@@ -62,7 +63,7 @@ The energies and populations only compare conformers of the same search. You can
 
 \section{Results}
 
-The xTB optimisation took 40~s and the gas-phase search three minutes on four cores. CREST kept 16 conformers. Table~\ref{tab:crest-gas} lists the first eight with two numbers measured on each conformer: the O--C--C--O dihedral $\tau$, between atoms 2, 3, 4 and 5, and the distance $d$ from the hydroxyl hydrogen, atom 13, to the ether oxygen, atom 2. To measure them, click a row in the \menu{Conformers} panel, select atoms 2, 3, 4 and 5 in that order and choose \menu{Measure > Torsion}, then select atoms 13 and 2 and choose \menu{Measure > Distance}. \menu{Options > Atom Labels > Element with Number} shows the numbers in the 3-D view.
+The xTB optimisation took a few seconds and the gas-phase search three minutes. CREST kept 16 conformers. Table~\ref{tab:crest-gas} lists the first eight with two numbers measured on each conformer: the O--C--C--O dihedral $\tau$, between atoms 2, 3, 4 and 5, and the distance $d$ from the hydroxyl hydrogen, atom 13, to the ether oxygen, atom 2. To measure them, click a row in the \menu{Conformers} panel, select atoms 2, 3, 4 and 5 in that order and choose \menu{Measure > Torsion}, then select atoms 13 and 2 and choose \menu{Measure > Distance}. \menu{Options > Atom Labels > Element with Number} shows the numbers in the 3-D view.
 
 \begin{table}[htb]
 	\centering
@@ -95,3 +96,11 @@ Before spending DFT time, decide how many conformers to pass on. Here the eight 
 \index{Conformers panel!New Calculation from Selected}
 
 The calculations are in the book's repository under \bookpath{calculations/crest}. We ran them through ECCE's job launcher without the windows, so steps 2 to 5 of the procedure were not done in the windows; the calculations have the same setup.
+
+\section{Conclusions}
+\begin{itemize}
+	\item 2-Methoxyethanol has 16 conformers within 6~kcal/mol, in the gas phase as well as in water.
+	\item The two lowest are bent so that the OH group reaches the other oxygen. Conformers with this hydrogen bond make up 77~\% in the gas phase.
+	\item In water their share falls to 50~\%, and the stretched conformers rise to 29~\%. The solvent competes for the hydrogen bond.
+	\item The water is a continuum here and the shares come from energies without entropy, so they show the trend and are no populations to quote.
+\end{itemize}
