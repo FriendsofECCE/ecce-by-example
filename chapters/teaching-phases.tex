@@ -79,15 +79,15 @@ In other words, a liquid looks like a solid from close by and like a gas from af
 The arrangement alone doesn't tell why a liquid flows: a glass is just as disordered, and it doesn't. For that we have to look at the motion.
 \begin{enumerate}
 	\item With \texttt{argon\_liquid} open, choose \menu{Properties > Displacement (MSD)}.
-	\item Choose \menu{Compare...} and tick the other two.
+	\item Choose \menu{Compare...} and tick the other two, and tick \menu{Log-log}, since the three differ by a factor of a million.
 \end{enumerate}
 \begin{figure}[htbp]
 	\centering
-	\XXX[figure: the displacements of the three compared]
-	\caption{The mean-square displacement: the square of the distance an atom has moved after a given time, averaged over all atoms. The solid's is flat, the liquid's grows in a straight line and the gas's grows far faster.}
+	\includegraphics[width=0.85\textwidth]{teaching-phases/msd.png}
+	\caption{The mean-square displacement: the square of the distance an atom has moved after a given time, averaged over all atoms. Both axes are logarithmic, so that each step upwards is a hundred times the one before. The solid's curve (bottom) is flat; those of the liquid and the gas rise.}
 	\label{fig:argon-msd}
 \end{figure}
-The solid's curve in Figure~\ref{fig:argon-msd} is flat. However long we wait, its atoms are 0.4~Å from where they started, a tenth of the distance to the next atom. The liquid's curve is a straight line, which is the mark of a random walk: every atom is pushed about by its neighbours and forgets where it was heading. The slope gives a diffusion coefficient of $2.3 \times 10^{-5}$~cm$^2$/s; other runs from other random starts give 5~\% more or less, with a mean of 2.1. During the whole run an atom of the liquid gets ca 14~Å, four atoms away. The curve of the gas first bends upwards, while the atoms fly freely, and straightens when they have had time to collide.
+The solid's curve in Figure~\ref{fig:argon-msd} is flat. However long we wait, its atoms are 0.4~Å from where they started, a tenth of the distance to the next atom. The liquid's curve rises: twice the time, twice the squared distance, which is the mark of a random walk. Every atom is pushed about by its neighbours and forgets where it was heading. The slope gives a diffusion coefficient of $2.3 \times 10^{-5}$~cm$^2$/s; other runs from other random starts give 5~\% more or less, with a mean of 2.1. During the whole run an atom of the liquid gets ca 14~Å, four atoms away. The curve of the gas is steeper at first, while the atoms fly freely, and then rises like the liquid's when they have had time to collide, but at the end an atom of the gas has come about twenty times as far in the same time.
 
 This is the difference between a liquid and a solid. Both are full of atoms that touch, but only in the liquid do the atoms leave their neighbours.
 
