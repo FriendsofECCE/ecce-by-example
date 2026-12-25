@@ -1,12 +1,13 @@
 \chapter{Frontier orbitals and partial charges}
 \label{ch:density-views}
+\runson{any laptop with four cores}{2.5~minutes for both molecules}
 \eccexample{Examples > Getting Started}
 \helppage{natural-population-analysis}
 \label{sec:dv-fmo}
 \index{Frontier orbitals}\index{Molecular orbitals}\index{HOMO}\index{LUMO}\index{Diels--Alder reaction}\index{Natural population analysis}\index{Hirshfeld charges}
 \index{Butadiene!frontier orbitals}\index{Ethene!frontier orbitals}
 
-Before we calculate a reaction, it is worth asking what brings the two molecules together. For the Diels--Alder reaction of butadiene with ethene there are two candidates: the attraction between partial charges on the atoms that form the new bonds, and the overlap between the highest occupied orbital (HOMO) of one molecule and the lowest unoccupied orbital (LUMO) of the other. In this chapter we look at both for the two reactants, using the gauche butadiene and the ethene optimised in Chapter~\ref{ch:scans}. The reaction itself is the subject of Chapter~\ref{ch:reaction-rates}.
+Before we calculate a reaction, it is worth asking what brings the two molecules together. For the Diels--Alder reaction of butadiene with ethene there are two candidates: the attraction between partial charges on the atoms that form the new bonds, and the overlap between the highest occupied orbital (HOMO) of one molecule and the lowest unoccupied orbital (LUMO) of the other. In this chapter we look at both for the two reactants, using the gauche butadiene of Chapter~\ref{ch:scans} and an ethene molecule optimised with the same settings. The reaction itself is the subject of Chapter~\ref{ch:reaction-rates}.
 
 \section*{This requires}
 \index{Requirements!ORCA}
@@ -27,14 +28,14 @@ For any calculation that stores orbitals, the \menu{MOs} panel lists every orbit
 \begin{enumerate}
 	\item Open the finished gauche-butadiene calculation of Chapter~\ref{ch:scans} in the Viewer (\menu{Tools > Viewer...}) and choose \menu{Properties > Orbitals > MOs}. The table lists every orbital with its energy, occupation, symmetry and the atoms it sits on; the HOMO is selected when the panel opens.
 	\item Click \ctrl{Compute} to draw the selected orbital as a surface, then select the next row, the LUMO, and click \ctrl{Compute} again. The line below the table gives each orbital's composition by atom and shell.
-	\item Choose \menu{Properties > Charges > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation; tick \ctrl{Show in viewer} to colour the atoms by charge. Choose \menu{Hirshfeld Charges} for comparison.
+	\item Choose \menu{Properties > Charges > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation; tick \ctrl{Show in viewer} to colour the atoms by charge. Choose \menu{Hirshfeld Charges} for comparison. They are present only if \ctrl{Hirshfeld charges} was ticked in \ctrl{Runtype Details...} of the Calculation Editor before the calculation was launched.
 	\item Repeat the three steps for the ethene calculation.
 \end{enumerate}
 The same natural charges are printed on the command line by \cmd{ecce-npa}, with the populations of each shell and the natural electron configuration of each atom.
 
 \section{Results}
 \index{Butadiene!charges}\index{Ethene!charges}
-Table~\ref{tab:dv-charges} gives the charges of the carbon atoms. In both schemes the terminal carbons of butadiene, C1 and C4, and the carbons of ethene are negative, and they are the atoms that form the two new bonds. Since like charges repel, the partial charges cannot be what draws the reacting carbons together. The two schemes differ by a factor of five in the size of the charges, which is the point made above: only the sign and the order are worth comparing.
+Table~\ref{tab:dv-charges} gives the charges of the carbon atoms. In both schemes the terminal carbons of butadiene, C1 and C4, and the carbons of ethene are negative, and they are the atoms that form the two new bonds. Since like charges repel, the partial charges cannot be what draws the reacting carbons together. The NPA charges are five to seven times larger than the Hirshfeld charges, and the two schemes do not agree on whether ethene or the end of butadiene is the more negative. The sign, and the difference between the terminal and the central carbons of butadiene, are the same in both, and only these are used here.
 
 \begin{table}[htbp]
 	\centering
@@ -60,6 +61,14 @@ The frontier orbitals tell a different story (figure~\ref{fig:dv-homo-lumo}). Th
 	\label{fig:dv-homo-lumo}
 \end{figure}
 
-The two possible gaps are almost the same: \SI{6.54}{eV} from the HOMO of butadiene to the LUMO of ethene, and \SI{6.55}{eV} from the HOMO of ethene to the LUMO of butadiene. For the parent reaction, neither direction of electron flow is preferred, and both interactions together make the reaction go. Substituents change this: an electron-donating group on the diene raises its HOMO and an electron-withdrawing group on the dienophile lowers its LUMO, which narrows the first gap and is why such pairs react much faster. So the answer to the question we started with is that the reaction is controlled by orbital overlap, not by the charges.
+The two possible gaps are almost the same: \SI{6.54}{eV} from the HOMO of butadiene to the LUMO of ethene, and \SI{6.55}{eV} from the HOMO of ethene to the LUMO of butadiene. For the parent reaction, neither direction of electron flow is preferred, and both interactions together make the reaction go. Substituents change this: an electron-donating group on the diene raises its HOMO and an electron-withdrawing group on the dienophile lowers its LUMO, which narrows the first gap and is why such pairs react much faster. The answer to the question at the start of the chapter is that the partial charges cannot bring the two molecules together, while the frontier orbitals can.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The carbon atoms that form the new bonds are all negative, $-0.37$ and $-0.38$ with NPA, so the partial charges do not attract the two molecules to each other.
+	\item Both HOMO--LUMO pairs have matching signs at both ends, as the reaction requires.
+	\item The two gaps are 6.54 and 6.55~eV, so neither direction of electron flow is preferred.
+	\item The size of a partial charge depends on the scheme. The comparison concerns two separate molecules; the energy of their interaction was not calculated.
+\end{itemize}
 
 \XXX[figure: ethene HOMO and LUMO seen from the side (retake once ECCE lights a turned view from the camera); figure: NPA charges on the atoms]

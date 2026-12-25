@@ -4,15 +4,16 @@
 \index{Potential energy curve}
 \index{Bond length}\index{Bond energy}
 \index{Hydrogen molecule}
+\runson{any laptop}{nothing to run; the stored scan took 26~minutes}
 \eccexample{Examples > General Chemistry > Bond formation}
 
 A chemical bond is usually drawn as a line, but a class can understand it better as a curve: the energy of two atoms against their distance. This chapter gives the teacher that curve for the simplest bond, two hydrogen atoms forming \chem{H2}, and three numbers to read from it: where the atoms start to attract each other, the bond length at the bottom of the curve, and the depth of the curve, which is the energy needed to break the bond.
 
 \section*{This requires}
-Nothing beyond ECCE: the calculation is in the General Chemistry example set.
+Nothing beyond ECCE to follow the chapter: the finished calculation is in the General Chemistry example set.
 
 \section{The calculation}
-The topic \menu{Bond formation} holds \emph{h2\_bond\_curve}, the energy of two hydrogen atoms at 93 distances, from \SI{5.0}{\angstrom} down to \SI{0.4}{\angstrom} in steps of \SI{0.05}{\angstrom}. Beyond about \SI{4.5}{\angstrom} the energy no longer changes; this is the energy of the two atoms apart and is taken as zero below. A negative energy then means that the two atoms are held together by that much.
+The topic \menu{Bond formation} holds \emph{h2\_bond\_curve}, the energy of two hydrogen atoms at 93 distances, calculated with ORCA (CCSD/cc-pVTZ), from \SI{5.0}{\angstrom} down to \SI{0.4}{\angstrom} in steps of \SI{0.05}{\angstrom}. Beyond about \SI{4.5}{\angstrom} the energy no longer changes; this is the energy of the two atoms apart and is taken as zero below. A negative energy then means that the two atoms are held together by that much.
 
 \section{Procedure}
 \begin{enumerate}
@@ -43,7 +44,7 @@ Table~\ref{tab:h2} lists points along the curve. The energy is in kJ/mol, the en
 	\end{tabular}
 \end{table}
 
-The curve has three parts. Far out, beyond \SI{3}{\angstrom}, the energy changes by less than $RT$, so the atoms hardly notice each other, because their electron clouds do not yet overlap. From \SI{3}{\angstrom} inward the energy falls ever more steeply, to \SI{-175}{kJ.mol^{-1}} at \SI{1.5}{\angstrom}, because each electron is now attracted by both nuclei and the electron density builds up between them. Below \SI{0.7}{\angstrom} the energy rises again, and at \SI{0.4}{\angstrom} it is above the energy of the separate atoms, because the two nuclei repel each other more strongly the closer they come. Hence a bond is a balance: attraction of the electrons for both nuclei pulls the atoms together, repulsion of the nuclei stops them, and the bond length is where the two balance.
+The curve has three parts. Far out, beyond \SI{3}{\angstrom}, the energy is within about $RT$ of that of the separate atoms, so the atoms hardly notice each other, because their electron clouds do not yet overlap. From \SI{3}{\angstrom} inward the energy falls ever more steeply, to \SI{-175}{kJ.mol^{-1}} at \SI{1.5}{\angstrom}, because each electron is now attracted by both nuclei and the electron density builds up between them. Below \SI{0.75}{\angstrom} the energy rises again, and at \SI{0.4}{\angstrom} it is above the energy of the separate atoms, because the two nuclei repel each other more strongly the closer they come. Hence a bond is a balance: attraction of the electrons for both nuclei pulls the atoms together, repulsion of the nuclei stops them, and the bond length is where the two balance.
 \index{Bond length!from the curve}
 
 \begin{figure}[htbp]
@@ -56,11 +57,19 @@ The curve has three parts. Far out, beyond \SI{3}{\angstrom}, the energy changes
 Figure~\ref{fig:h2-curve} shows the whole curve at once, point by point: flat on the right, a deep well near \SI{0.75}{\angstrom} and a steep wall on the left, because the attraction of the electrons for both nuclei grows as the atoms approach until the repulsion of the two nuclei takes over. Hence the picture of a bond that a class should keep is this well, with the atoms resting at its bottom and needing the energy of its depth to be pulled apart.
 
 \section{Bond length and bond energy}
-The lowest point of the curve is at \SI{0.75}{\angstrom}, the bond length of \chem{H2}; the measured bond length is \SI{0.741}{\angstrom} \cite{nistwebbook}, and the calculated one can be no closer than the \SI{0.05}{\angstrom} spacing of the points. The depth of the curve at that point is \SI{453}{kJ.mol^{-1}}: this is the energy that has to be put in to pull one mole of \chem{H2} molecules apart into atoms, starting from the bottom of the curve. It is 180 times $RT$, so collisions at room temperature never break the bond, and \chem{H2} is a stable molecule.
+The lowest point of the curve is at \SI{0.75}{\angstrom}, the bond length of \chem{H2}; the measured bond length is \SI{0.741}{\angstrom} \cite{nistwebbook}, and the calculated one is known only to within the \SI{0.05}{\angstrom} spacing of the points. The depth of the curve at that point is \SI{453}{kJ.mol^{-1}}: this is the energy that has to be put in to pull one mole of \chem{H2} molecules apart into atoms, starting from the bottom of the curve. It is 180 times $RT$, so collisions at room temperature never break the bond, and \chem{H2} is a stable molecule.
 \index{Bond energy!H$_2$}
 
 \section{In class}
 Show the curve and ask the class to point to the bond length and the bond energy. Then ask what would happen if the atoms were pushed closer than \SI{0.5}{\angstrom}: the steep wall on the left answers it.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The energy is lowest at \SI{0.75}{\angstrom}. The measured bond length is \SI{0.741}{\angstrom}.
+	\item The well is 453~kJ/mol deep, about 180~times $RT$ at room temperature.
+	\item The attraction is short-ranged: at \SI{2.0}{\angstrom} only 55~kJ/mol of it remains.
+	\item The depth of the well is not exactly the measured bond energy, which is smaller by the zero-point vibration of the molecule.
+\end{itemize}
 
 \section{History}
 Heitler and London calculated the bond of \chem{H2} in 1927 and showed for the first time that quantum mechanics explains the covalent bond, as the result of two electrons shared between two nuclei \cite{heitler1927}.

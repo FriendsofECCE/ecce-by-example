@@ -4,6 +4,7 @@
 \index{Molecular orbital diagram}
 \index{s--p mixing}
 \index{Oxygen!paramagnetism}
+\runson{any laptop}{under 5~seconds for each molecule}
 \eccexample{Examples > General Chemistry > Molecular orbitals of diatomics}
 
 The molecular orbital diagram of the second-period diatomics is where most students first use MO theory for something a Lewis structure cannot do. This chapter gives the teacher stored calculations of \chem{Li2}, \chem{B2}, \chem{C2}, \chem{N2}, \chem{O2} and \chem{F2} for three points of that diagram: the bond order from the diagram predicts the bond lengths and stiffnesses, the order of the $\sigma$ and $\pi$ orbitals made from 2p switches between \chem{N2} and \chem{F2}, which leaves \chem{B2} with two unpaired electrons; and \chem{O2} has two unpaired electrons, which is why liquid oxygen is drawn to a magnet.
@@ -12,14 +13,14 @@ The molecular orbital diagram of the second-period diatomics is where most stude
 Nothing beyond ECCE: the calculations are in the General Chemistry example set.
 
 \section{The calculations}
-The topic \menu{Molecular orbitals of diatomics} holds \emph{Li2}, \emph{B2}, \emph{C2}, \emph{N2}, \emph{O2} and \emph{F2}, each optimised in the gas phase, with its vibrational frequency. \emph{B2} and \emph{O2} were calculated with two unpaired electrons, the ground state of each molecule. Orbital energies are in electronvolts (eV); the more negative the energy, the more tightly the orbital holds its electrons.
+The topic \menu{Molecular orbitals of diatomics} holds \emph{Li2}, \emph{B2}, \emph{C2}, \emph{N2}, \emph{O2\_spins\_separate} and \emph{F2}, each optimised in the gas phase, with its vibrational frequency. \emph{B2} and \emph{O2} were calculated with two unpaired electrons, the ground state of each molecule. Orbital energies are in electronvolts (eV); the more negative the energy, the more tightly the orbital holds its electrons.
 
 \section{Procedure}
 \begin{enumerate}
 	\item In the Organizer, choose \menu{File > Open Example Calculations}, pick \menu{General Chemistry} and click \menu{OK}.
 	\item Open \emph{N2} in the Viewer and choose \menu{Properties > Orbitals > MOs}. Draw the highest occupied orbital and the two below it with \menu{Compute}: one is a $\sigma$ orbital along the axis, the other two a pair of $\pi$ orbitals with the same energy.
 	\item Repeat for \emph{F2}.
-	\item Open \emph{O2} and look at the occupation of the two highest occupied orbitals, the $\pi^*$ pair; then \emph{B2}, whose two highest occupied orbitals are the bonding $\pi$ pair, and \emph{C2}.
+	\item Open \emph{O2\_spins\_separate} (named \emph{O2} up to ECCE~9.7.2) and look at the occupation of the two highest occupied orbitals, the $\pi^*$ pair; then \emph{B2}, whose two highest occupied orbitals are the bonding $\pi$ pair, and \emph{C2}.
 	\item Open \menu{Properties > Orbitals > MO Diagram} in \emph{B2}, \emph{N2} and \emph{F2} to see the whole diagram.
 	\item In each molecule, measure the bond length with \menu{Measure} (Chapter~\ref{ch:first-calculation}) and open \menu{Properties > Vibrational spectra > Vibrational Frequencies}.
 \end{enumerate}
@@ -30,7 +31,7 @@ Filling the MO diagram gives bond orders of 1 for \chem{Li2}, 1 for \chem{B2}, 2
 
 \begin{table}[htbp]
 	\centering
-	\caption{Bond order, calculated and measured bond length and calculated stretching frequency of four second-period diatomics. The frequency is in wavenumbers (cm$^{-1}$): the higher it is, the stiffer the bond. Calculated values from the stored ECCE calculations; measured bond lengths from the NIST Chemistry WebBook \cite{nistwebbook}.}
+	\caption{Bond order, calculated and measured bond length and calculated stretching frequency of six second-period diatomics. The frequency is in wavenumbers (cm$^{-1}$): the higher it is, the stiffer the bond. Calculated values from the stored ECCE calculations; measured bond lengths from the NIST Chemistry WebBook \cite{nistwebbook}.}
 	\label{tab:da}
 	\begin{tabular}{lcrrr}
 		\toprule
@@ -106,6 +107,13 @@ Figure~\ref{fig:da-o2} shows the $\pi^*$ orbital as four lobes with alternating 
 
 \section{In class}
 Draw the highest occupied orbital of \chem{N2} and the $\sigma$ orbital of \chem{F2} side by side: the extra outward lobes of the \chem{N2} orbital show the 2s mixing that moves it up. Then show the two singly occupied $\pi^*$ orbitals of \chem{O2} together with the liquid-oxygen demonstration, or a video of it.
+
+\section{Conclusions}
+\begin{itemize}
+	\item From \chem{B2} through \chem{C2} to \chem{N2} the bond order rises from 1 to 3 and the bond length falls from 1.62 to \SI{1.11}{\angstrom}. From \chem{N2} to \chem{F2} both changes are reversed.
+	\item The $\sigma$ orbital made from 2p lies above the $\pi$ pair in \chem{N2} and below it in \chem{F2}. The cause is the mixing with 2s, which gives the orbital 32\,\% s character in \chem{N2}.
+	\item \chem{B2} and \chem{O2} each have two unpaired electrons in a pair of orbitals of equal energy. Both molecules were set up in this state; the calculations do not compare it with the paired one.
+\end{itemize}
 
 \section{History}
 Lennard-Jones built the molecular orbitals of the second-period diatomics from combinations of atomic orbitals in 1929 and explained with them the paramagnetism of \chem{O2}, which the electron-pair bond of Lewis could not \cite{lennardjones1929}.

@@ -3,12 +3,13 @@
 \index{London dispersion}
 \index{Argon dimer}
 \index{Intermolecular interactions}
+\runson{any laptop}{14~seconds for the argon dimer; the scan was not timed}
 \eccexample{Examples > General Chemistry > Intermolecular interactions}
 
 Two argon atoms carry no charge and no dipole, and their electron shells are closed, yet argon condenses when it is cold enough, so something must hold the atoms together. The attraction is London dispersion: the electron clouds of the two atoms fluctuate, and the fluctuations in one atom are correlated with those in the other, so that the pair is on average a little lower in energy close together than far apart. This chapter gives the teacher one curve, the energy of two argon atoms against their distance, to show a class that this attraction exists, how weak it is next to a hydrogen bond, and why it still matters. The argon dimer is the cleanest case to show, since nothing else contributes.
 
 \section*{This requires}
-Nothing beyond ECCE: the calculation is in the General Chemistry example set.
+Nothing beyond ECCE. The argon dimer is in the General Chemistry example set. The curve of figure~\ref{fig:disp-curve} is not; it is calculated as a relaxed scan (Chapter~\ref{ch:scans}).
 
 \section{The calculation}
 The topic \menu{Intermolecular interactions} holds the argon dimer \emph{ar\_dimer}, optimised in ECCE in the same way as the water dimer of Chapter~\ref{sec:hydrogen-bond}. For the curve of figure~\ref{fig:disp-curve} the Ar--Ar distance was scanned (Chapter~\ref{ch:scans}), from \SI{0.4}{\angstrom} inside the optimised distance out to \SI{10}{\angstrom}. Each point is the energy of the pair relative to two argon atoms calculated separately, in kJ/mol, the energy per mole of pairs; a negative value means that the pair is held together by that much energy.
@@ -66,6 +67,14 @@ This figure shows that dispersion is a different kind of contact from the hydrog
 
 \section{In class}
 Start with the question why argon, with no charges, no dipoles and full shells, becomes a liquid at all, and then show figure~\ref{fig:disp-curve} with its numbers next to those of the water dimer. Figure~\ref{fig:disp-nci-three} then shows the difference in colour: green for argon, blue for the hydrogen bond and for the ion next to a water molecule. The attraction between two single atoms is weak, but dispersion acts between every pair of atoms in contact, so it adds up for large molecules; this is why the boiling points of the straight-chain alkanes rise with chain length.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Two argon atoms attract each other by 1.2~kJ/mol at \SI{3.78}{\angstrom}. The measured values are 1.19~kJ/mol and \SI{3.76}{\angstrom}.
+	\item The well is about half of $RT$ at room temperature but deeper than $RT$ at the boiling point of argon, 0.73~kJ/mol.
+	\item The hydrogen bond of the water dimer, 25.9~kJ/mol, is about twenty times stronger.
+	\item The calculation gives the total energy of the pair. It was not divided into dispersion and other contributions.
+\end{itemize}
 
 \section{History}
 Van der Waals gave real gases an attraction between their molecules in his thesis of 1873, as the constant $a$ of his equation of state, without saying where the attraction came from \cite{vanderwaals1873}. Debye in 1920 and Keesom in 1921 traced it to the electric moments of the molecules: a permanent dipole or quadrupole induces a dipole in its neighbour (Debye), and permanent moments that rotate attract each other on average (Keesom) \cite{debye1920,keesom1921}. Neither mechanism applies to atoms of the noble gases, which have no permanent moments, and yet argon condenses. Jones (later Lennard-Jones) fitted an intermolecular potential with an attractive and a repulsive power of the distance to the equation of state of argon in 1924 \cite{jones1924}, and in 1931 settled on the form with $R^{-6}$ attraction and $R^{-12}$ repulsion that carries his name \cite{lennardjones1931}.

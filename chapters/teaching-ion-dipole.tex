@@ -3,12 +3,13 @@
 \index{Ion--dipole interaction}
 \index{Sodium ion}
 \index{Intermolecular interactions}
+\runson{any laptop}{under 1.5~minutes for each structure; the scans were not timed}
 \eccexample{Examples > General Chemistry > Intermolecular interactions}
 
 A sodium ion in water is surrounded by water molecules that turn their oxygen ends toward it. This chapter gives the teacher a picture of that attraction and a measure of its strength, taken from stored calculations of one Na$^+$ with one water molecule, the smallest case of an ion--dipole interaction. The NaCl ion pair of the same topic is the contrast, two ions instead of an ion and a dipole, and the comparison shows a class how strongly an ion holds the water molecule next to it and why the attraction between two ions reaches so much further.
 
 \section*{This requires}
-Nothing beyond ECCE: the calculations are in the General Chemistry example set.
+Nothing beyond ECCE. The two structures are in the General Chemistry example set. The curves of figure~\ref{fig:id-curve} are not; they are calculated as relaxed scans (Chapter~\ref{ch:scans}).
 
 \section{The calculation}
 The topic \menu{Intermolecular interactions} holds \emph{na\_h2o}, one Na$^+$ with one water molecule, and \emph{nacl\_ion\_pair}, both optimised in ECCE. For the curves of figure~\ref{fig:id-curve} the Na--O and Na--Cl distances were scanned, starting from these two structures (a relaxed scan, Chapter~\ref{ch:scans}): ECCE held the distance fixed at a series of values, from about \SI{2}{\angstrom} out to \SI{10}{\angstrom}, and optimised everything else at each value. The curves are for the ions in water, because that is where salt is in a classroom. Each point of a curve is the energy of the pair at that distance relative to the two partners far apart, Na$^+$ and H$_2$O, or Na$^+$ and Cl$^-$, each calculated on its own in water. A negative value means that the pair is held together by that much energy.
@@ -66,6 +67,14 @@ This figure shows that the ion holds its partner through one contact on the line
 	\caption{NCI surfaces (\menu{Properties > Orbitals > Surfaces}, \menu{NCI}) of Na$^+\cdots$H$_2$O (left, Na on the right) and of the NaCl ion pair (right, Cl green on the left, Na on the right). In each the only surface is one disc between the two partners, nearer Na. Its colour tells the kind of contact on a fixed scale: blue attraction, green a weak contact with little density, red repulsion. Both discs are blue; the surface is drawn partly transparent, which makes the blue look pale on a white background. The surfaces are drawn for the pair on its own, not in water.}
 	\label{fig:id-nci}
 \end{figure}
+
+\section{Conclusions}
+\begin{itemize}
+	\item The water molecule turns its oxygen atom to Na$^+$, at a distance of \SI{2.21}{\angstrom}.
+	\item In water, one water molecule is held by 76.8~kJ/mol, about thirty times $RT$. The attraction falls to 7.0~kJ/mol at \SI{4}{\angstrom} and 1.8~kJ/mol at \SI{5}{\angstrom}.
+	\item The attraction between Na$^+$ and Cl$^-$ is 106.4~kJ/mol and reaches further: 1.8~kJ/mol remains at \SI{10}{\angstrom}.
+	\item The model has one water molecule, and the rest of the water is a continuous medium. It does not show a complete hydration shell.
+\end{itemize}
 
 \section{History}
 Coulomb measured the force between two charged spheres with his torsion balance and reported in 1785 that it falls off as the inverse square of their distance \cite{coulomb1785}; the energy of two ions, $-1389/R$~kJ\,mol$^{-1}$ for whole charges, follows from his law. Debye introduced the permanent dipole moment of a molecule in 1912 to explain how the dielectric constant of a polar substance depends on temperature \cite{debye1912}, and collected the theory in his book \emph{Polar Molecules} of 1929 \cite{debye1929}. Born treated a hydrated ion in 1920 as a charged sphere in a continuous dielectric and obtained the hydration energy of the ion from its radius and the dielectric constant of water \cite{born1920}; the calculation of this chapter looks at the same attraction one water molecule at a time.
