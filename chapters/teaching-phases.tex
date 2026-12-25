@@ -70,15 +70,17 @@ The trajectories can be played with \menu{Geometry Trace}. In the gas, the atoms
 The radial distribution function $g(r)$ is the density of atoms at a distance $r$ from a given atom, divided by the average density of the system. A value of 1 means that the atoms at that distance are distributed at random.
 \begin{enumerate}
 	\item Open the run in the Builder. In \menu{Properties}, choose \menu{MD Analysis}.
-	\item Under \menu{Analysis}, choose \menu{Radial distribution g(r)}, and press \menu{Run}.
+	\item Under \menu{Analysis}, choose \menu{Radial distribution g(r)}. Set \menu{Bin width} to 0.02~nm and press \menu{Run}.
 \end{enumerate}
 \begin{figure}[htbp]
 	\centering
-	\XXX[figure: g(r) of the gas, the liquid and the solid]
-	\caption{The radial distribution function of argon as a gas, a liquid and a solid. All three are zero below ca 3~Å because of the repulsion between the atoms. The gas has a single low peak, the liquid a few peaks of decreasing height, and the solid sharp peaks up to the largest distance.}
+	\includegraphics[height=0.2\textheight]{teaching-phases/rdf-gas.png}\\[2pt]
+	\includegraphics[height=0.2\textheight]{teaching-phases/rdf-liquid.png}\\[2pt]
+	\includegraphics[height=0.2\textheight]{teaching-phases/rdf-solid.png}
+	\caption{The radial distribution function of argon as a gas (top), a liquid (middle) and a solid (bottom). All three are zero below ca 0.3~nm because of the repulsion between the atoms. The gas has a single low maximum, the liquid a few peaks of decreasing height, and the solid sharp peaks up to the largest distance. The irregularities in the curve of the gas are statistical, since only few atoms are close to each other.}
 	\label{fig:argon-gr}
 \end{figure}
-The three functions in Figure~\ref{fig:argon-gr} are clearly different. In the gas there is one low peak at ca 3.9~Å, caused by the attraction between pairs of atoms, and at larger distances the atoms are distributed at random. In the solid there are sharp peaks at all distances, since the positions of all atoms are fixed by the crystal lattice. The liquid is intermediate. Each atom has about 12 nearest neighbours at 3.7~Å, as in the solid, but the following peaks are lower and broader, and beyond a few atomic diameters the function approaches 1. A liquid thus has short-range order but no long-range order.
+The three functions in Figure~\ref{fig:argon-gr} are clearly different. In the gas there is a low maximum between ca 0.35 and 0.55~nm, caused by the attraction between pairs of atoms, and at larger distances the atoms are distributed at random. In the solid there are sharp peaks at all distances, since the positions of all atoms are fixed by the crystal lattice. The liquid is intermediate. Each atom has about 12 nearest neighbours at 0.38~nm, as in the solid, but the following peaks are lower and broader, and beyond a few atomic diameters the function approaches 1. A liquid thus has short-range order but no long-range order.
 
 \section{Motion of the atoms}
 \index{Mean-square displacement}\index{Diffusion coefficient}
