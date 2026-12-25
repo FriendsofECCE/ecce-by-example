@@ -1,0 +1,87 @@
+\chapter{What cholesterol does to a membrane}
+\label{ch:membrane}
+\index{GROMACS}
+\index{Martini 3}
+\index{Membranes}
+\index{Cholesterol}
+\index{Coarse-grained models}
+\checkedwith{9.8.0-dev}{8bfd45c2e}
+\helppage{gromacs-membrane}
+\helppage{gromacs-prepare}
+\helppage{md-analysis}
+
+Our cell membranes contain a great deal of cholesterol, a stiff and flat molecule that sits between the lipids. One might expect a membrane to grow when it is added, since every molecule needs its space. This chapter shows that the opposite can happen: in a fluid membrane of the lipid DPPC, replacing one lipid in ten by cholesterol makes the membrane shrink so much that the cholesterol appears to take no space at all. The lipids themselves are squeezed together, which is known as the condensing effect.
+
+The chapter also shows how to carry out a coarse-grained simulation, from an empty project to an area with an error estimate, and how to compare a series of such simulations.
+
+\section*{This requires}
+\index{Requirements!GROMACS}
+GROMACS, registered for the computer that runs the job (on Debian, \texttt{sudo apt install gromacs}; the runs below used version 2025.2). The Martini~3 force field~\cite{souza2021} and its lipids~\cite{pedersen2025} come with ECCE. There is nothing to draw or download.
+
+\section{Why beads}
+A membrane has to move for tens of nanoseconds before its area can be trusted. With every atom in place that is a job for a cluster. In a coarse-grained model, a bead stands for about four heavy atoms, or for four water molecules, so that DPPC becomes 12 beads instead of 130 atoms. There are fewer particles, and since the fast vibrations of the hydrogen atoms are gone, each time step can be 20~fs instead of the usual 2~fs. The 30~ns of each membrane in this chapter took between ten minutes and an hour and a quarter on four cores of a desktop computer, depending on what else the computer was doing.
+
+The price is detail. A bead has no hydrogen atoms, so nothing can be said about single hydrogen bonds. Areas, thicknesses and the mixing of lipids are what the model is made for.
+
+\section{Building and running one membrane}
+\index{GROMACS MD Study}
+The first membrane is pure DPPC, and all others are compared with it.
+\begin{enumerate}
+	\item In the Organizer, select a project and choose \menu{File > New > GROMACS MD Study...}. Name it \texttt{dppc}.
+	\item Select the study and add four tasks from \menu{File > New}: \menu{GROMACS MD Prepare...}, \menu{GROMACS MD Optimize...}, \menu{GROMACS MD Equilibrate...} and \menu{GROMACS MD Dynamics...}.
+	\item Open the editor of \texttt{Prepare}. Under \menu{Source}, choose \menu{Coarse-grained (Martini 3)}, and under \menu{Lipid 1}, choose \menu{DPPC (two saturated tails)}.
+	\item Set \menu{Temperature} to 323.15~K and \menu{Salt, NaCl} to 0. Leave 64 \menu{Lipids in each leaflet} and 15 \menu{Water beads per lipid}.
+	\item Press \menu{Build}, then \menu{Save}, and launch.
+	\item When it has finished, launch \texttt{Optimize}, \texttt{Equilibrate} (1~ns) and \texttt{Dynamics} (30~ns), each when the one before it is done. Their settings are those of Martini~3 already.
+\end{enumerate}
+The temperature matters. Real DPPC melts at about 314~K, and below that its tails lie straight and packed side by side in a gel, for which none of what follows holds.
+
+\section{Reading the area}
+\index{MD Analysis}
+\index{Area per lipid}
+\begin{enumerate}
+	\item Select \texttt{Dynamics} and open it in the \menu{Builder}. In \menu{Properties}, choose \menu{MD Analysis}.
+	\item Under \menu{Analysis}, choose \menu{Membrane: area per lipid and thickness}, and set \menu{Leave out the first (ns)} to 10, since the membrane is still finding its size there.
+	\item Press \menu{Run}.
+\end{enumerate}
+The area per lipid is the area of the box divided by the number of molecules in one leaflet. For pure DPPC it is 0.559~nm$^2$, the mean of three runs that started from different positions and velocities and gave 0.557, 0.560 and 0.561. The published value for the same model is 0.558~\cite{pedersen2025}, so the simulation does what the model should. The model itself is less good: the measured area at 323~K is 0.630~nm$^2$~\cite{kucerka2008}, and Martini~3 thus packs this lipid too tightly. What follows is therefore about the change when cholesterol is added, and not about the areas themselves.
+
+\section{Adding cholesterol}
+Make the same study again with \menu{CHOL (cholesterol)} as \menu{Lipid 2}, and with shares of 90 and 10~\%, 80 and 20~\%, 70 and 30~\%, and 60 and 40~\%. Every leaflet still has 64 molecules. Table~\ref{tab:membrane} gives the means of three runs of each. Its first four columns are read in ECCE: the numbers of molecules in the message after \menu{Build}, and the area and thickness in \menu{MD Analysis}. The last column is worked out from them below.
+
+\begin{table}[htbp]
+	\centering
+	\caption{One leaflet of 64 molecules at 323~K; means of three runs of 30~ns, the first 10~ns left out. The thickness is the distance between the phosphate groups of the two leaflets.}
+	\label{tab:membrane}
+	\begin{tabular}{cccccc}
+		\hline
+		DPPC & Chole- & Area per & Thickness & Area of & Area per\\
+		& sterol & molecule & & leaflet & cholesterol\\
+		& & (nm$^2$) & (nm) & (nm$^2$) & (nm$^2$)\\
+		\hline
+		64 & 0 & 0.559 & 4.10 & 35.8 & \\
+		58 & 6 & 0.501 & 4.30 & 32.1 & $-0.06 \pm 0.03$\\
+		51 & 13 & 0.462 & 4.40 & 29.6 & $0.08 \pm 0.01$\\
+		45 & 19 & 0.436 & 4.43 & 27.9 & $0.14 \pm 0.01$\\
+		38 & 26 & 0.415 & 4.42 & 26.6 & $0.21 \pm 0.01$\\
+		\hline
+	\end{tabular}
+\end{table}
+
+The area per molecule falls, but that alone proves nothing, because a small molecule has taken the place of a large one. The question is how much space the cholesterol adds. The leaflet with 13 cholesterols has an area of $64 \times 0.462 = 29.6$~nm$^2$. Its 51 DPPC would fill $51 \times 0.559 = 28.5$~nm$^2$ if they were packed as they are without cholesterol, and this leaves 1.1~nm$^2$ for 13 molecules, or 0.08~nm$^2$ each. In a crystal, a cholesterol molecule takes 0.38~nm$^2$~\cite{hofsass2003}. There is not nearly enough space for them, so it must have come from the DPPC. With 6 cholesterols the number is even negative, and the leaflet is slightly smaller than its DPPC alone would be.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{membrane/area.pdf}
+	\caption{The area of a leaflet (line) and the area that its DPPC would take if packed as in the pure membrane (dashed). The grey area between them is all the space that the cholesterol seems to occupy. It is nothing up to about 8 molecules, because the DPPC gives up as much space as the cholesterol needs.}
+	\label{fig:membrane-area}
+\end{figure}
+
+Figure~\ref{fig:membrane-area} shows the same for all five membranes. The two lines run together at first, and then part. Once the lipids have been squeezed together they have little left to give, and each further cholesterol has to bring its own space: from 19 to 26 cholesterols it adds 0.37~nm$^2$ for each, which is almost what it takes in the crystal.
+
+The thickness tells where the space came from. The membrane grows from 4.10 to 4.40~nm with 13 cholesterols and hardly changes after that. A lipid keeps its volume, so if it takes less area it must be longer: next to the stiff rings of the cholesterol, its tails have less room to bend, and they straighten. When the DPPC has no more space to give, beyond ca 20~\% cholesterol, the membrane stops growing thicker as well.
+
+\section{How far to trust it}
+The errors in Table~\ref{tab:membrane} come from the spread of the three runs. They are smaller than the effect in every row, but not by much in the first, where the difference between two large areas is divided by only 6 molecules. A single run of each composition is enough to see the trend, but not to claim that the number is negative.
+
+The same sum can be made with published simulations of DPPC and cholesterol at 323~K in which every carbon, nitrogen, oxygen and phosphorus atom is present. Their mean areas~\cite{edholm2005} give $-0.46$~nm$^2$ per added cholesterol at 10~\%, $-0.15$ at 20~\% and $-0.04$ at 30~\%. The condensing effect is thus real and not made by the beads, and Martini~3 gets its direction right but its size too small. For a question that hangs on the size of the effect, a model with all atoms is needed.

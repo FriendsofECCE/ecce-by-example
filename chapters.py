@@ -114,6 +114,8 @@ PLAN = [
   "qe-first-calculation", "Crystal structures|CIF|Unit cell|Supercell|Periodic models"),
  ("liquids", "Liquids by MD: density, diffusion and structure", "General Chemistry > Gases, liquids and solids",
   "gromacs-first-calculation md-speeds-and-diffusion", "GROMACS|Liquids|Diffusion coefficient|RDF|Density"),
+ ("membrane", "What cholesterol does to a membrane", "Biochemistry",
+  "gromacs-membrane gromacs-prepare md-analysis", "Martini 3|Membranes|Cholesterol|Coarse-grained models|Area per lipid"),
  ("diffraction", "Powder, single-crystal and fibre diffraction from a model", "General Chemistry > Diffraction",
   "fibre-diffraction", "Powder pattern|Single crystal|Precession photograph|Detector frame|Fibre diffraction|Debye scattering"),
  ("qe-settings", "Periodic DFT with Quantum ESPRESSO", "General Chemistry > Packing in solids",
