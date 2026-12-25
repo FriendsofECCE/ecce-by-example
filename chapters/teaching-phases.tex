@@ -17,7 +17,7 @@ Nothing beyond ECCE. ECCE-MD, the molecular dynamics program that comes with it,
 
 \section{Three runs}
 \index{Molecular dynamics}
-In a molecular dynamics simulation, the force on every atom is calculated from the positions of all the others, the atoms are moved according to Newton's equations over a short time step, here 2~fs, and the procedure is repeated many thousand times. Argon is well suited as an example, since its atoms form no chemical bonds and interact only through weak attraction at moderate distances and strong repulsion at short ones.
+In a molecular dynamics simulation, the force on every atom is calculated from the positions of all the others, the atoms are moved according to Newton's equations over a short time step, here 2~fs, and the procedure is repeated many thousand times. Argon is well suited as an example, since its atoms form no chemical bonds and interact only through weak attraction at moderate distances and strong repulsion at short ones. It was also the first real liquid to be simulated by molecular dynamics, by Aneesur Rahman in 1964~\cite{rahman1964}.
 
 The finished runs come with ECCE. In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Gases, liquids and solids}. The three are called \texttt{argon\_gas}, \texttt{argon\_liquid} and \texttt{argon\_solid}, and Table~\ref{tab:three-argons} lists what differs between them.
 
@@ -111,6 +111,3 @@ The simulations do not show transitions between the states. The volume is fixed 
 	\item In the liquid the atoms move ca 14~Å in 160~ps, whereas in the solid they remain within 0.4~Å of their positions. This difference in mobility is the reason why a liquid flows.
 	\item The speed of the atoms depends only on their mass and the temperature and does not distinguish the three states.
 \end{itemize}
-
-\section{History}
-The first simulation of a real liquid was one of argon. In 1964 Aneesur Rahman followed the motion of its atoms with the same kind of force and the same kind of repeating box as here~\cite{rahman1964}.
