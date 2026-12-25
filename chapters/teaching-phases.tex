@@ -1,3 +1,102 @@
-\chapter{Gases, liquids and solids}
+\chapter{Gas, liquid and solid}
 \label{ch:t-phases}
-\XXX[to be written: the same molecules in three phases from molecular dynamics: water vapour, liquid and ice]
+\index{ECCE-MD}
+\index{Argon}
+\index{Gases}\index{Liquids}\index{Solids}
+\eccexample{Examples > General Chemistry > Gases, liquids and solids}
+\checkedwith{9.8.0-dev}{8bfd45c2e}
+\helppage{ecce-md}
+\helppage{md-analysis}
+\helppage{md-speeds-and-diffusion}
+
+A gas is thin, a liquid flows and a solid keeps its shape. What do the atoms do that makes them so? This chapter simulates the same 256 argon atoms three times, as a gas, a liquid and a crystal, and shows that two simple measurements tell the three apart: how the neighbours of an atom are arranged, and how far an atom gets. Neither the speed of the atoms nor how closely they are packed does it alone. The pictures are meant for the classroom, and each simulation takes seconds.
+
+\section*{This requires}
+Nothing beyond ECCE. ECCE-MD, the molecular dynamics program that comes with it, runs on the computer at hand.
+
+\section{Three runs}
+\index{Molecular dynamics}
+Molecular dynamics works out the force on every atom from the positions of the others, moves all atoms a very short time ahead (here 2~fs), and does it again, many thousand times. Argon is the simplest substance to do this with. Its atoms form no bonds, attract each other weakly when they are close, and repel each other when they touch.
+
+The finished runs come with ECCE. In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Gases, liquids and solids}. The three are called \texttt{argon\_gas}, \texttt{argon\_liquid} and \texttt{argon\_solid}, and Table~\ref{tab:three-argons} lists what differs between them.
+
+\begin{table}[htbp]
+	\centering
+	\caption{The three simulations of 256 argon atoms. The box is a cube that repeats itself in all directions, so no atom ever meets a wall. The times are for two processors of a desktop computer.}
+	\label{tab:three-argons}
+	\begin{tabular}{lccccc}
+		\hline
+		& Temperature & Density & Edge of the & Simulated & Computing\\
+		& (K) & (g/cm$^3$) & box (Å) & time (ps) & time (s)\\
+		\hline
+		Gas & 300 & 0.032 & 81.0 & 400 & 5\\
+		Liquid & 90 & 1.38 & 23.1 & 160 & 8\\
+		Solid & 40 & 1.75 & 21.3 & 160 & 10\\
+		\hline
+	\end{tabular}
+\end{table}
+
+To make the gas or the liquid from the beginning:
+\begin{enumerate}
+	\item In the Organizer, select a project and choose \menu{File > New > ECCE-MD Calculation...}.
+	\item Open the \menu{Builder}, choose \menu{Tools > Add from SMILES...} and type \texttt{[Ar]}. Save the single atom and close the Builder.
+	\item Open the \menu{Editor}. In \menu{Theory Details}, set \menu{Copies of the structure} to 256 and \menu{Density} to 0.032~g/cm$^3$ for the gas, or 1.38 for the liquid.
+	\item In \menu{Run Type Details}, set \menu{Temperature} to 300~K for the gas, or 90~K for the liquid, and \menu{Steps} to 200\,000 or 80\,000. Set \menu{Equilibration steps} to a quarter of that. During the equilibration the atoms forget the regular pattern they were placed in, and it is left out of all averages.
+	\item Launch.
+\end{enumerate}
+The solid starts from a crystal instead: one argon atom in the \menu{Periodic Builder}, with 5.33~Å for all three edges, the space group \texttt{Fm-3m}, and then \menu{Replicate} to $4 \times 4 \times 4$ cells. The number of copies and the density are then ignored, since the crystal already has its box.
+
+\section{What the eye sees}
+\begin{figure}[htbp]
+	\centering
+	\XXX[figure: the three boxes at one scale]
+	\caption{The same 256 atoms as a gas, a liquid and a solid, drawn at one scale. Between the liquid and the solid there is hardly any difference in size; the gas needs 43 times the space of the liquid.}
+	\label{fig:three-argons}
+\end{figure}
+Figure~\ref{fig:three-argons} shows the end of each run. The gas is almost empty. If its atoms were spread evenly they would be 13~Å apart, more than three times the distance at which two argon atoms touch. In the liquid and the solid the atoms do touch, and this is why neither can be compressed much. From the size of the box alone, the liquid would pass for a solid that is a little loose.
+
+Play each run with \menu{Geometry Trace}. The gas atoms fly straight until two of them happen to meet. In the solid, every atom trembles about its own place. The liquid is the odd one: it is as crowded as the solid, but the atoms change places.
+
+\section{How the neighbours are arranged}
+\index{Radial distribution function}
+The radial distribution function $g(r)$ puts numbers on the picture. Stand on one atom, count the atoms at a distance $r$, and compare with the number that would be there if all atoms were spread at random. If $g(r) = 1$ the atom has no influence at that distance.
+\begin{enumerate}
+	\item Open the run in the Builder. In \menu{Properties}, choose \menu{MD Analysis}.
+	\item Under \menu{Analysis}, choose \menu{Radial distribution g(r)}, and press \menu{Run}.
+\end{enumerate}
+\begin{figure}[htbp]
+	\centering
+	\XXX[figure: g(r) of the gas, the liquid and the solid]
+	\caption{The radial distribution function of argon as a gas, a liquid and a solid. All three are zero below ca 3~Å, because two atoms can't be in the same place. After that the gas has one low peak, the liquid a few that fade away, and the solid sharp peaks all the way out.}
+	\label{fig:argon-gr}
+\end{figure}
+Figure~\ref{fig:argon-gr} gives each state a signature. In the gas there is one low peak at 3.9~Å: two atoms that meet attract each other and stay together a little longer than chance would have it. Beyond that, an atom doesn't know that the others exist. In the solid the peaks are sharp and go on to the edge of the box, since an atom's position fixes those of all the others. The liquid lies between. An atom has about 12 close neighbours just as in the solid, at 3.7~Å, but the peaks that follow are lower and wider, and a few atoms away the order is gone.
+
+In other words, a liquid looks like a solid from close by and like a gas from afar.
+
+\section{How far an atom gets}
+\index{Mean-square displacement}\index{Diffusion coefficient}
+The arrangement alone doesn't tell why a liquid flows: a glass is just as disordered, and it doesn't. For that we have to look at the motion.
+\begin{enumerate}
+	\item With \texttt{argon\_liquid} open, choose \menu{Properties > Displacement (MSD)}.
+	\item Choose \menu{Compare...} and tick the other two.
+\end{enumerate}
+\begin{figure}[htbp]
+	\centering
+	\XXX[figure: the displacements of the three compared]
+	\caption{The mean-square displacement: the square of the distance an atom has moved after a given time, averaged over all atoms. The solid's is flat, the liquid's grows in a straight line and the gas's grows far faster.}
+	\label{fig:argon-msd}
+\end{figure}
+The solid's curve in Figure~\ref{fig:argon-msd} is flat. However long we wait, its atoms are 0.4~Å from where they started, a tenth of the distance to the next atom. The liquid's curve is a straight line, which is the mark of a random walk: every atom is pushed about by its neighbours and forgets where it was heading. The slope gives a diffusion coefficient of $2.1 \times 10^{-5}$~cm$^2$/s, and during the whole run an atom of the liquid gets ca 14~Å, four atoms away. The curve of the gas first bends upwards, while the atoms fly freely, and straightens when they have had time to collide.
+
+This is the difference between a liquid and a solid. Both are full of atoms that touch, but only in the liquid do the atoms leave their neighbours.
+
+\section{What does not tell them apart}
+\index{Speed Distribution}
+It is tempting to say that the atoms of a solid stand still. They don't. The mean speed of argon depends on the temperature alone, and is 399~m/s in the gas at 300~K, 218~m/s in the liquid at 90~K and still 146~m/s in the solid at 40~K. An atom in the crystal thus moves at more than 500~km/h, but it is turned back after a fraction of an ångström. \menu{Properties > Speed Distribution} shows the speeds of each run together with the curve that Maxwell and Boltzmann predict, and that curve contains the temperature and the mass of the atom, but nothing about its neighbours.
+
+\section{What the simulation leaves out}
+The runs show three states but not how one turns into another. The box has a fixed size and no surface, so the liquid can't boil and the crystal has no edge from which to melt. The pressure can also puzzle: in such a small box it swings by a hundred bar from one moment to the next, and only its average means anything. For the gas that average is 19.7~bar, against 20.0 for an ideal gas of the same density and temperature. The atoms of a real gas attract each other, and this lowers the pressure a little.
+
+\section{History}
+The first simulation of a real liquid was one of argon. In 1964 Aneesur Rahman followed the motion of its atoms with the same kind of force and the same kind of repeating box as here~\cite{rahman1964}.

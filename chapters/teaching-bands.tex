@@ -1,0 +1,54 @@
+\chapter{Metal, semiconductor and insulator}
+\label{ch:t-bands}
+\index{ECCE-PW}
+\index{Band structure}
+\index{Metals}\index{Semiconductors}\index{Insulators}
+\eccexample{Examples > General Chemistry > Metals, semiconductors and insulators}
+\checkedwith{9.8.0-dev}{8bfd45c2e}
+\helppage{ecce-pw}
+\helppage{band-structure}
+
+Aluminium conducts electricity, table salt doesn't, and silicon does so a little, the more the hotter it gets. This chapter shows where the difference comes from. It calculates the energies that electrons can have in the three crystals, and draws them beside one another, so that the reason can be seen without any equations: in aluminium the filled levels end where empty ones begin, in silicon there is a small gap between them, and in salt a large one.
+
+\section*{This requires}
+Nothing beyond ECCE. ECCE-PW, the program for crystals that comes with it, runs on the computer at hand, and none of the three calculations takes more than about a minute on two processors.
+
+\section{From levels to bands}
+\index{Energy bands}
+In a molecule, atomic orbitals combine into molecular orbitals, as many as there were to begin with, each with an energy of its own. A crystal is a molecule without an end. With some $10^{23}$ atoms there are as many orbitals, and they lie so closely that the levels run together into bands. Between two bands there may be a gap, where no electron can be.
+
+The electrons fill the bands from below, two to each orbital. What matters is where they end. To carry a current, an electron has to be able to move into a slightly higher level that is empty. If the electrons end inside a band, there are such levels right above. If they fill a band to the top, the next empty level is on the other side of the gap.
+
+\section{The three calculations}
+The finished calculations come with ECCE: in the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Metals, semiconductors and insulators}. To make silicon from the beginning:
+\begin{enumerate}
+	\item In the Organizer, select a project and choose \menu{File > New > ECCE-PW Calculation...}.
+	\item In the \menu{Builder}, place one Si atom at 0, 0, 0 and one at 1.920, 1.109, 0.784~Å. In \menu{Tools > Periodic Builder}, choose \menu{Create Lattice} and give 3.84~Å for all three edges and 60° for all three angles. Save.
+	\item In the \menu{Editor}, open \menu{Run Type Details}. Tick \menu{Bands along a path} and \menu{Density of states}, and leave the path empty: ECCE knows the one that suits this lattice.
+	\item Launch, and open \menu{Properties > Band Structure} when the job has finished.
+\end{enumerate}
+The cell holds two atoms, the smallest piece from which the whole crystal can be built. The cube of eight atoms known from textbooks describes the same crystal, but its bands come out folded on top of each other and can't be read.
+
+Aluminium has one atom in the cell, at 0, 0, 0, edges of 2.864~Å and the same angles. Since it is a metal, choose \menu{Smearing (metal)} under \menu{Occupations} in \menu{Theory Details}. Otherwise the program would have to fill the same number of bands everywhere, which is just what a metal doesn't do.
+
+\section{Reading the bands}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.72\textwidth]{teaching-bands/aluminium.png}\\[4pt]
+	\includegraphics[width=0.72\textwidth]{teaching-bands/silicon.png}\\[4pt]
+	\includegraphics[width=0.72\textwidth]{teaching-bands/sodium_chloride.png}
+	\caption{The energy bands of aluminium (top), silicon (middle) and sodium chloride (bottom), as ECCE's \menu{Band Structure} panel draws them. The electrons fill everything up to the line at zero. In aluminium several bands cross that line. In silicon and sodium chloride the filled bands (blue) end there, and the empty ones (orange) begin only after a gap. The narrow plot to the right of each counts the levels at every energy.}
+	\label{fig:three-bands}
+\end{figure}
+Figure~\ref{fig:three-bands} shows the three with the same scale. Upwards is the energy of an electron, and the electrons fill all levels up to the line at zero. The horizontal axis is the direction and the wavelength of the electron's wave in the crystal, and the letters mark special directions; for the question asked here it is enough to look at what happens at the line.
+
+In \textbf{aluminium}, bands cross the line. Right above the last filled level there is an empty one, so an electron needs next to no energy to reach it, and the smallest voltage sets it moving. This is what makes a metal. The plot beside the bands says the same: there are levels at zero.
+
+In \textbf{sodium chloride}, no band crosses the line. The filled bands end there, and above them there is nothing for 5.1~eV. The filled bands are also much flatter than in the other two. They belong to the chloride ions, whose electrons stay where they are. Neither heat nor an ordinary voltage can lift an electron over such a gap.
+
+In \textbf{silicon}, the gap is there too, but it is small: 0.6~eV in this calculation and 1.1~eV in reality. Heat lifts a few electrons across, and more of them the hotter it gets. Silicon thus conducts better when it is warm, while a metal conducts worse. This is the simplest test to tell them apart.
+
+Silicon has something else to show. The top of the filled bands is at the point named $\Gamma$, but the bottom of the empty ones is somewhere else, close to X. Such a gap is called indirect. In sodium chloride both are at $\Gamma$, and the gap is direct.
+
+\section{How far to trust it}
+The gaps are too small. The method behind ECCE-PW, density functional theory with the PBE functional, gives silicon half of its measured gap, and no finer calculation of the same kind cures that. The order of the three and the shape of the bands are right, and those are what the pictures are for. A gap calculated in this way must not be quoted as a prediction.
