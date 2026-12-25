@@ -1,3 +1,22 @@
+% "At a glance": \eccexample, \runson, \helppage and \checkedwith at the head of a
+% chapter print nothing there; they are collected and set as one box after the
+% introduction, before the chapter's first section.
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage[skins,breakable]{tcolorbox}
+\newcommand{\glancerows}{}\newcommand{\glancehelp}{}\newcommand{\glancechecked}{}
+\newcommand{\glance}[2]{\gappto\glancerows{\textbf{\sffamily #1} & #2\\}}
+\newcommand{\printglance}{%
+	\ifboolexpr{test {\ifdefempty{\glancerows}} and test {\ifdefempty{\glancehelp}} and test {\ifdefempty{\glancechecked}}}{}{%
+		\ifdefempty{\glancehelp}{}{\gappto\glancerows{\textbf{\sffamily Help pages} & \glancehelp\\}}%
+		\ifdefempty{\glancechecked}{}{\gappto\glancerows{\textbf{\sffamily Checked with} & \glancechecked\\}}%
+		\par\medskip
+		\begin{tcolorbox}[enhanced, colback=ocre!6, colframe=ocre!6, borderline west={2.5pt}{0pt}{ocre},
+			boxrule=0pt, arc=0pt, left=10pt, right=8pt, top=5pt, bottom=5pt]
+			\small\begin{tabularx}{\linewidth}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}X@{}}\glancerows\end{tabularx}
+		\end{tcolorbox}\medskip
+		\gdef\glancerows{}\gdef\glancehelp{}\gdef\glancechecked{}}}
+\AddToHook{cmd/section/before}{\printglance}
 % Conventions used throughout the book.
 \newcommand{\ecceversion}{9.5.2}
 % Menu paths and controls: \menu{Tools > Diffraction...}, \ctrl{Calculate}
@@ -6,15 +25,15 @@
 % Commands and file names
 \newcommand{\cmd}[1]{\texttt{#1}}
 % The example set holding a chapter's finished calculation, when there is one (optional)
-\newcommand{\eccexample}[1]{\par\noindent\textit{Example set:} \menu{#1}\par}
+\newcommand{\eccexample}[1]{\glance{Example set}{\menu{#1}}}
 % Placeholder for a fact still to be checked (voice guide: never fill a gap)
 \newcommand{\XXX}[1][]{\textcolor{red}{\textbf{XXX}#1}}
 % The ECCE help page a chapter demonstrates (chapters.py check uses these)
-\newcommand{\helppage}[1]{\par\noindent\textit{Help page:} \texttt{#1}\par}
+\newcommand{\helppage}[1]{\ifdefempty{\glancehelp}{\gdef\glancehelp{\texttt{#1}}}{\gappto\glancehelp{, \texttt{#1}}}}
 % The ECCE release and commit a chapter's text (menus, steps, numbers) was
 % checked against: \checkedwith{9.5.2}{89feafcb0}. chapters.py check reports
 % chapters whose help pages changed in ECCE since that commit.
-\newcommand{\checkedwith}[2]{\par\noindent\textit{Checked with ECCE #1} {\tiny(#2)}\par}
+\newcommand{\checkedwith}[2]{\gdef\glancechecked{ECCE #1 {\tiny(#2)}}}
 % ECCE source paths a reference appendix describes (menus, settings);
 % chapters.py check lists commits to them since \checkedwith. Prints nothing.
 \newcommand{\eccesource}[1]{}
@@ -32,4 +51,6 @@
 \newcommand{\bookpath}[1]{{\urlstyle{tt}\path{#1}}}
 % Where a chapter's calculations run and how long they take, right under the title:
 % \runson{a laptop}{under a minute}. Measured times only.
-\newcommand{\runson}[2]{\par\noindent\textit{Runs on:} #1; #2.\par}
+\newcommand{\runson}[2]{\glance{Runs on}{#1}\glance{Takes}{#2}}
+% The overview that opens a part: a heading of its own, so that it doesn't float on an empty page.
+\newcommand{\partintro}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{\texorpdfstring{\color{ocre}}{}#1}}
