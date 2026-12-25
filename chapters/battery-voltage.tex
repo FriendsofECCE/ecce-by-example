@@ -1,0 +1,78 @@
+\chapter{The voltage of a lithium battery}
+\label{ch:battery-voltage}
+\index{ECCE-PW}
+\index{Batteries}
+\index{Intercalation}
+\index{Titanium disulfide}
+\runson{a laptop with four cores}{4~minutes for the three calculations on two processors of a desktop computer}
+\checkedwith{9.8.0-dev}{9148f33a6}
+\helppage{ecce-pw}
+\helppage{importing-a-structure}
+
+The voltage of a battery is determined by the energy released when an ion and an electron move from one electrode to the other. For a lithium battery this energy can be calculated from the total energies of three crystals: the cathode without lithium, the cathode with lithium, and metallic lithium. This chapter calculates the voltage of a cell with a cathode of titanium disulfide, \chem{TiS2}, the material of the first rechargeable lithium batteries~\cite{whittingham1976}. The same procedure can be applied to other electrode materials.
+
+\section*{This requires}
+Nothing beyond ECCE. The calculations are carried out with ECCE-PW, and the crystal structures are taken from the Crystallography Open Database, which requires a network connection.
+
+\section{Intercalation}
+Titanium disulfide consists of layers in which each titanium atom is surrounded by six sulfur atoms. The layers are held together by weak dispersion forces, and lithium ions can enter the space between them without breaking any bonds in the layers. This process is called intercalation. During discharge, lithium metal at the anode is oxidised, the lithium ions move through the electrolyte into the cathode, and the electrons reach the cathode through the external circuit. The overall reaction is
+\begin{equation*}
+	\ce{Li + TiS2 -> LiTiS2}
+\end{equation*}
+One electron is transferred for each lithium atom, and the average voltage is therefore the energy of the reaction divided by the charge of one electron,
+\begin{equation*}
+	V = \frac{E(\ce{TiS2}) + E(\ce{Li}) - E(\ce{LiTiS2})}{e}.
+\end{equation*}
+With energies in electronvolts, the voltage in volts is numerically equal to the reaction energy with the opposite sign. The expression uses total energies in place of Gibbs energies. For reactions between solids the difference is small, since the contributions of entropy and volume are small.
+
+\section{Procedure}
+\begin{enumerate}
+	\item In the Organizer, select a project and choose \menu{File > New > ECCE-PW Calculation...} three times. Name the calculations \texttt{tis2}, \texttt{litis2} and \texttt{li}.
+	\item Open \texttt{tis2} in the \menu{Builder} and choose \menu{File > Add Structure > From a Database...}. Select the Crystallography Open Database, search for the identifier 1537865, select the entry and press \menu{Open}. Save. Do the same for \texttt{litis2} with the number 1529788.
+	\item For \texttt{li}, choose \menu{Tools > Add from SMILES...} and type \texttt{[Li]}. In \menu{Tools > Periodic Builder}, press \menu{Create Lattice}, set \menu{Cell Type} to \menu{Lattice}, type 3.5093 for \menu{a}, \menu{b} and \menu{c}, choose \texttt{Im-3m} under \menu{Sym. Group} and press \menu{Generate}. Save.
+	\item In the \menu{Editor} of each calculation, open \menu{Theory Details} and choose \menu{Smearing (metal)} under \menu{Occupations}. Leave the cutoff and the $k$-points at their automatic values.
+	\item For \texttt{tis2} and \texttt{litis2}, choose the run type \menu{Geometry} and leave \menu{Optimize the cell too} unselected, so that the atoms are relaxed in the measured cell. For \texttt{li}, choose \menu{Energy}, since its atoms are fixed by symmetry.
+	\item Launch the three calculations.
+	\item When they have finished, choose \menu{Tools > Energy Calculator...}. The cell of lithium holds two atoms, so the reaction is written for two: under \menu{Side A}, choose \texttt{tis2} with the coefficient 2 and \texttt{li} with the coefficient 1, and under \menu{Side B}, choose \texttt{litis2} with the coefficient 2.
+	\item Read the difference between the two sides in electronvolts. Two electrons are transferred, so the voltage is half of this difference, with the opposite sign.
+\end{enumerate}
+
+\section{Results}
+\begin{table}[htbp]
+	\centering
+	\caption{The average voltage of a cell with lithium metal and titanium disulfide, from this calculation, from a published calculation with the same functional, and from experiment.}
+	\label{tab:battery-voltage}
+	\begin{tabular}{lc}
+		\hline
+		& Voltage (V)\\
+		\hline
+		ECCE-PW, PBE, measured cells & 1.92\\
+		ECCE-PW, PBE, relaxed cells & 1.88\\
+		Published, PBE~\cite{isaacs2020} & ca 1.9\\
+		Experiment, average over the discharge~\cite{isaacs2020} & ca 2.2\\
+		\hline
+	\end{tabular}
+\end{table}
+The calculated voltage is 1.92~V (Table~\ref{tab:battery-voltage}). It agrees with a published calculation with the same density functional and is ca 0.3~V lower than the experimental average. Density functionals of this type generally underestimate the voltages of intercalation compounds. The numerical accuracy of the calculation is much better than this difference: a higher cutoff or a denser grid of $k$-points changes the voltage by less than 0.01~V.
+
+The voltage of a real cell decreases during the discharge, from ca 2.5~V for a fresh cell~\cite{nobel2019}. The calculation uses only the compositions at the beginning and at the end, and it therefore gives the average and not the shape of the discharge curve. To obtain the curve, structures of intermediate composition have to be included, which requires larger cells.
+
+\section{Electronic structure of the cathode}
+\begin{figure}[htbp]
+	\centering
+	\XXX[figure: density of states of TiS2 and LiTiS2]
+	\caption{The density of states of \chem{TiS2} (top) and \chem{LiTiS2} (bottom).}
+	\label{fig:battery-dos}
+\end{figure}
+Lithium enters the cathode as an ion, and its electron is transferred to the host. The density of states shows where (Figure~\ref{fig:battery-dos}). In \chem{TiS2} the bands formed mainly by sulfur are filled, and the band above them, formed by the 3d orbitals of titanium, is practically empty. In \chem{LiTiS2} this band contains the additional electron, and the material is a metal. A cathode has to conduct electrons as well as ions. In this calculation \chem{TiS2} is a semimetal and \chem{LiTiS2} a metal, so that the condition is fulfilled during the whole discharge.
+
+\section{Volume change}
+According to the measured structures, the volume of the cathode increases by 12~\% when lithium is inserted, mainly by an increase in the distance between the layers. This repeated expansion and contraction is one of the causes of the loss of capacity in batteries. The calculation does not reproduce it. When the cells are relaxed, the volume decreases by 1~\%, because the functional lacks dispersion forces and places the layers of \chem{TiS2} 12~\% too far apart. The voltage is hardly affected, since little energy is needed to separate the layers, but the volume change must be taken from measured structures or from a calculation with a dispersion correction, for example in Quantum ESPRESSO or CP2K.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The average voltage of the Li/\chem{TiS2} cell is calculated as 1.92~V from three total energies, ca 0.3~V below the experimental average.
+	\item The error is caused by the density functional and not by the cutoff or the $k$-points. The method is better suited to comparing electrode materials than to predicting the voltage of a single one.
+	\item The electron of lithium enters the empty 3d band of titanium, and the cathode becomes metallic.
+	\item The change in volume on discharge cannot be obtained with a functional that lacks dispersion.
+\end{itemize}

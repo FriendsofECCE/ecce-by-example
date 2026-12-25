@@ -120,6 +120,8 @@ PLAN = [
   "fibre-diffraction", "Powder pattern|Single crystal|Precession photograph|Detector frame|Fibre diffraction|Debye scattering"),
  ("qe-settings", "Periodic DFT with Quantum ESPRESSO", "General Chemistry > Packing in solids",
   "qe-choosing-settings", "Quantum ESPRESSO|k-points|Cutoff|Pseudopotentials|vc-relax"),
+ ("battery-voltage", "The voltage of a lithium battery", "",
+  "ecce-pw importing-a-structure energy-calculator", "Batteries|Intercalation|Titanium disulfide|ECCE-PW"),
  ("cp2k", "Periodic structures in CP2K", "Getting Started",
   "cp2k-scf cp2k-basis-potential", "CP2K|GTH pseudopotentials|SCF convergence"),
  ("mlp", "Machine-learned potentials (MACE)", "Materials Chemistry",
