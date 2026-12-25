@@ -40,14 +40,20 @@ All calculations use B3LYP with D3(BJ) dispersion and the def2-SVPD basis set, w
 \end{description}
 
 \section{Procedure}
-\index{Energy Calculator}\index{Vibrational Frequencies panel}\index{IRC Path panel}
+\index{Compare Energies}\index{Vibrational Frequencies panel}\index{IRC Path panel}
 \begin{enumerate}
 	\item In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{Organic Chemistry} and choose \menu{OK}. Open the topic \menu{Substitution vs elimination}.
-	\item Open \texttt{f\_etcl\_sn2\_ts} in the Viewer and choose \menu{Properties > Vibrational Frequencies}. The first mode has an imaginary frequency, shown as a negative number. Select it and play it: the fluoride approaches the carbon while the chloride leaves on the opposite side, and the three hydrogens flip through a plane like an umbrella in the wind. Do the same for \texttt{f\_etcl\_e2\_ts}, where the mode moves a hydrogen from carbon to fluoride while the C--Cl bond stretches.
+	\item Open \texttt{f\_etcl\_sn2\_ts} in the Viewer and choose \menu{Properties > Vibrational Frequencies}. One mode has an imaginary frequency, shown as a negative number; it follows the six modes at zero, which are the motion of the whole system. Select it and play it: the fluoride approaches the carbon while the chloride leaves on the opposite side, and the three groups on the carbon, two hydrogen atoms and the methyl group, move through a plane to the other side. Do the same for \texttt{f\_etcl\_e2\_ts}, where the mode moves a hydrogen from carbon to fluoride while the C--Cl bond stretches.
 	\item Open \texttt{f\_etcl\_sn2\_irc} in the Viewer and choose \menu{Properties > IRC Path}. The plot shows the energy against the reaction coordinate, and the playback buttons under it play the structures along the path, with 50~ms between points by default. Play it, and then the E2 path.
-	\item Select the complex, the two transition states and the two products in the Organizer and choose \menu{Tools > Energy Calculator}. Choose the complex as the reference and read the energy of each structure relative to it, in kJ/mol.
+	\item Select the complex, the two transition states and the two products in the Organizer, right-click and choose \menu{Compare Energies...}. The column \texttt{dE} gives each energy relative to the lowest one, that of the substitution product. Subtract the value of the reactant complex, 114.9~kJ/mol, from the others to obtain the energies relative to the complex.
 \end{enumerate}
-\XXX[figures: the SN2 and E2 transition states with their imaginary modes; the two IRC paths; the Energy Calculator table]
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{mechanisms/transition-states.png}
+	\caption{The transition states of \ce{F-} and \ce{CH3CH2Cl} for substitution (S\textsubscript{N}2, left) and elimination (E2, right), seen from the side and drawn at the same scale. The arrows show the motion of the atoms in the mode with the imaginary frequency. On the left, the attacked carbon atom moves between fluorine and chlorine. On the right, a hydrogen atom moves between carbon and fluorine. The direction of the arrows is arbitrary, since each reaction can run both ways. Carbon is grey, hydrogen white, fluorine light green and chlorine dark green.}
+	\label{fig:mech-ts}
+\end{figure}
+\XXX[figure: the two IRC paths]
 
 \section{Results}
 \index{Activation energy}\index{Reaction energy}
@@ -65,7 +71,7 @@ Relative to the reactant complex, the electronic energies are:
 \end{center}
 Both barriers are small, which is typical of an anion reacting in the gas phase, where the energy of the ion--molecule complex is already well below that of the separated reactants. The E2 transition state lies about 4~kJ/mol below the S\textsubscript{N}2 one, so elimination is somewhat faster, while the substitution product is about 60~kJ/mol more stable than the elimination products. Fluoride and chloroethane are therefore a case where the faster reaction is not the one that gives the more stable product, which is the distinction between kinetic and thermodynamic control. Since neither reaction is reversible under these conditions, the outcome is decided by the barriers, and the calculation predicts more elimination than the stable substitution product would suggest. Note that these are electronic energies; a comparison of Gibbs energies needs frequencies for the complex and the products as well, and with barriers this close it could change the ranking.
 
-The imaginary frequencies differ in a way that follows from what moves. The S\textsubscript{N}2 mode moves heavy atoms, carbon between fluorine and chlorine, and has a low imaginary frequency; the E2 mode is dominated by a hydrogen moving between carbon and fluorine, and its curvature is larger.
+The imaginary frequencies differ in a way that follows from what moves. The S\textsubscript{N}2 mode moves heavy atoms (Figure~\ref{fig:mech-ts}), carbon between fluorine and chlorine, and has a low imaginary frequency; the E2 mode is dominated by a hydrogen moving between carbon and fluorine, and its curvature is larger.
 
 The IRCs in the example set show each transition state's path towards the reactant complex and the products, but each of them stops on one side at the point limit of the run, before reaching the minimum; the run was made to keep the stored output small. Playing them shows the mechanism, and a complete path from minimum to minimum needs the IRC rerun with more points.
 \XXX[when the IRCs are rerun to reach both minima (ECCE \#1098), replace this paragraph and add the joined playback]
