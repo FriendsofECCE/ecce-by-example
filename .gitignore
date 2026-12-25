@@ -16,3 +16,7 @@ main-blx.bib
 main.pdf
 __pycache__/
 calculations/scans/raw/
+
+JOBS.md
+notes-audit-*.md
+*.facts.md
