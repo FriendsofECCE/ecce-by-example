@@ -29,8 +29,8 @@ Vina describes the receptor and the ligand by atom types (aromatic or aliphatic 
 Docking in ECCE starts from one structure that holds both the receptor and the ligand, so that the two are told apart by atom numbers.
 \begin{enumerate}
 	\item In the Organizer, make a project, and in it choose \menu{File > New} and the Vina docking calculation; call it \texttt{t4l-benzene}.
-	\item Open the Builder on it (\menu{Builder} below the calculation's details), choose \menu{File > Import...} and open \texttt{181L.pdb}. If the reader asks which model, alternate location or chain to use, keep the first model and all chains.
-	\item Remove the crystal water: \menu{Edit > Select Solvent}, then \menu{Edit > Delete}. Remove any other heteroatoms that are not the ligand in the same way, selecting them in the 3-D view.
+	\item Open the Builder on it (\menu{Builder} below the calculation's details), choose \menu{File > Add Structure > From This Computer...} and open \texttt{181L.pdb}, which is downloaded from \url{https://files.rcsb.org/download/181L.pdb}. If the reader asks which model, alternate location or chain to use, keep the first model and all chains.
+	\item Remove the crystal water: \menu{Edit > Select Solvent}, then \menu{Edit > Delete Selection} (\textsf{Ctrl+D}). Remove any other heteroatoms that are not the ligand in the same way, selecting them in the 3-D view.
 	\item The crystal structure has no hydrogen atoms, and Vina needs the polar ones. Choose \menu{Build > Add Hydrogen}.
 	\item Find the ligand's atom numbers: click one atom of the benzene and choose \menu{Edit > Select Molecule}; the status line gives the selected atoms' numbers. Write them down, since the next step needs them.
 	\item Save with \menu{File > Save}.
