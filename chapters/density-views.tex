@@ -26,9 +26,9 @@ For any calculation that stores orbitals, the \menu{MOs} panel lists every orbit
 \section{Procedure}
 \index{MOs panel}\index{Charges!Natural (NPA), computed by ECCE}
 \begin{enumerate}
-	\item Open the finished gauche-butadiene calculation of Chapter~\ref{ch:scans} in the Viewer (\menu{Tools > Viewer...}) and choose \menu{Properties > Orbitals > MOs}. The table lists every orbital with its energy, occupation, symmetry and the atoms it sits on; the HOMO is selected when the panel opens.
+	\item Open the finished gauche-butadiene calculation of Chapter~\ref{ch:scans} in the Viewer (\menu{Tools > Viewer...}) and choose \menu{Properties > MOs}. The table lists every orbital with its energy, occupation, symmetry and the atoms it sits on; the HOMO is selected when the panel opens.
 	\item Click \ctrl{Compute} to draw the selected orbital as a surface, then select the next row, the LUMO, and click \ctrl{Compute} again. The line below the table gives each orbital's composition by atom and shell.
-	\item Choose \menu{Properties > Charges > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation; tick \ctrl{Show in viewer} to colour the atoms by charge. Choose \menu{Hirshfeld Charges} for comparison. They are present only if \ctrl{Hirshfeld charges} was ticked in \ctrl{Runtype Details...} of the Calculation Editor before the calculation was launched.
+	\item Choose \menu{Properties > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation; tick \ctrl{Show in viewer} to colour the atoms by charge. Choose \menu{Hirshfeld Charges} for comparison. They are present only if \ctrl{Hirshfeld charges} was ticked in \ctrl{Runtype Details...} of the Calculation Editor before the calculation was launched.
 	\item Repeat the three steps for the ethene calculation.
 \end{enumerate}
 The same natural charges are printed on the command line by \cmd{ecce-npa}, with the populations of each shell and the natural electron configuration of each atom.

@@ -31,7 +31,7 @@ In a periodic calculation the electronic states also depend on a wave vector $\m
 	\index{Periodic Builder!replicate}
 	\item Save the structure (\menu{File > Save}). In the Calculation Editor keep the theory \menu{QS} / \menu{GPW} and the defaults of \ctrl{Theory Details...}: PBE, the DZVP-MOLOPT-SR-GTH basis set, GTH-PBE pseudopotentials, a cutoff of 400~Ry and orbital-transformation (OT) SCF. Choose the run type \menu{Energy}; \menu{Forces on atoms} in \ctrl{Runtype Details...} is ticked by default. Launch on four processors.
 	\item Make a second calculation from the first (\menu{New from This > Duplicate}) with the run type \menu{Geometry}. The atoms move to their minimum while the cell stays as measured, since ECCE does not yet offer a cell optimisation for CP2K.
-	\item Open the optimisation in the Viewer and choose \menu{Properties > Geometry > Geometry Trace}. Then choose \menu{Tools > Diffraction...}, once for the start structure and once for the optimised one, to calculate their powder patterns.
+	\item Open the optimisation in the Viewer and choose \menu{Properties > Geometry Trace}. Then choose \menu{Tools > Diffraction...}, once for the start structure and once for the optimised one, to calculate their powder patterns.
 	\index{Diffraction!powder pattern}
 \end{enumerate}
 
