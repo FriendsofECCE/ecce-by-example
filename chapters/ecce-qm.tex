@@ -40,6 +40,12 @@ Chapter~\ref{ch:first-calculation} optimises water with ECCE-QM and looks at its
 	\item In the Calculation Editor, set \menu{Spin Mult.} to Triplet, \menu{Theory} to DFT with B3LYP, the basis set def2-SVP and the run type \menu{Energy}. Keep the restricted open-shell orbitals of the default.
 	\item Launch, and when the job has finished open \menu{Properties > Orbitals > MOs} in the Viewer.
 \end{enumerate}
-\XXX[run: confirm the Teaching > Diatomics O2 entry and the editor wording for the multiplicity; the two singly occupied pi* orbitals with their energies; figure]
+The same calculation is among the example calculations: \menu{General Chemistry}, topic \menu{Molecular orbitals of diatomics}, \texttt{O2\_paired\_orbitals}. It uses the basis set 6-31G* and an optimised bond length of 1.214~\AA, and its energies therefore differ somewhat from those of the calculation above.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{ecce-qm/o2-orbitals.png}
+	\caption{The two singly occupied orbitals of triplet \chem{O2}, MO~8 (left) and MO~9 (middle), and the orbital list (right). Both are $\pi^*$ orbitals: the sign of the wave function, shown by the colour, changes between the two atoms and across a plane that contains the bond. They are drawn from the same direction and at the same isovalue, 0.05, and differ only by a rotation of 90° about the bond. Both have the energy $-0.300$~Hartree and hold one electron each. Restricted open-shell B3LYP/6-31G*, from the example \texttt{O2\_paired\_orbitals}.}
+	\label{fig:qm-o2}
+\end{figure}
 
-The orbital list shows two singly occupied orbitals of the same energy, the two $\pi^*$ orbitals, each holding one electron, which is the molecular-orbital explanation of oxygen's paramagnetism and one of the classic successes of the theory over the Lewis picture, which pairs every electron. With restricted open-shell orbitals each spatial orbital has one energy, which makes the diagram easy to read; an unrestricted calculation, chosen in \menu{Theory Details}, gives separate $\alpha$ and $\beta$ orbitals with slightly different energies.
+The orbital list shows two singly occupied orbitals of the same energy, the two $\pi^*$ orbitals, MO~8 and MO~9 (Figure~\ref{fig:qm-o2}). Each of them holds one electron, which is the molecular-orbital explanation of oxygen's paramagnetism and one of the classic successes of the theory over the Lewis picture, which pairs every electron. With restricted open-shell orbitals each spatial orbital has one energy, which makes the diagram easy to read; an unrestricted calculation, chosen in \menu{Theory Details}, gives separate $\alpha$ and $\beta$ orbitals with different energies. In the example \texttt{O2\_spins\_separate}, the two $\pi^*$ orbitals are occupied in the $\alpha$ set, at $-0.304$~Hartree, and empty in the $\beta$ set, at $-0.108$~Hartree.

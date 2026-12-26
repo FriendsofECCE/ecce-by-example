@@ -44,11 +44,22 @@ All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, a
 	\item When the search has finished, check that it has exactly one imaginary frequency, select it and choose \menu{New from This > Continue from Last Geometry} with the run type \menu{IRC}, both directions, an analytic initial Hessian and up to 60 steps per direction. Launch.
 	\item Select the separated reactants, the transition state and cyclohexene, and choose \menu{Tools > Energy Calculator} for the activation and reaction quantities at 298.15~K.
 \end{enumerate}
-\XXX[figures: the TS with its imaginary mode; the IRC Path; the Energy Calculator table for activation and reaction]
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=6.5cm]{reaction-rates/da-ts.png}
+	\caption{The transition state of the Diels--Alder reaction of butadiene (top) and ethene (bottom). The arrows show the motion of the atoms in the mode with the imaginary frequency, 532\,$i$~cm$^{-1}$. The four carbon atoms that form the new bonds move towards each other at the same time, so both bonds form in one step. The two forming bonds are 2.24~\AA\ long and are not drawn. The direction of the arrows is arbitrary. B3LYP-D3(BJ)/def2-TZVP, ORCA.}
+	\label{fig:rates-ts}
+\end{figure}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=11cm]{reaction-rates/da-path.png}
+	\caption{The energy along the reaction path (IRC) of the Diels--Alder reaction, relative to its first point, where butadiene and ethene are 3.04~\AA\ apart. The energy rises by 66~kJ/mol to the transition state and then falls by 222~kJ/mol to cyclohexene. There is one maximum and no intermediate, as expected for a concerted reaction. The horizontal axis counts the calculated points, which are not equally far apart. The diamond marks the point shown in the Viewer.}
+	\label{fig:rates-path}
+\end{figure}
 
 \section{Results}
 \index{Diels--Alder reaction}
-The transition state has one imaginary frequency, 532\,$i$~cm$^{-1}$, whose motion brings the two ends of butadiene and the two carbons of ethene together. The two forming C--C bonds are 2.236 and 2.239~\AA\ long, practically equal, so both bonds form together, a synchronous concerted reaction, as the symmetry of the reactants leads us to expect. The IRC runs from the transition state downhill in both directions: forward to the product, where the new bonds are 1.545~\AA, the C--C single bond of cyclohexene, and backward to a reactant complex with the carbons 3.04~\AA\ apart, which is as far as the 60 steps went before the path reached the flat region of the loosely bound complex.
+The transition state has one imaginary frequency, 532\,$i$~cm$^{-1}$, whose motion brings the two ends of butadiene and the two carbons of ethene together (Figure~\ref{fig:rates-ts}). The two forming C--C bonds are 2.236 and 2.239~\AA\ long, practically equal, so both bonds form together, a synchronous concerted reaction, as the symmetry of the reactants leads us to expect. The IRC (Figure~\ref{fig:rates-path}) runs from the transition state downhill in both directions: forward to the product, where the new bonds are 1.545~\AA, the C--C single bond of cyclohexene, and backward to a reactant complex with the carbons 3.04~\AA\ apart, where the calculation stopped after 50 of the 60 steps allowed, because the gradient had fallen below its convergence limit. The energy surface is nearly flat there, and this point is not the minimum of the loosely bound complex. The transition state lies 66.3~kJ/mol above this first point and 67.2~kJ/mol above the separated reactants, so the two references differ by only 0.9~kJ/mol.
 
 Relative to the separated reactants at 298.15~K and 1~atm, the thermochemistry is:
 \begin{center}
