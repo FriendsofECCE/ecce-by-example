@@ -36,7 +36,7 @@ On a cluster the set-up runs on the login node over the machine's connection; ch
 	\item Make an MLP calculation \texttt{si-mace} in the same project as the silicon of Chapter~\ref{ch:qe-settings}, and build the same cell in the Builder (Periodic Builder, $a = 5.43$~\AA, \texttt{Fd-3m}, \menu{Generate}); or select \texttt{si-scf} and use \menu{New from This > Continue in Another Code...} with MLP (MACE), which brings the structure and its cell along.
 	\item In the Calculation Editor, keep the theory \menu{MACE} with the model \texttt{medium-mpa-0}, and choose the run type \menu{Geometry}. Under \menu{Runtype Details...}, tick \menu{Relax the cell as well as the atoms}, and keep the force limit of 0.05~eV/\AA.
 	\item Launch. The relaxation of eight atoms takes seconds.
-	\item In the Viewer, the Geometry Trace shows the steps, and the final cell length is in the structure's lattice parameters.
+	\item In the Viewer, the Geometry Trace shows the steps, and \menu{Properties > Geometry > Unit Cell} shows the final cell: \menu{a}, \menu{b}, \menu{c}, the angles, the volume and the density, each beside its value in the first step.
 \end{enumerate}
 \XXX[run: confirm that Continue in Another Code offers MLP (MACE) and Quantum ESPRESSO here and carries the cell; the MACE lattice constant of silicon with medium-mpa-0, number of steps and time; figure: the trace]
 

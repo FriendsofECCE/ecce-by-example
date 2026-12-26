@@ -39,19 +39,18 @@ All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, a
 \begin{enumerate}
 	\item Optimise ethene and the gauche (s-\emph{cis}) butadiene separately, so that each is a minimum with its thermochemistry.
 	\begin{enumerate}
-		\item For ethene, select the project in the Organizer, choose \menu{File > New > ORCA Calculation...} and enter the name \texttt{ethene}. Click \menu{Builder}, choose \menu{Tools > Add from SMILES...}, click in the text field, type \texttt{C=C} and click \menu{OK}. Choose \menu{File > Save}.
+		\item For ethene, select the project in the Organizer, choose \menu{File > New > ORCA Calculation...} and enter the name \texttt{ethene}. Click \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C=C} and click \menu{OK}. Choose \menu{File > Save}.
 		\item Return to the Organizer by its tab at the top of the window, and click \menu{Editor}. Choose def2-tzvp in the \menu{Quick Basis Menu} and set \menu{Theory} to \menu{RDFT}. In \menu{Theory Details...}, \menu{Functional} is B3LYP from the start; set \menu{Correction}, under \menu{Dispersion}, to \menu{D3BJ}. Set \menu{Runtype} to \menu{GeoVib}, save, and launch.
 		\item For butadiene, use the \menu{GeoVib} calculation of the gauche conformer from Chapter~\ref{ch:scans}, which has the same settings. Select it in the Organizer and choose \menu{Edit > Copy}, then select the project of this chapter and choose \menu{Edit > Paste}.
 	\end{enumerate}
-	\item Build cyclohexene. In a new ORCA calculation, open the \menu{Builder}, choose \menu{Tools > Add from SMILES...}, click in the text field, type \texttt{C1CCC=CC1} and click \menu{OK}. Save it, and optimise it with the settings of step~1.
+	\item Build cyclohexene. In a new ORCA calculation, open the \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C1CCC=CC1} and click \menu{OK}. Save it, and optimise it with the settings of step~1.
 	\item Build the reactant complex from the optimised cyclohexene. The search maps the atoms of the reactant onto those of the product, and a complex made from the product has the same atom numbers. In a cyclohexene built from \texttt{C1CCC=CC1}, atoms 4 and 5 form the double bond, and atoms 1 and 2, with the hydrogen atoms 7 to 10, are on the opposite side of the ring. Atoms 1 and 2 become ethene and atoms 3 to 6 butadiene. Nothing is deleted; the CH$_2$CH$_2$ group is moved away from the rest.
 	% Steps 1 to 4 and 6 carried out in order, from a fresh start, in the windows of 9.7.0 (1366 x 768), up to Launch; the
 	% inputs have B3LYP, def2-TZVP, D3BJ and the run type. Finished results were imported or copied in instead of run.
 	% C1CCC=CC1 freshly built: C4=C5, C1/C2 with H7-H10. Complex: C6H10, 46 electrons, 1-6 3.884, 2-3 3.927.
 	% Generate Bonds only adds bonds, so the two long ones stay. Deleting them instead leaves markers that are saved as
 	% atoms (Nub, 50 electrons).
-	% Energy Calculator: the reaction row agrees with the table. 9.7.0 to 9.7.3 read a NEB-TS output only as far as the
-	% orbitals (ECCE commit 6100ce9cb, not in 9.7.3); with that fix the activation row agrees with the table too.
+	% Energy Calculator: the reaction row agrees with the table. The activation row needs ECCE 9.8 or later.
 	% UNTESTED: the launches, and the result of the separate Vibration calculation (its input was checked).
 	\begin{enumerate}
 		\item In the Organizer, right-click the finished calculation of cyclohexene, choose \menu{New from This > Continue from Last Geometry}. Give the new calculation a name of its own, such as \texttt{reactant-complex}, with \menu{Edit > Rename}, and click \menu{Builder}. Choose \menu{Options > Atom Labels > Element with Number} to see the numbers of the atoms.
@@ -71,14 +70,13 @@ All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, a
 	\end{enumerate}
 	\item When the search has finished, check that it has exactly one imaginary frequency. The path is then calculated from a copy.
 
-	ECCE~9.7.0 to 9.7.3 do not read the energies, the frequencies and the final structure from the output of this search. With these versions, select the project, choose \menu{File > Import Calculation from Output File...} and open \texttt{orca.orcaout} in the run directory of the search. Make a copy of the imported calculation with \menu{New from This > Continue from Last Geometry}, set its \menu{Runtype} to \menu{Vibration}, save and launch. This calculation has the frequencies and the thermochemistry of the transition state. For the path, make a second copy of the imported calculation and go directly to step~(b).
-	% 9.7.0: a copy of a NEB-TS calculation stays in the TS Search view, whose Runtype list has no IRC. Clearing the
-	% reactant and the product, saving and reopening leaves that view. Tried in the windows up to Save.
+	% Written from the source and the help of 9.8, not tried in a window.
 	\begin{enumerate}
-		\item Right-click the calculation in the Organizer, choose \menu{New from This > Continue from Last Geometry}, and click \menu{Editor}. The copy still shows the fields of the search, and its list of run types has no \menu{IRC}. Set \menu{Reactant} and \menu{Product} to \menu{(none)}, click \menu{Save}, close the tab of the Editor, and click \menu{Editor} again. If ECCE reports that the input file was edited, choose \menu{Regenerate}, here and in the next step.
-		\item Set \menu{Runtype} to \menu{IRC}. In \menu{Runtype Details...}, set \menu{Max Steps per direction} to 60, and check that \menu{Direction} is \menu{Both} and \menu{Initial Hessian} is \menu{Analytic}. Save and launch.
+		\item Right-click the calculation in the tree of the Organizer, choose \menu{New from This > Continue from Last Geometry}, and click \ctrl{Editor}. The copy starts from the transition state, without reactant and product, and its \menu{Runtype} is \menu{IRC}.
+		\item In \ctrl{Runtype Details...}, set \menu{Max Steps per direction} to 60, and check that \menu{Direction} is \menu{Both} and \menu{Initial Hessian} is \menu{Analytic}. Save and launch.
 	\end{enumerate}
-	\item In the Organizer, click the project. In the list on the right, click butadiene, hold Ctrl and click cyclohexene, and choose \menu{Tools > Energy Calculator...}. In the window \menu{Compare Energies}, butadiene is entered under \menu{Side A} and cyclohexene under \menu{Side B}. Click \menu{Add calculation} under \menu{Side A} and choose ethene in the new row. The table shows the reaction quantities at 298.15~K in the column \menu{B - A}. For the activation quantities, choose the transition state instead of cyclohexene under \menu{Side B}; with ECCE~9.7.0 to 9.7.3, choose its \menu{Vibration} calculation.
+	This step and the next need ECCE~9.8 or later.
+	\item In the Organizer, click the project. In the list on the right, click butadiene, hold Ctrl and click cyclohexene, and choose \menu{Tools > Energy Calculator...}. In the window \menu{Compare Energies}, butadiene is entered under \menu{Side A} and cyclohexene under \menu{Side B}. Click \menu{Add calculation} under \menu{Side A} and choose ethene in the new row. The table shows the reaction quantities at 298.15~K in the column \menu{B - A}. For the activation quantities, choose the transition state instead of cyclohexene under \menu{Side B}.
 \end{enumerate}
 The numbers and the pictures of the results below come from a calculation whose reactant complex was built in another way, by placing optimised butadiene and ethene above each other. The input for the search from the complex described here has the same method and settings, but this search has not been run to its end for this book. The transition state does not depend on the start structure as long as the search finds the same one; the distances in the reactant complex may differ.
 \begin{figure}[htbp]
