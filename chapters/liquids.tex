@@ -17,17 +17,17 @@ A liquid has no structure that one geometry could describe: its molecules move, 
 
 \section*{This requires}
 \index{Requirements!GROMACS}
-Nothing for reading the shipped runs. For the structure analysis of the last section and for running your own simulation, GROMACS (on Debian, \texttt{sudo apt install gromacs}), registered on the machine that runs the job and installed on the computer that runs ECCE, since the MD Analysis panel calls \texttt{gmx} there.
+Nothing for reading the shipped runs. For running your own simulation, GROMACS (on Debian, \texttt{sudo apt install gromacs}), registered on the machine that runs the job. The analyses of this chapter are made by ECCE itself, so GROMACS is not needed on the computer that runs ECCE.
 
 \section{The runs}
 \index{Example calculations!Gases, liquids and solids}
-In the Organizer, choose \menu{File > Open Example Calculations}, set \menu{Example set:} to \menu{General Chemistry} and press \ctrl{OK}, and open the topic \menu{Gases, liquids and solids}. It holds GROMACS runs of argon gas at temperatures from 40 to 300~K, helium gas, liquid argon at 85~K, SPC/E water at 298~K, OPLS-AA decane, a NaCl crystal dissolving in water, and ice melting and evaporating as it is heated. Each holds its final structure, a few dozen frames of its trajectory and the energy plots of its log, and the analyses below have already been made, so nothing needs to run.
+In the Organizer, choose \menu{File > Open Example Calculations}, set \menu{Example set:} to \menu{General Chemistry} and press \ctrl{OK}, and open the topic \menu{Gases, liquids and solids}. It holds GROMACS runs of argon gas at temperatures from 40 to 300~K, helium gas, liquid argon at 85~K, SPC/E water at 298~K, OPLS-AA decane, a NaCl crystal dissolving in water, and ice melting and evaporating as it is heated. Each holds its final structure, part of the frames of its trajectory and the energies of its log, and the analyses below have already been made, so nothing needs to run.
 
 \section{How fast the atoms move}
 \index{Speed Distribution}\index{Maxwell--Boltzmann distribution}
 \begin{enumerate}
-	\item Open \texttt{gromacs-ar-gas-300K} in the Viewer and choose \menu{Properties > Speed Distribution}. The histogram is the distribution of the atoms' speeds over the whole run, and the dashed curve the Maxwell--Boltzmann distribution for the run's temperature and argon's mass. Three vertical lines mark its most probable, mean and root-mean-square speeds, and the text above the plot gives the measured mean and rms speeds beside them.
-	\item Choose \menu{Compare...} and tick \texttt{gromacs-he-gas}. Helium's distribution is lower and much wider, since at the same temperature the lighter atoms are faster by $\sqrt{m_\mathrm{Ar}/m_\mathrm{He}} \approx 3.2$.
+	\item Open \texttt{ar-gas-300K} in the Viewer and choose \menu{Properties > Speed Distribution}. The histogram is the distribution of the atoms' speeds over the whole run, and the dashed curve the Maxwell--Boltzmann distribution for the run's temperature and argon's mass. Three vertical lines mark its most probable, mean and root-mean-square speeds, and the text above the plot gives the measured mean and rms speeds beside them.
+	\item Choose \menu{Compare...} and tick \texttt{he-gas}. Helium's distribution is lower and much wider, since at the same temperature the lighter atoms are faster by $\sqrt{m_\mathrm{Ar}/m_\mathrm{He}} \approx 3.2$.
 	\item Compare the argon runs at different temperatures in the same way; the distribution shifts to higher speeds and spreads out as the temperature rises.
 \end{enumerate}
 Note that the speed distribution needs the velocities of the run, which GROMACS saves only when asked to (\menu{Save velocities every ... steps} on the run page), so a run without them has no speed distribution.
@@ -36,7 +36,7 @@ Note that the speed distribution needs the velocities of the run, which GROMACS 
 \index{Mean-square displacement}\index{Diffusion coefficient}\index{Einstein relation}
 A molecule in a liquid moves in a random walk, and its mean-square displacement (MSD) from where it started grows in proportion to time. The slope gives the self-diffusion coefficient through the Einstein relation, $D = \text{slope}/6$ in three dimensions.
 \begin{enumerate}
-	\item Open \texttt{gromacs-water-spce} and choose \menu{Properties > Displacement (MSD)}. The plot shows the MSD of the water molecules' centres of mass against the lag time, with a straight line fitted between the two vertical lines and the diffusion coefficient written above the plot.
+	\item Open \texttt{water-spce} and choose \menu{Properties > Displacement (MSD)}. The plot shows the MSD of the water molecules' centres of mass against the lag time, with a straight line fitted between the two vertical lines and the diffusion coefficient written above the plot.
 	\item Tick \menu{Log-log}. At very short times a molecule moves freely and the MSD grows as $t^2$, a slope of 2 on the log--log plot; once collisions have randomised its direction the slope is 1, which is the diffusive part the fit must lie in. In a dense liquid the free flight is very short, while in a dilute gas it lasts long, so the fit range matters most for gases.
 	\item With \menu{Compare...}, draw liquid argon and decane over water. Each curve is fitted on its own.
 \end{enumerate}
@@ -48,16 +48,26 @@ The fits over the last three quarters of the lag times give $D = 2.5 \times 10^{
 \index{Density}\index{Radial distribution function}\index{MD Analysis}
 Density and structure are read with the \menu{MD Analysis} panel, which runs GROMACS's own analysis tools on the run's trajectory and energy file.
 \begin{enumerate}
-	\item With \texttt{gromacs-water-spce} open, choose \menu{Properties > MD Analysis}. \menu{Energy} plots the temperature, pressure and density of a constant-pressure run against time; the density of a good water model settles near 1~g/cm$^3$, and drift in it means the run is not yet equilibrated.
-	\item The radial distribution function $g(r)$ of the water oxygens shows the liquid's structure: $g(r)$ is the density of oxygens at distance $r$ from a given oxygen, relative to the average density. Its first peak, near 0.28~nm, is the hydrogen-bonded first shell, its minimum after the peak separates the first shell from the second, and at large distance it levels off at one, where the liquid has no order left.
+	\item With \texttt{water-spce} open, choose \menu{Properties > MD Summary}. It lists the energies, temperature and pressure of the last step and their averages with standard deviations, here \SI{298.1}{K} with a deviation of \SI{5.7}{K}.
+	\item Choose \menu{Properties > Unit Cell}. The panel compares the box in the last stored frame with the first. The volume is \SI{29022}{\angstrom^3} in the last frame and \SI{29403}{\angstrom^3} in the first, which for 977 water molecules is a density of 1.007 and 0.994~g/cm$^3$: at constant pressure the box fluctuates about its mean size, and the density of a good water model stays near 1~g/cm$^3$. In a run of your own, \menu{Properties > MD Analysis} with \menu{Analysis:} set to \menu{Energy terms} plots the density against time, and drift in it means that the run is not yet equilibrated. The shipped runs come without the energy file that this plot needs.
+	\item Choose \menu{Properties > MD Analysis} and keep \menu{Analysis:} at \menu{Radial distribution g(r)}. Choose \menu{element:O} in both lists, \menu{Reference:} and \menu{Selection:}, leave \menu{Cut-off (nm):} empty and \menu{Bin width (nm):} at 0.002, and press \ctrl{Run}. The curve appears at the top of the panel and the positions of its first peak and minimum at the bottom; drag the upper edge of the panel upwards or scroll in it to see both.
+	\item The radial distribution function $g(r)$ of the water oxygens shows the liquid's structure: $g(r)$ is the density of oxygens at distance $r$ from a given oxygen, relative to the average density. Its first peak, at 0.276~nm with a height of 3.0, is the hydrogen-bonded first shell. The minimum after the peak, at 0.334~nm, separates the first shell from the second, and within it each oxygen has 4.5 oxygen neighbours on average; and at large distance it levels off at one, where the liquid has no order left.
 \end{enumerate}
-\XXX[run: the MD Analysis steps for density and the O--O RDF in this version (the panel's menu items), first-peak position and height; figures. Note \#483 (RDF and coordination numbers as their own analysis) is open]
+\XXX[figure: g(r) of the water oxygens]
 
 \section{Running your own}
 \index{GROMACS Calculation from Files}
 A GROMACS study (Chapter~\ref{ch:protein-md} and the help's GROMACS tutorial) builds a system around a protein or a mineral. For a box of molecules, the simplest route at present is a GROMACS calculation from files you have set up, and the water run that ships with ECCE makes a good first one, since its files are in the example folder.
 \begin{enumerate}
-	\item In a terminal, copy \texttt{prod.mdp}, \texttt{start.gro}, \texttt{topol.top} and \texttt{spce.itp} from \texttt{/opt/ecce/data/client/examples/genchem/gases-liquids-solids/gromacs-water-spce/1-dynamics/} to a folder of your own, and reduce \texttt{nsteps} in \texttt{prod.mdp} to 50\,000 (100~ps) for a first try.
+	\item In a terminal, copy \texttt{prod.mdp}, \texttt{start.gro}, \texttt{topol.top} and \texttt{spce.itp} from \texttt{/opt/ecce/data/client/examples/genchem/gases-liquids-solids/gromacs-water-spce/1-dynamics/} to a folder of your own:
+{\footnotesize
+\begin{verbatim}
+mkdir ~/water; cd ~/water
+D=/opt/ecce/data/client/examples/genchem/gases-liquids-solids
+cp $D/gromacs-water-spce/1-dynamics/{prod.mdp,start.gro,topol.top,spce.itp} .
+\end{verbatim}
+}
+With ECCE installed elsewhere, the folder \texttt{data/client/examples} is inside the installation folder. Open \texttt{prod.mdp} in a text editor and change \texttt{nsteps} from 2500000 to \texttt{50000} (100~ps) for a first try.
 	\item In the Organizer, select a project and choose \menu{File > New > GROMACS Calculation from Files...}. Choose the \texttt{.mdp}, then \texttt{start.gro} as the structure and \texttt{topol.top} as the topology; ECCE stores them with the calculation, including the \texttt{spce.itp} the topology includes.
 	\item Launch it like any calculation. The job runs \texttt{gmx grompp} and \texttt{gmx mdrun}, and the energies, the trajectory and, if the \texttt{.mdp} writes a compressed trajectory, the MSD analysis are stored as for the shipped run.
 \end{enumerate}
