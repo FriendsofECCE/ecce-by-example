@@ -29,15 +29,26 @@ The energies of a semi-empirical method have errors of several kJ/mol, which is 
 	\item Press \ctrl{Builder}. Choose \menu{Tools > Add from SMILES...}, enter \texttt{CC(=O)Oc1ccccc1C(=O)O} and press \ctrl{OK}. The molecule has 21~atoms. Save it.
 	\item In the Organizer, press \ctrl{Editor} and set \menu{Runtype} to \menu{Conformer Search}. \ctrl{Runtype Details...} shows the energy window, 25~kJ/mol, and the maximum number of starting structures, 200. Keep both and save.
 	\item Press \ctrl{Launch...}, keep the machine \texttt{localhost} and press \ctrl{Launch}. The search ends after about 15~seconds.
-	\item Press \ctrl{Viewer} and choose \menu{Properties > Geometry > Conformers}. The table lists seven conformers with their relative energies and populations. Select one to see its structure, or several to see them superimposed.
+	\item Press \ctrl{Viewer} and choose \menu{Properties > Geometry > Conformers}. The table lists seven conformers with their relative energies and populations (Figure~\ref{fig:aspirin-panel}). Select one to see its structure, or several to see them superimposed.
 	\item Select the first four conformers, which lie within 12~kJ/mol. Press \ctrl{New Calculation from Selected...}, choose \texttt{ECCE-QM} and press \ctrl{OK}. ECCE makes four calculations, \texttt{conformers\_conf1} to \texttt{conformers\_conf4}, with B3LYP/6-31G* and the run type \menu{Geometry}.
 	\item For each of them, open the \ctrl{Editor}, tick \menu{Density fitting} under \ctrl{Theory Details...}, save and launch.
-%STEP10
+	\item When all four have finished, select them in the Organizer (click the first one and Shift+click the last), right-click and choose \menu{Compare Energies...}. The column \texttt{dE\_kJ} gives each energy relative to the lowest one.
 \end{enumerate}
 
 \section{Results}
 \index{Conformers!relative energies}
-%FIGA
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{aspirin/conformers.png}
+	\caption{The conformers of aspirin within 12~kJ/mol. Above: the four conformers found by the search with ECCE-SE. Below: the two that remain after each has been optimised with ECCE-QM. Conformers 1 and 3 end in the same structure, and so do conformers 2 and 4. In conformer 1 the C=O bond of the acid group points towards the ester group, in conformer 2 the O--H bond does. All structures are drawn from the same direction and at the same scale; where necessary the mirror image is shown. The energies are relative to the lowest conformer of the same method. Carbon is grey, oxygen red and hydrogen white.}
+	\label{fig:aspirin}
+\end{figure}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=7.5cm]{aspirin/panel.png}
+	\caption{The Conformers panel after the search, with the four lowest conformers selected. The table gives the rank, the relative energy and the population of each conformer.}
+	\label{fig:aspirin-panel}
+\end{figure}
 \begin{table}[htbp]
 	\centering
 	\caption{The conformers of aspirin. ECCE-SE: GFN2-xTB, relative energies of the conformer search. ECCE-QM: B3LYP/6-31G* optimisations that start from the ECCE-SE structures. Energies in kJ/mol, relative to the lowest conformer of the same method. Conformers 3 and 4 change into conformers 1 and 2 during the ECCE-QM optimisation.}
@@ -53,7 +64,7 @@ The energies of a semi-empirical method have errors of several kJ/mol, which is 
 		\bottomrule
 	\end{tabular}
 \end{table}
-The four lowest conformers of ECCE-SE are the four combinations of the first two choices (Table~\ref{tab:aspirin}). In all of them the O--H bond of the acid is \emph{syn} to its C=O bond, as in most carboxylic acids. The three conformers with the \emph{anti} arrangement lie 22 to 25~kJ/mol above the lowest one. Two of these have a short O--H$\cdots$O contact of 1.8~\AA\ with the ester group, but this hydrogen bond does not compensate for the unfavourable orientation of the acid group. The one with the contact to the ring oxygen of the ester was also optimised with ECCE-QM and lies 12~kJ/mol above the lowest conformer.
+The four lowest conformers of ECCE-SE are the four combinations of the first two choices (Figure~\ref{fig:aspirin} and Table~\ref{tab:aspirin}). In all of them the O--H bond of the acid is \emph{syn} to its C=O bond, as in most carboxylic acids. The three conformers with the \emph{anti} arrangement lie 22 to 25~kJ/mol above the lowest one. Two of these have a short O--H$\cdots$O contact of 1.8~\AA\ with the ester group, but this hydrogen bond does not compensate for the unfavourable orientation of the acid group. The one with the contact to the ring oxygen of the ester was also optimised with ECCE-QM and lies 12~kJ/mol above the lowest conformer.
 
 The optimisation with ECCE-QM reduces the four conformers to two. Conformers 3 and 4 are minima with GFN2-xTB but not with B3LYP: during the optimisation the acetyl group turns, and they end in the structures of conformers 1 and 2, with the same energies to within 0.02~kJ/mol. In both remaining conformers the acid group lies in the plane of the ring and the ester group stands across it, with a torsion about the ring--oxygen bond of 73° and 77°. They differ in the orientation of the acid group, and conformer~1 is more stable by 3.4~kJ/mol. From this difference the populations at 298~K are ca 80 and 20\,\%.
 
