@@ -46,7 +46,7 @@ The warnings matter. X-ray structures often lack hydrogens, which then have to b
 
 \section{Larger cells}
 \index{Supercell}\index{Replicate}\index{Layer Builder}
-A defect, a substitution or a dilute dopant needs a cell larger than the unit cell, so that the defect is far enough from its own periodic images. In the Periodic Builder, \menu{Replicate} repeats the cell along $a$, $b$ and $c$ the given number of times, and \menu{Unit Cell} goes back. For layered materials, the Layer Builder (\menu{Tools > Layer Builder}) stacks a layer with chosen spacings and shifts and fills the gaps with ions and water; Chapter~\ref{ch:clays} uses it for a clay. Note that every atom of a supercell is computed, so the cost of a DFT calculation grows quickly with its size, which is one reason to screen large cells with a machine-learned potential first (Chapter~\ref{ch:mlp}).
+A defect, a substitution or a dilute dopant needs a cell larger than the unit cell, so that the defect is far enough from its own periodic images. In the Periodic Builder, \menu{Replicate} repeats the cell along $a$, $b$ and $c$ the given number of times, \menu{Super Lattice} then makes the repeated cell the cell of the calculation, and \menu{Unit Cell} goes back. For layered materials, the Layer Builder (\menu{Tools > Layer Builder}) stacks a layer with chosen spacings and shifts and fills the gaps with ions and water; Chapter~\ref{ch:clays} uses it for a clay. Note that every atom of a supercell is computed, so the cost of a DFT calculation grows quickly with its size, which is one reason to screen large cells with a machine-learned potential first (Chapter~\ref{ch:mlp}).
 
 \section{From a crystal to a cluster}
 \index{Cut Cluster}
