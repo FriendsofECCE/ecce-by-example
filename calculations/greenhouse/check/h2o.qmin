@@ -1,0 +1,11 @@
+title H2O, B3LYP/6-31G*, optimisation and frequencies
+charge 0
+multiplicity 1
+method b3lyp
+basis 6-31G*
+runtype optfreq
+geometry
+ O -0.0133163900 0.0000000000 -0.0188318000
+ H 0.9760108200 0.0000000000 0.0240161300
+ H -0.3026745400 0.0000000000 0.9282036500
+end

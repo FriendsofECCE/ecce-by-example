@@ -1,0 +1,24 @@
+style Ball And Stick
+background 1 1 1
+ortho on
+vibfocus
+vibvector
+viewall
+camera
+display slider sphscl 17
+vibmode 7
+vibscale 0.6
+saveimage PNGDIR/a-sym.png 2 white
+vibmode 8
+vibscale 0.6
+saveimage PNGDIR/a-asym.png 2 white
+rotatex 35
+rotate 25
+vibmode 5
+vibscale 0.6
+vibdirs
+saveimage PNGDIR/a-b1.png 2 white
+vibmode 6
+vibscale 0.6
+vibdirs
+saveimage PNGDIR/a-b2.png 2 white

@@ -1,0 +1,10 @@
+title O2, B3LYP/6-31G*, optimisation and frequencies
+charge 0
+multiplicity 3
+method b3lyp
+basis 6-31G*
+runtype optfreq
+geometry
+ O -0.0272487000 0.0000000000 0.0000000000
+ O 1.1672487000 0.0000000000 0.0000000000
+end

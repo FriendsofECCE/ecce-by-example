@@ -1,0 +1,11 @@
+title CO2, B3LYP/6-31G*, optimisation and frequencies
+charge 0
+multiplicity 1
+method b3lyp
+basis 6-31G*
+runtype optfreq
+geometry
+ O -0.0232018500 0.0000000000 0.0000000000
+ C 1.2400000000 0.0000000000 0.0000000000
+ O 2.5032018500 0.0000000000 0.0000000000
+end

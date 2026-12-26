@@ -1,0 +1,4 @@
+ES.Runtype.Vibration.UseRaman|0||1|1|toggle_input
+ES.Theory.DFT.XCFunctionals|B3LYP||1|1|menu_input
+ES.Theory.ECCEQM.Localise|1||1|1|toggle_input
+ES.Theory.UseSymmetry|1||1|1|toggle_input
