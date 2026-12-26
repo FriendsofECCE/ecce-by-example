@@ -21,15 +21,21 @@ In frontier orbital theory, the [4+2] cycloaddition is allowed because the HOMO 
 
 \section{What ECCE shows}
 \index{MOs panel}
-For any calculation that stores orbitals, the \menu{MOs} panel lists every orbital with its energy, occupation, symmetry and composition by atom and shell, and draws the selected one as a surface. Under \menu{Properties > Charges} are the charge schemes the code wrote, and Natural (NPA) charges that ECCE computes itself from the stored orbitals, the same way for every code; \cmd{ecce-npa} gives them on the command line. The \menu{Density Map}, \menu{Density Profile} and \menu{Surfaces} panels show the density and the orbitals in a plane, along a line and in three dimensions.
+For any calculation that stores orbitals, the \menu{MOs} panel lists every orbital with its energy, occupation and composition by atom and shell, with its symmetry where the code gives it, and draws the selected one as a surface. Under the heading \menu{Charges} of the \menu{Properties} tab are the charge schemes the code wrote, and Natural (NPA) charges that ECCE computes itself from the stored orbitals, the same way for every code; \cmd{ecce-npa} gives them on the command line. The \menu{Density Map}, \menu{Density Profile} and \menu{Surfaces} panels show the density and the orbitals in a plane, along a line and in three dimensions.
 
 \section{Procedure}
 \index{MOs panel}\index{Charges!Natural (NPA), computed by ECCE}
 \begin{enumerate}
-	\item Open the finished gauche-butadiene calculation of Chapter~\ref{ch:scans} in the Viewer (\menu{Tools > Viewer...}) and choose \menu{Properties > MOs}. The table lists every orbital with its energy, occupation, symmetry and the atoms it sits on; the HOMO is selected when the panel opens.
-	\item Click \ctrl{Compute} to draw the selected orbital as a surface, then select the next row, the LUMO, and click \ctrl{Compute} again. The line below the table gives each orbital's composition by atom and shell.
-	\item Choose \menu{Properties > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation; tick \ctrl{Show in viewer} to colour the atoms by charge. Choose \menu{Hirshfeld Charges} for comparison. They are present only if \ctrl{Hirshfeld charges} was ticked in \ctrl{Runtype Details...} of the Calculation Editor before the calculation was launched.
-	\item Repeat the three steps for the ethene calculation.
+	\item Optimise ethene with the settings of the gauche butadiene of Chapter~\ref{ch:scans}.
+	\begin{enumerate}
+		\item In the Organizer, select the project \texttt{butadiene}, choose \menu{File > New > ORCA Calculation...}, type \texttt{ethene} and click \ctrl{OK}. Click \ctrl{Builder}, choose \menu{Tools > Add from SMILES...}, click in the empty field, type \texttt{C=C} and click \ctrl{OK}. Choose \menu{File > Save}.
+		\item Click the tab \menu{Organizer} and then \ctrl{Editor}. Set \menu{Theory} to \menu{RDFT}, choose \menu{def2-tzvp} in the \menu{Quick Basis Menu} and set \menu{Runtype} to \menu{GeoVib}. In \ctrl{Theory Details...}, set \menu{Correction}, under \menu{Dispersion}, to \menu{D3BJ}. In \ctrl{Runtype Details...}, tick \menu{Hirshfeld charges}.
+		\item Click \ctrl{Save}, then \ctrl{Launch...}; choose the machine that has ORCA and 4~processors, and click \ctrl{Launch}.
+	\end{enumerate}
+	\item In the Organizer, select the finished calculation \texttt{butadiene-gauche}, click \ctrl{Viewer} and choose \menu{Properties > MOs}. The table lists every orbital with its energy in hartree (1~hartree is 27.21~eV), its occupation and the atoms it sits on. The rows of the HOMO and the LUMO are marked at the left.
+	\item Click the row of the HOMO: the orbital is drawn as a surface, and the text below the table gives its composition by atom and shell. Then click the row of the LUMO.
+	\item Choose \menu{Properties > Natural (NPA) Charges, computed by ECCE}. The charges are calculated when the row is first selected and are kept with the calculation. While \menu{Show in viewer} is ticked, the atoms are coloured by their charge. Choose \menu{Properties > Hirshfeld Charges} for comparison. They are present only if \menu{Hirshfeld charges} was ticked in \ctrl{Runtype Details...} before the calculation was launched.
+	\item Repeat steps 2 to 4 for \texttt{ethene}.
 \end{enumerate}
 The same natural charges are printed on the command line by \cmd{ecce-npa}, with the populations of each shell and the natural electron configuration of each atom.
 
