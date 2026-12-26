@@ -37,8 +37,13 @@ The Diels--Alder reaction is a concerted cycloaddition: both new C--C bonds form
 \section{The calculations}
 All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, and all of them are in one project, since the transition-state search only offers calculations of its own project as reactant and product.
 \begin{enumerate}
-	\item Optimise the gauche (s-\emph{cis}) butadiene and ethene separately, with the run type \menu{GeoVib}, so that each is a minimum with its thermochemistry; Chapter~\ref{ch:scans} finds the gauche conformer of butadiene.
-	\item Build cyclohexene. In a new ORCA calculation, open the \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C1CCC=CC1} and click \menu{OK}. Optimise it with the run type \menu{GeoVib}.
+	\item Optimise ethene and the gauche (s-\emph{cis}) butadiene separately, so that each is a minimum with its thermochemistry.
+	\begin{enumerate}
+		\item For ethene, select the project in the Organizer, choose \menu{File > New > ORCA Calculation...} and enter the name \texttt{ethene}. Click \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C=C} and click \menu{OK}, and choose \menu{File > Save}.
+		\item Click \menu{Editor}. Choose def2-tzvp in the \menu{Quick Basis Menu} and set \menu{Theory} to \menu{RDFT}. In \menu{Theory Details...}, \menu{Functional} is B3LYP from the start; set \menu{Correction}, under \menu{Dispersion}, to \menu{D3BJ}. Set \menu{Runtype} to \menu{GeoVib}, save, and launch.
+		\item For butadiene, use the gauche conformer that Chapter~\ref{ch:scans} finds, with the same settings.
+	\end{enumerate}
+	\item Build cyclohexene. In a new ORCA calculation, open the \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C1CCC=CC1} and click \menu{OK}. Save it, and optimise it with the settings of step~1.
 	\item Build the reactant complex from the optimised cyclohexene. The search maps the atoms of the reactant onto those of the product, and a complex made from the product has the same atom numbers. In a cyclohexene built from \texttt{C1CCC=CC1}, atoms 4 and 5 form the double bond, and atoms 1 and 2, with the hydrogen atoms 7 to 10, are on the opposite side of the ring. Atoms 1 and 2 become ethene and atoms 3 to 6 butadiene. Nothing is deleted; the CH$_2$CH$_2$ group is moved away from the rest.
 	% Carried out in the windows of 9.7.0 up to Save, on an imported B3LYP optimisation of cyclohexene: C6H10, 46 electrons,
 	% 1-6 3.884, 2-3 3.927. Generate Bonds only adds bonds, so the two long ones stay. Deleting them instead leaves
@@ -58,7 +63,7 @@ All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, a
 	\item Select the project in the Organizer, choose \menu{File > New > ORCA Calculation...}, and give the transition state a name. Click \menu{Editor} and then \menu{TS Search}, below the button \menu{Builder}.
 	\begin{enumerate}
 		\item Choose the reactant complex under \menu{Reactant} and cyclohexene under \menu{Product}. ECCE matches the atoms of the two structures and reports ``Matched 16 atoms''; \menu{Show mapping} lists the pairs, in which every atom should be matched to the atom with its own number.
-		\item Choose def2-tzvp in the \menu{Quick Basis Menu} and set \menu{Theory} to \menu{RDFT}. In \menu{Theory Details...}, \menu{Functional} is B3LYP from the start; set \menu{Correction}, under \menu{Dispersion}, to \menu{D3BJ}.
+		\item Set the basis set, the functional and the dispersion correction as in step~1.
 		\item Check that \menu{Runtype} is \menu{Transition State (NEB-TS) + Frequencies}, and click \menu{Save}. ECCE writes the structure of the product to the file \texttt{neb\_product.xyz} next to the input. The input asks ORCA for a nudged-elastic-band search with 8 images, followed by a transition-state optimisation and frequencies. Launch.
 	\end{enumerate}
 	\item When the search has finished, check that it has exactly one imaginary frequency. The path is then calculated from a copy.
