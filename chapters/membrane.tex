@@ -86,6 +86,28 @@ Figure~\ref{fig:membrane-area} shows the result for all five membranes. The two 
 
 The change in thickness supports this interpretation. The thickness increases from 4.10 to 4.40~nm on addition of 13 cholesterol molecules and is nearly constant thereafter. Since the volume of a lipid hardly changes, a smaller area implies a longer molecule. The rigid ring system of cholesterol restricts the motion of the neighbouring hydrocarbon chains, which become more extended.
 
+\section{A membrane that assembles itself}
+\index{Self-assembly}\index{Hydrophobic effect}
+The membranes above were built as bilayers. A simulation can also start from lipids and water at random positions and show whether a bilayer forms.
+\begin{enumerate}
+	\item Make a second study with the same four tasks. In \texttt{Prepare}, choose the source and the lipid as before, and set \menu{Start} to \menu{random mixture (assembles itself)}.
+	\item Leave 64 \menu{Lipids in each leaflet}, which gives 128 lipids in the mixture, and set \menu{Water beads per lipid} to 12, \menu{Salt, NaCl} to 0 and \menu{Temperature} to 323~K. Press \menu{Build}, save and launch.
+	\item Launch \texttt{Optimize}, \texttt{Equilibrate} (0.1~ns, during which the loose box closes) and \texttt{Dynamics} (150~ns), each when the one before it is done. The last task takes about two hours with two processor cores.
+	\item Open \texttt{Dynamics} in the Viewer and play the trajectory.
+\end{enumerate}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{membrane/assembly.png}
+	\caption{A DPPC bilayer forming from a random mixture of 128 lipids and 1536 water beads at 323~K, at one scale. Head groups are blue (choline), orange (phosphate) and red (glycerol), hydrocarbon tails grey, and water pale blue. At 3~ns the lipids form a single aggregate that still extends through the water layer above and below. At 7~ns they form one slab, crossed by a pore that contains water and is lined with head groups. At 150~ns the bilayer is complete. The box is periodic, and the last three frames are shifted so that the aggregate is in the middle.}
+	\label{fig:membrane-assembly}
+\end{figure}
+
+Figure~\ref{fig:membrane-assembly} shows the result. The lipids gather into one aggregate within a fraction of a nanosecond, the aggregate becomes a slab with a water-filled pore, and after 9~ns the pore has closed. Two further simulations from other random mixtures passed through the same stages and gave a complete bilayer after 8 and 12~ns. The numbers of lipids in the two leaflets were 64 and 64, 63 and 65, and 60 and 68.
+
+The cause is the hydrophobic effect. Water molecules next to a hydrocarbon chain are more ordered than in the bulk liquid, and the free energy decreases when the chains come together and release this water. A particular attraction between the chains is not required. In the coarse-grained model a water bead has no orientation, and this ordering is therefore not simulated. Its effect is contained in the interaction parameters, which were fitted to experimental free energies of transfer between water and organic solvents~\cite{souza2021}. The times are not those of real lipids, since motion in the Martini model is faster than in reality.
+
+The box of this simulation remains a cube, so that the membrane cannot adopt its preferred area. When the three bilayers were simulated further with a pressure that acts separately along and across the membrane, their mean area per lipid was 0.553~nm$^2$ and their thickness 4.13~nm. The membrane that was built as a bilayer has 0.559~nm$^2$ and 4.10~nm. The structure therefore does not depend on how the simulation was started.
+
 \section{Accuracy}
 The errors in Table~\ref{tab:membrane} come from the spread of the three runs. The error is largest for the membrane with 6 cholesterol molecules, since a small difference between two large areas is divided by a small number. A single run of each composition is sufficient to show the trend, but not to establish that the first value is negative.
 
@@ -96,5 +118,6 @@ The same analysis can be applied to published simulations of DPPC and cholestero
 	\item Replacing 6 of 64 DPPC molecules by cholesterol reduces the area of the membrane by 10~\%. The cholesterol occupies no additional area, because the DPPC molecules become more closely packed.
 	\item The thickness of the membrane increases at the same time, from 4.1 to 4.4~nm at 20~\% cholesterol.
 	\item Above ca 20~\% cholesterol the packing of the DPPC approaches its limit, and additional cholesterol molecules contribute nearly their full area.
+	\item Lipids at random positions in water assemble into the same bilayer within ca 10~ns of simulated time.
 	\item The Martini~3 model reproduces the direction of the effect. In published simulations with all heavy atoms the effect is several times larger, and the area of pure DPPC is underestimated by 11~\%.
 \end{itemize}
