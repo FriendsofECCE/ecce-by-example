@@ -12,19 +12,22 @@
 
 The Builder is both the place where structures are made and the viewer in which the results of a calculation are shown, so its menus serve both jobs. This appendix goes through them in the order of the menu bar, followed by the right-click menu of the 3-D view. As in the Organizer, several menus are filled when the Builder starts or when a calculation is opened: the \menu{Tools} menu lists the panels, the \menu{Properties} menu lists what the calculation has, and \menu{Context} lists what has been opened. Keyboard shortcuts are given where ECCE defines them; on macOS \textsf{Ctrl} is \textsf{Cmd}.
 
-Note one rule that applies across the menus. Once a calculation has been submitted, its structure is read-only, and every item that would change the atoms is grey: \menu{Add Structure from File...}, the \menu{Build} menu, \menu{Add Dummy Atom...}, \menu{Add from SMILES...}, \menu{Replace Group...} and the \menu{Atom}, \menu{Bond} and \menu{Add Structure} modes. To change the structure of a finished calculation, you make a new calculation from it (\menu{New from This} in the Organizer) and change that one.
+Note one rule that applies across the menus. Once a calculation has been submitted, its structure is read-only, and every item that would change the atoms is grey: \menu{File > Add Structure}, the \menu{Build} menu, \menu{Add Dummy Atom...}, \menu{Add from SMILES...}, \menu{Replace Group...} and the \menu{Atom}, \menu{Bond} and \menu{Add Structure} modes. To change the structure of a finished calculation, you make a new calculation from it (\menu{New from This} in the Organizer) and change that one.
 \index{Builder!read-only structure}
 
 \section{File}
 \index{Builder!File menu}
 \begin{description}
-	\item[\menu{Add Structure from File...}] Adds the atoms of a structure file (PDB, CIF, XYZ, MVM, CAR and others) to the current structure; \menu{Local Filesystem} picks a file on this computer.
+	\item[\menu{Add Structure}] A submenu that adds the atoms of a structure to the current one: \menu{From This Computer...} reads a structure file (PDB, CIF, XYZ, MVM, CAR and others), \menu{From a Remote Machine...} reads a file on another computer, and \menu{From a Database...} searches the Protein Data Bank or the Crystallography Open Database.
 	\item[\menu{Import Calculation from Output File...}] Makes a calculation from the output file of a code, as in the Organizer. It is not there when the Builder runs on its own, without a session.
 	\item[\menu{New}] (\textsf{Ctrl+N}) Starts another, empty structure, which is listed in the \menu{Open structures} panel.
-	\item[\menu{Open...}] (\textsf{Ctrl+O}) Opens a structure file as a structure of its own. It is grey while the Builder shows a calculation, since a file opened there would be confused with the calculation's structure; use \menu{Add Structure from File...} instead.
+	\item[\menu{Open...}] (\textsf{Ctrl+O}) Opens a structure file as a structure of its own. It is grey while the Builder shows a calculation, since a file opened there would be confused with the calculation's structure; use \menu{Add Structure} instead.
+	\item[\menu{Open from Remote Machine...}] Opens a structure file that is on another computer.
 	\item[\menu{Close}] (\textsf{Ctrl+W}) Closes the current structure.
 	\item[\menu{Save}] (\textsf{Ctrl+S}) Saves the structure into its calculation. It is grey while there are no unsaved changes, and always for a structure with no calculation behind it.
 	\item[\menu{Save As...}] (\textsf{Ctrl+E}) Writes the structure to a file. For a periodic structure, the type \menu{CIF, P1} writes the cell and every atom in space group $P1$.
+	\item[\menu{Save Image...}] Writes a picture of the 3-D view as a PNG file; ECCE asks for the resolution and whether the background is to be white.
+	\item[\menu{Export Structure...}] Writes the structure as a GROMACS (.gro), PDB or XYZ file.
 	\item[\menu{Create Thumbnail}] Makes the picture of the structure that the Organizer shows for the calculation; grey when no calculation is shown.
 	\item[\menu{Dump Scene Graph}] Writes the Open Inventor scene graph to a file; only with \cmd{ECCE\_DEVELOPER} set.
 	\item[\menu{Quit}] (\textsf{Ctrl+Q}) Closes the Builder.
@@ -47,9 +50,9 @@ Most of the \menu{Edit} menu is about the selection, since what the \menu{Render
 	\item[\menu{Select Within Distance...}] Extends the selection to every atom within a given distance, centre to centre, of the selected atoms: between 0.1 and 50\,\AA, at first 3.5\,\AA, and remembered after that. It needs a selection to start from.
 	\item[\menu{Select Solvent}] Selects the water: the residues named \texttt{SOL}, \texttt{HOH}, \texttt{WAT}, \texttt{TIP3}, \texttt{TIP4}, \texttt{SPC} or \texttt{H2O}, and the water that Solvate added. Ions are not included.
 	\item[\menu{Select Ions}] Selects the ions.
-	\item[\menu{Select Protein}, \menu{Select Ligand}] Select by residue type.
+	\item[\menu{Select Protein}, \menu{Select Ligand}, \menu{Select Heteroatoms (not protein)}] Select by residue type; grey for a structure without residues.
 	\item[\menu{Select Backbone}, \menu{Select Side Chains}] Select those parts of a protein; grey for a structure without residues.
-	\item[\menu{Reverse Selection}] (\textsf{Ctrl+R}) Selects what was not selected, and the other way round.
+	\item[\menu{Invert Selection}] (\textsf{Ctrl+R}) Selects what was not selected, and the other way round.
 	\item[\menu{Clear Selection}] (\textsf{Ctrl+U}) Selects nothing.
 	\index{Builder!selection}\index{Select Within Distance}\index{Select Solvent}
 \end{description}
@@ -67,6 +70,7 @@ Most of the \menu{Edit} menu is about the selection, since what the \menu{Render
 The check items of this menu decide what the 3-D view draws besides the atoms and bonds.
 \begin{description}
 	\item[\menu{Show Hydrogen Atoms}] Draws the hydrogen atoms; switching it off shows the heavy-atom skeleton of a large molecule.
+	\item[\menu{Show Water}] Draws the water; switching it off shows what is dissolved in it.
 	\item[\menu{Show Hydrogen Bonds}] Draws the hydrogen bonds.
 	\item[\menu{Hydrogen Bond Settings...}] The distance and angle within which a hydrogen bond is drawn; remembered.
 	\index{Hydrogen bonds!drawing}
@@ -97,6 +101,7 @@ The check items of this menu decide what the 3-D view draws besides the atoms an
 	\item[\menu{Zoom In}, \menu{Zoom Out}] (\textsf{Ctrl++}, \textsf{Ctrl+-}).
 	\item[\menu{Background Color...}] The colour behind the structure; for figures in print, white is the usual choice.
 	\item[\menu{Foreground Color...}] The colour of labels, axes, measurements and text.
+	\item[\menu{Display Settings...}] Opens the \menu{Display} panel among the side panels.
 	\index{Builder!background colour}
 \end{description}
 
@@ -112,6 +117,12 @@ The items of this menu change the structure, and they are all grey for a read-on
 	\item[\menu{Make into Residue-Based System}] Makes one residue of each molecule, named \texttt{UNK} and numbered from 1, which is what the residue-based styles and selections need.
 	\item[\menu{Center XYZ}, \menu{Center X}, \menu{Center Y}, \menu{Center Z}] Moves the structure so that its centre lies at the origin along those axes.
 	\item[\menu{Orient}] Turns the structure so that the principal axes of its moment of inertia lie along $x$, $y$ and $z$.
+	\item[\menu{Cut Cluster...}] Turns a periodic structure into a cluster without a cell around the selected atoms.
+	\item[\menu{Solvate...}] Fills the periodic cell, or a box around the structure, with solvent.
+	\item[\menu{Complete Shell with Water...}] Adds water molecules in the free positions round a metal ion.
+	\item[\menu{Ligands round an Ion...}] Places a number of ligands round a metal ion from random starts and finds the lowest arrangement.
+	\item[\menu{Ion Sites on a Cluster...}] Finds the places where an ion settles on a rigid cluster.
+	\item[\menu{Rotamers...}] Turns OH, NH\textsubscript{2}, OCH\textsubscript{3} and similar groups and finds the lowest arrangement.
 	\index{Clean}\index{Add Hydrogen}
 \end{description}
 
@@ -129,15 +140,16 @@ The upper part of the \menu{Tools} menu holds fixed items:
 \begin{description}
 	\item[\menu{Toolbars}] Shows or hides the \menu{File}, \menu{Mode}, \menu{View}, \menu{Style}, \menu{Manipulator} and \menu{Measure} toolbars.
 	\item[\menu{Dock Floating Panels}] Returns every floating panel to its dock.
-	\item[\menu{Geometry Constraints...}] Fixes atoms and constrains bonds, angles and torsions for an optimisation.
 	\item[\menu{Add Dummy Atom...}] Places a dummy atom X at a point defined by the selected atoms.
 	\item[\menu{Add from SMILES...}] Builds a molecule from a SMILES string.
 	\item[\menu{Diffraction...}] Opens the calculated diffraction pattern of the structure, or of the selected atoms, in a window of its own.
 	\item[\menu{Replace Group...}] Replaces the selected terminal group by a fragment given as SMILES, in which \texttt{[*]} marks the atom that attaches.
 	\item[\menu{Docking Box Around Selection}] Sets the search box of an AutoDock Vina calculation around the selected atoms; grey for any other kind of calculation.
+	\item[\menu{Find Binding Pockets}] Lists the binding pockets of the receptor; choosing one shows it or places the search box of AutoDock Vina there.
+	\item[\menu{Receptor Surface}] Draws the receptor as a transparent solvent-excluded surface, on which a binding pocket is seen as a dent.
 	\index{Geometry constraints}\index{Dummy atoms}\index{SMILES}\index{Diffraction}\index{Docking box}
 \end{description}
-Below them comes one check item per panel, which shows or hides that panel: \menu{Open structures}, \menu{Build}, \menu{Coordinates}, \menu{Selection}, \menu{Atom Table}, \menu{Residue Table}, \menu{Symmetry}, \menu{DNA Builder}, \menu{Peptide Builder}, \menu{Periodic Builder}, \menu{Layer Builder}, \menu{Slicer} and \menu{Clipping plane}, and below a separator \menu{Log}. With \cmd{ECCE\_DEVELOPER} set, \menu{Command Line} follows, which takes the Builder's script commands.
+Below them comes one check item per panel, which shows or hides that panel: \menu{Open structures}, \menu{Build}, \menu{Coordinates}, \menu{Selection}, \menu{Atom Table}, \menu{Residue Table}, \menu{Symmetry}, \menu{DNA Builder}, \menu{Peptide Builder}, \menu{Periodic Builder}, \menu{Layer Builder}, \menu{Polymer Crystal}, \menu{Slicer}, \menu{Clipping plane}, \menu{Geometry Constraints} and \menu{Fragments}, and below a separator \menu{Log}. With \cmd{ECCE\_DEVELOPER} set, \menu{Command Line} follows, which takes the Builder's script commands. \menu{Geometry Constraints} is the panel in which atoms are fixed and distances, angles and torsions are constrained or scanned.
 \index{Builder!panels}\index{Periodic Builder}\index{Layer Builder}
 
 \section{Properties}
@@ -150,7 +162,7 @@ The \menu{Context} menu lists the structures and calculations opened in this Bui
 
 \section{Help}
 \index{Builder!Help menu}
-\menu{on Builder...} (\textsf{Ctrl+H}) opens the help on the Builder, while \menu{Report a Problem...} and \menu{About ECCE...} do the same as in the Organizer (Appendix~\ref{ch:menus-organizer}).
+\menu{on Builder} (\textsf{Ctrl+H}) opens the help on the Builder, while \menu{Report a Problem...} and \menu{About ECCE...} do the same as in the Organizer (Appendix~\ref{ch:menus-organizer}).
 
 \section{Right-click menu}
 \index{Builder!right-click menu}
