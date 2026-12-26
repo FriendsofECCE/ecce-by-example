@@ -36,14 +36,9 @@ The \menu{File} menu is rebuilt with every change of selection.
 
 \section{Edit}
 \index{Edit menu}
-The first three items make a new calculation from the selected one. They are the same as the three items of \menu{New from This} in the right-click menu, under longer names.
 \begin{description}
-	\item[\menu{Duplicate for Rerun}] A copy of the calculation with the same structure and settings, reset and ready to launch (\menu{New from This > Rerun}).
-	\index{Edit menu!Duplicate for Rerun}\index{Rerun}
-	\item[\menu{Duplicate Setup with Last Geometry}] A copy that starts from the geometry the calculation ended on (\menu{Continue from Last Geometry}).
-	\index{Edit menu!Duplicate Setup with Last Geometry}
-	\item[\menu{Duplicate with Final Orbitals}] As the previous item, but the copy also starts from the final orbitals of the calculation (\menu{Continue from Final Orbitals}).
-	\index{Edit menu!Duplicate with Final Orbitals}
+	\item[\menu{New from This}] A submenu that makes a new calculation from the selected one; the same submenu is in the right-click menu. \menu{Duplicate} makes a copy with the same structure and settings, reset and ready to launch. \menu{Continue from Last Geometry} makes a copy that starts from the geometry the calculation ended on, and \menu{Continue from Final Orbitals} one that also starts from its final orbitals; the last is grey when the code or the stored results cannot provide a starting guess. \menu{Create Fukui Calculations} makes two single points at the geometry of the selected calculation, one with an electron more and one with an electron less, which the Fukui functions of the viewer are computed from.
+	\index{Edit menu!New from This}\index{Edit menu!Duplicate}\index{Duplicate}\index{Edit menu!Continue from Last Geometry}\index{Edit menu!Continue from Final Orbitals}\index{Create Fukui Calculations}
 	\item[\menu{Cut}] (\textsf{Ctrl+X}) Puts the selection on the Organizer's clipboard, so that \menu{Paste} moves it.
 	\item[\menu{Copy}] (\textsf{Ctrl+C}) Puts the selection on the clipboard, so that \menu{Paste} copies it.
 	\item[\menu{Paste}] (\textsf{Ctrl+V}) Moves or copies what is on the clipboard into the selected project or folder.
@@ -116,12 +111,12 @@ The \menu{Run Mgmt} menu acts on the selected calculation, and since what can be
 	\item[\menu{Reconnect Job Monitoring}] Starts a new job monitor for a job started earlier. When the job cannot be reconnected the item is grey, and its help text gives the reason.
 	\item[\menu{Force State to Failed}] Sets the state of a submitted, running or waiting job to failed without touching the job itself.
 	\index{Run Mgmt menu!Tail -f on Output File...}\index{Run Mgmt menu!Shell in Calculation Run Directory...}\index{Run Mgmt menu!Terminate Calculation...}\index{Run Mgmt menu!Check Job Monitoring}\index{Run Mgmt menu!Check Job on Machine}\index{Run Mgmt menu!Reconnect Job Monitoring}\index{Run Mgmt menu!Force State to Failed}
-	\item[\menu{Reset to Rerun}] (\textsf{Alt+R}) Resets a finished calculation so that it can be launched again, which removes the outputs of the previous run. Imported calculations are skipped with a message, because the reset would delete the only copy of their results.
+	\item[\menu{Reset for Rerun}] (\textsf{Alt+R}) Resets a finished calculation so that it can be launched again, which removes the outputs of the previous run. Imported calculations are skipped with a message, because the reset would delete the only copy of their results.
 	\item[\menu{Reset for Restart}] Sets the state back to ready and clears the reviewed mark, while the outputs stay.
 	\item[\menu{Reset State}] A submenu that changes the state alone: \menu{Reset to completed}, \menu{Reset to incomplete}, \menu{Reset to imported} and \menu{Reset to killed}, each offered only from the other states.
 	\item[\menu{Mark as Reviewed}] Marks the calculation as reviewed and records the date.
 	\item[\menu{Mark as Unreviewed}] Removes the reviewed mark and its date.
-	\index{Run Mgmt menu!Reset to Rerun}\index{Run Mgmt menu!Reset for Restart}\index{Run Mgmt menu!Reset State}\index{Run Mgmt menu!Mark as Reviewed}\index{Run Mgmt menu!Mark as Unreviewed}
+	\index{Run Mgmt menu!Reset for Rerun}\index{Run Mgmt menu!Reset for Restart}\index{Run Mgmt menu!Reset State}\index{Run Mgmt menu!Mark as Reviewed}\index{Run Mgmt menu!Mark as Unreviewed}
 	\item[\menu{Cleanup Run Directory Files}] Removes the files of the calculation from its run directory on the compute machine; for finished, killed or failed calculations.
 	\item[\menu{View Run Log...}] Shows the log that ECCE kept of the launch and the monitoring of the job.
 	\item[\menu{View Input file...}] (\textsf{Alt+I}) Opens the input file in the editor set in Preferences.
@@ -147,19 +142,25 @@ The \menu{Tools} menu has two parts. The upper part is the same whatever is sele
 	\item[\menu{New Calculations in Another Code...}] Makes one new calculation in another code from each selected calculation, with a setup that you make once for all of them.
 	\index{Tools menu!Periodic Table...}\index{Tools menu!Energy Calculator...}\index{Tools menu!New Calculations in Another Code...}
 	\item[\menu{Batch Add from SMILES...}] Makes one calculation per row of a table of names, SMILES strings and measured values, from a template calculation in the folder.
-	\item[\menu{QSAR Table...}] Builds the descriptor table of the selected folder or calculations from the descriptor groups ticked in a list: counts, topological indices, property models, Gasteiger charges, surface areas, and the HOMO, LUMO, gap, dipole and charges of the calculations.
-	\item[\menu{QSAR Analysis...}] A principal component analysis of the descriptor table of the selected folder, and a PLS regression against a measured column, with the report and the plots.
-	\index{Tools menu!Batch Add from SMILES...}\index{Tools menu!QSAR Table...}\index{Tools menu!QSAR Analysis...}\index{QSAR}
+	\item[\menu{QSAR...}] Opens a window for the selected folder or calculations with three tabs: \menu{Table} for the descriptors, chosen by groups that are ticked above the table, \menu{PCA} for a principal component analysis of the table, and \menu{PLS} for a regression against a measured column.
+	\index{Tools menu!Batch Add from SMILES...}\index{Tools menu!QSAR...}\index{QSAR}
 	\item[\menu{Builder}] Shown instead of the lower part when the selection has no tools of its own; opens an empty Builder, as \menu{File > New Structure...} does.
 	\item[\menu{Electronic Structure Editor...}] (\textsf{Ctrl+E}) Opens the Calculation Editor of the selected calculation.
 	\item[\menu{Builder...}] (\textsf{Ctrl+B}) Opens the structure of the selected calculation in the Builder.
-	\item[\menu{Basis Set Tool...}] (\textsf{Ctrl+S}) Opens the Basis Set Tool for the selected calculation.
 	\item[\menu{Launcher...}] (\textsf{Ctrl+L}) Opens the Launcher of the selected calculation, from the ready state on.
 	\item[\menu{Viewer...}] (\textsf{Ctrl+R}) Opens the results of the selected calculation in the viewer.
 	\item[MD editors] For an MD task, the editor of its kind: \menu{\textit{code} MD Prepare Editor...}, or the Optimize, Energy or Dynamics editor (\textsf{Ctrl+E}), named after the code of the task, NWChem or GROMACS.
-	\index{Tools menu!Electronic Structure Editor...}\index{Tools menu!Builder...}\index{Tools menu!Basis Set Tool...}\index{Tools menu!Launcher...}\index{Tools menu!Viewer...}\index{Tools menu!MD editors}
+	\index{Tools menu!Electronic Structure Editor...}\index{Tools menu!Builder...}\index{Tools menu!Launcher...}\index{Tools menu!Viewer...}\index{Tools menu!MD editors}
 \end{description}
 Which tools a code offers, and in which run states, is registered for each code in \cmd{ResourceDescriptor.xml}. For a quantum-chemistry calculation, all of the tools above except the Launcher are offered in every state.
+
+\section{Window}
+\index{Window menu}
+\begin{description}
+	\item[\menu{Next Tab}, \menu{Previous Tab}] (\textsf{Ctrl+Page Down}, \textsf{Ctrl+Page Up}) Go to the next or the previous tab of the window.
+	\item[Tab list] Below a separator, the open tabs, with the one shown ticked; choosing one shows it.
+	\index{Window menu!Next Tab}\index{Window menu!Previous Tab}
+\end{description}
 
 \section{Help}
 \index{Help menu}
@@ -205,17 +206,16 @@ Right-clicking an item in the tree, or rows of the project table, opens a menu t
 	\item[\menu{Move to...}, \menu{Copy to...}] Open a list of the folders of every tree the Organizer shows, servers included, and move or copy the selection into the one you choose.
 	\item[\menu{Rename}, \menu{Delete}] As in the \menu{Edit} menu. For a system folder these and \menu{Cut} are grey.
 	\index{Organizer!right-click menu!Move to...}\index{Organizer!right-click menu!Copy to...}
-	\item[\menu{Duplicate for Rerun}] On a task of an MD study: a copy of the task that keeps its place in the study.
-	\item[\menu{New from This}] On a calculation: \menu{Rerun}, \menu{Continue from Last Geometry} and \menu{Continue from Final Orbitals}, the three \menu{Duplicate} items of the \menu{Edit} menu. The last is grey, with the reason as its help text, when the code or the stored results cannot provide a starting guess. In the project table the submenu also holds \menu{Continue in Another Code...}, the same as \menu{Tools > New Calculations in Another Code...}. For a periodic calculation, \menu{Screen Sites with MLP...} makes one MLP calculation for each interstitial site or vacancy pair of the host.
+	\item[\menu{Duplicate}] On a task of an MD study: a copy of the task that keeps its place in the study.
+	\item[\menu{New from This}] On a calculation: \menu{Duplicate}, \menu{Continue from Last Geometry}, \menu{Continue from Final Orbitals} and \menu{Create Fukui Calculations}, as in the \menu{Edit} menu. In the project table the submenu also holds \menu{Continue in Another Code...}, the same as \menu{Tools > New Calculations in Another Code...}. For a periodic calculation, \menu{Screen Sites with MLP...} makes one MLP calculation for each interstitial site or vacancy pair of the host.
 	\index{Organizer!right-click menu!New from This}\index{Screen Sites with MLP}
 	\item[\menu{Make Workflow...}] On a calculation: moves it into a new workflow as its first step; grey, with the reason, when it cannot be moved.
 	\item[\menu{Move into Workflow}] On a calculation: a submenu of the workflows in the same folder, which moves the calculation into the one chosen.
-	\item[\menu{Run}] On a calculation: \menu{Launch...}, \menu{Reconnect...}, \menu{Terminate}, \menu{Re-Parse Outputs} and \menu{Shell in Run Directory}, each grey when it does not fit the run state. With calculations selected in the project table instead: \menu{Launch Selected...}, \menu{Reconnect Selected...}, \menu{Terminate Selected...} and \menu{Re-Parse Outputs}.
+	\item[\menu{Run}] On a calculation: \menu{Launch...}, \menu{Reconnect...}, \menu{Terminate}, \menu{Re-Parse Outputs} and \menu{Shell in Run Directory}, each grey when it does not fit the run state. With calculations selected in the project table, or on a task of an MD study: \menu{Launch Selected...}, \menu{Reconnect Selected...}, \menu{Terminate Selected...} and \menu{Re-Parse Outputs}.
 	\index{Organizer!right-click menu!Make Workflow...}\index{Organizer!right-click menu!Move into Workflow}\index{Organizer!right-click menu!Run}
 	\item[\menu{Make Workflow from Selected...}, \menu{Move Selected into Workflow}] With two or more calculations selected in the project table: move them into a new workflow, with links between them, or into a workflow of the folder.
 	\item[\menu{Compare Energies...}] With two or more calculations selected in the project table, or with a folder selected: the energies of those calculations relative to each other.
 	\item[\menu{Site Screening Results}] In the folder of a site screen, which holds a calculation named \cmd{host}: $E - E(\mathrm{host})$ of the finished site calculations, as an ensemble that can be shown in the Builder.
-	\item[\menu{Terminate Calculation...}, \menu{Shell in Calculation Run Directory...}] On a task of an MD study, in the states where they apply.
 	\index{Organizer!right-click menu!Compare Energies...}\index{Compare Energies}\index{Organizer!right-click menu!Site Screening Results}
 \end{description}
 \index{Organizer!server tree}
