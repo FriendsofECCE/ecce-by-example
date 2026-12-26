@@ -36,7 +36,7 @@ A program written for a course still has to be right. ECCE-QM's results were com
 \index{Oxygen, triplet}\index{ROKS}
 Chapter~\ref{ch:first-calculation} optimises water with ECCE-QM and looks at its frequencies; that is the place to start. A good second calculation shows what ECCE-QM does with an open shell. Oxygen, \chem{O2}, has two unpaired electrons in its ground state, a triplet, which is why liquid oxygen is attracted by a magnet.
 \begin{enumerate}
-	\item Make an ECCE-QM calculation \texttt{o2-triplet}. In the Builder, open the Structure Library's \menu{Teaching > Diatomics} and add O$_2$, which comes at its measured bond length.
+	\item Make an ECCE-QM calculation \texttt{o2-triplet}. In the Builder, choose \menu{Mode > Add Structure} (\textsf{Ctrl+7}), which opens the \menu{Structure Library} panel. Set \menu{Libraries} to \menu{Teaching}, double-click the folder \menu{Diatomics}, click \menu{O2} and then click in the empty 3-D view, which places the molecule at its measured bond length.
 	\item In the Calculation Editor, set \menu{Spin Mult.} to Triplet, \menu{Theory} to DFT with B3LYP, the basis set def2-SVP and the run type \menu{Energy}. Keep the restricted open-shell orbitals of the default.
 	\item Launch, and when the job has finished open \menu{Properties > Orbitals > MOs} in the Viewer.
 \end{enumerate}
