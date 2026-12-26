@@ -26,7 +26,7 @@ Solvents enter through ALPB, an implicit solvent model that surrounds the molecu
 	\item Make an xTB calculation and build caffeine, for example with \menu{Tools > Add from SMILES...} and \texttt{Cn1cnc2c1c(=O)n(C)c(=O)n2C}, followed by \menu{Build > Clean}.
 	\item In the Calculation Editor, choose the theory \menu{GFN2-xTB} and the run type \menu{GeoVib}, an optimisation followed by the frequencies. Launch it, with four cores for example.
 	\index{GeoVib!xTB}
-	\item For the same in water, make a new calculation from the first (\menu{New from This > Rerun}), and in \ctrl{Theory Details...} set \menu{Implicit Solvent} to ALPB and the solvent to water.
+	\item For the same in water, make a new calculation from the first (\menu{New from This > Duplicate}), and in \ctrl{Theory Details...} set \menu{Implicit Solvent} to ALPB and the solvent to water.
 	\item For the force field, make another calculation with the theory \menu{GFN-FF} and the run type \menu{Geometry}.
 	\item For the molecular dynamics, make a calculation from the finished gas-phase one with \menu{New from This > Continue from Last Geometry}, choose the run type \menu{Molecular Dynamics}, and in \ctrl{Runtype Details...} set the temperature to 300~K, the time to 20~ps, the time step to 2~fs and SHAKE on the bonds to hydrogen.
 	\index{Molecular dynamics!xTB}\index{SHAKE}
