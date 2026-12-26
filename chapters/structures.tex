@@ -31,7 +31,7 @@ The Builder does not ask for bond orders. Each atom has a \emph{geometry}, chose
 	\item Choose the element O with the \menu{Element selector}, the small periodic table in the mode toolbar; its default geometry is bent, with two nubs. Click in the empty 3-D view to place it.
 	\item Choose \menu{Build > Add Hydrogen} (\textsf{Ctrl+F}), which fills every nub with a hydrogen, and then \menu{Build > Clean} (\textsf{Ctrl+K}), which relaxes the geometry with a force field.
 \end{enumerate}
-For ethene, give two carbons the trigonal geometry and join them with the \menu{Bond} tool; for ethyne the linear one. Clean works out the bond orders from the geometries, two trigonal carbons giving a double bond, two linear ones a triple bond, a ring of six trigonal atoms an aromatic ring, so that the geometry chosen for each atom is how a double or triple bond is drawn.
+For ethene, press \ctrl{C} in the \menu{Build} panel and choose \menu{TrigonalPlanar} in the list of geometries below it, which shows \menu{Tetrahedral} at first. With \menu{Mode > Atom} (\textsf{Ctrl+5}), click at two places in the empty 3-D view, which gives two separate carbon atoms. Choose \menu{Mode > Bond} (\textsf{Ctrl+6}), click one of the atoms and \textsf{Shift}+click the other, and answer \ctrl{Yes} when ECCE asks whether to align the two along the new bond. \menu{Build > Add Hydrogen} and \menu{Build > Clean} complete the molecule. For ethyne, choose \menu{Linear} instead. Clean works out the bond orders from the geometries, two trigonal carbons giving a double bond, two linear ones a triple bond, a ring of six trigonal atoms an aromatic ring, so that the geometry chosen for each atom is how a double or triple bond is drawn.
 
 \section{The Structure Library}
 \index{Structure Library}
@@ -45,7 +45,7 @@ To change part of a molecule, select the bond that joins a terminal group and ch
 
 \section{Structure files}
 \index{Structure files}\index{XYZ}\index{PDB}\index{CIF}
-\menu{File > Add Structure from File...} in the Builder reads XYZ, PDB, CAR, CIF and ECCE's own MVM files, and adds the structure to what is already in the Builder. Each format has one thing to watch. An XYZ file does not record its units, so ECCE asks for them. A PDB file can hold several models, alternate locations and chains, and ECCE asks which to read (Chapter~\ref{ch:docking} imports a protein). A CIF file gives a crystal, built as its whole unit cell from the symmetry operations in the file (Chapter~\ref{ch:crystals}). For XYZ, PDB and CAR files the bonds are worked out from the distances.
+\menu{File > Add Structure > From This Computer...} in the Builder reads XYZ, PDB, CAR, CIF and ECCE's own MVM files, and adds the structure to what is already in the Builder. Each format has one thing to watch. An XYZ file does not record its units, so ECCE asks for them. A PDB file can hold several models, alternate locations and chains, and ECCE asks which to read (Chapter~\ref{ch:docking} imports a protein). A CIF file gives a crystal, built as its whole unit cell from the symmetry operations in the file (Chapter~\ref{ch:crystals}). For XYZ, PDB and CAR files the bonds are worked out from the distances.
 
 \section{Importing a calculation}
 \index{Import Calculation from Output File}
