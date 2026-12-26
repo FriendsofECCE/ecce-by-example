@@ -16,11 +16,11 @@ Every periodic calculation starts from a cell and the atoms in it, and getting t
 
 \section*{This requires}
 \index{Requirements!nothing beyond ECCE}
-Nothing beyond ECCE for building and inspecting. A CIF file of the crystal you want, for example from the Crystallography Open Database (\url{https://www.crystallography.net}), which is free; ECCE cannot yet search databases itself.
+Nothing beyond ECCE for building and inspecting. For a crystal of your own choice, a CIF file, or its number in the Crystallography Open Database (\url{https://www.crystallography.net}), which is free and which ECCE searches from the Builder; the search needs a network connection.
 
 \section{Looking at packed solids}
 \index{Packing in solids}\index{Close packing}
-In the Organizer, choose \menu{File > Open Example Calculations...}, tick \menu{General Chemistry} and open the topic \menu{Packing in solids}. It holds five metals, each stored as its conventional cell: simple cubic polonium, body-centred cubic sodium, face-centred cubic aluminium and copper, and hexagonal close-packed magnesium. Open one in the Builder and choose \menu{Render > CPK}, which draws the atoms as touching spheres. The Builder draws the atoms on the corners, edges and faces of the cell again at every equivalent position, for display only, so that the packing can be seen as a textbook shows it; each example's note gives the number of atoms in the cell, the nearest neighbours and the fraction of space filled, 52, 68 and 74\,\% for the simple, body-centred and close-packed arrangements. The topic \menu{Molecular and covalent solids} adds crystals held together by hydrogen bonds (ice, urea, sucrose), by dispersion (dry ice, benzene), by a covalent network (diamond) and by covalent layers held together by dispersion (graphite).
+In the Organizer, choose \menu{File > Open Example Calculations}, set \menu{Example set:} to \menu{General Chemistry}, press \ctrl{OK} and open the topic \menu{Packing in solids}. It holds five metals, each stored as its conventional cell: simple cubic polonium, body-centred cubic sodium, face-centred cubic aluminium and copper, and hexagonal close-packed magnesium. Open one in the Builder and choose \menu{Render > CPK}, which draws the atoms as touching spheres. The Builder draws the atoms on the corners, edges and faces of the cell again at every equivalent position, for display only, so that the packing can be seen as a textbook shows it; each example's note gives the number of atoms in the cell, the nearest neighbours and the fraction of space filled, 52, 68 and 74\,\% for the simple, body-centred and close-packed arrangements. The topic \menu{Molecular and covalent solids} adds crystals held together by hydrogen bonds (ice, urea, sucrose), by dispersion (dry ice, benzene), by a covalent network (diamond) and by covalent layers held together by dispersion (graphite).
 
 \section{Building from a space group}
 \index{Periodic Builder}\index{Space group}\index{Asymmetric unit}
@@ -29,9 +29,9 @@ A crystal with few atoms in its asymmetric unit is quickest to build directly. C
 \section{Importing a CIF}
 \index{CIF import}
 \begin{enumerate}
-	\item Download the CIF of the crystal, for example $\alpha$-quartz from the Crystallography Open Database.
-	\item Make a new, empty calculation for the code you intend to use (Quantum ESPRESSO, CP2K, MACE), open the Builder on it, choose \menu{File > Add Structure from File...}, select \menu{Local Filesystem}, and open the file.
-	\item ECCE builds the whole unit cell from the atoms and symmetry operations in the file, or from the space-group name if the file lists no operations, and draws the cell. Rounded positions such as 0.6667 are set to the exact fraction. For $\alpha$-quartz the cell contains nine atoms, three silicon and six oxygen (Figure~\ref{fig:cryst-quartz}).
+	\item Make a new, empty calculation for the code you intend to use (Quantum ESPRESSO, CP2K, MACE), and open the Builder on it.
+	\item Choose \menu{File > Add Structure > From a Database...}. Set \menu{Database:} to \menu{Crystallography Open Database (crystals)}, type \texttt{9000775} in \menu{Search for:} and press \ctrl{Search}. This entry is $\alpha$-quartz at atmospheric pressure, measured by Levien, Prewitt and Weidner in 1980. Select it in the list and press \ctrl{Open}. For a CIF file that is already on your computer, choose \menu{File > Add Structure > From This Computer...} instead and open the file.
+	\item ECCE builds the whole unit cell from the atoms and symmetry operations in the file, or from the space-group name if the file lists no operations, and draws the cell. Rounded positions such as 0.6667 are set to the exact fraction. For $\alpha$-quartz the cell contains nine atoms, three silicon and six oxygen (Figure~\ref{fig:cryst-quartz}). The cell of this entry has $a = 4.916$~\AA\ and $c = 5.405$~\AA.
 	\item Read the Builder's message area. It warns about partly occupied sites (of a site shared by several species, the one with the highest occupancy is kept), about a structure without hydrogen atoms, and about a file with more than one data block, of which only the first is read. The message about hydrogen does not apply to quartz.
 	\item Save.
 \end{enumerate}
