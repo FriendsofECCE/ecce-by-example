@@ -46,7 +46,7 @@ The temperature is important. DPPC has a phase transition at ca 314~K, below whi
 The area per lipid is the area of the box divided by the number of molecules in one leaflet. For pure DPPC it is 0.559~nm$^2$, the mean of three runs that started from different positions and velocities and gave 0.557, 0.560 and 0.561. The published value for the same model is 0.558~\cite{pedersen2025}, which confirms that the simulation was set up correctly. The experimental area at 323~K is 0.630~nm$^2$~\cite{kucerka2008}, so the Martini~3 model underestimates it by 11~\%. The following discussion therefore concerns the changes on addition of cholesterol and not the absolute areas.
 
 \section{Adding cholesterol}
-Make the same study again with \menu{CHOL (cholesterol)} as \menu{Lipid 2}, and with shares of 90 and 10~\%, 80 and 20~\%, 70 and 30~\%, and 60 and 40~\%. Every leaflet still has 64 molecules. Table~\ref{tab:membrane} gives the means of three runs of each. Its first four columns are read in ECCE: the numbers of molecules in the message after \menu{Build}, and the area and thickness in \menu{MD Analysis}. The last column is worked out from them below.
+Make the same study again with \menu{CHOL (cholesterol)} as \menu{Lipid 2}, and with the fields \menu{Share:} of \menu{Lipid 1} and \menu{Lipid 2} set to 90 and 10~\%, 80 and 20~\%, 70 and 30~\%, and 60 and 40~\%. Every leaflet still has 64 molecules. Table~\ref{tab:membrane} gives the means of three runs of each. Its first four columns are read in ECCE: the numbers of molecules in the message after \menu{Build}, and the area and thickness in \menu{MD Analysis}. The last column is worked out from them below.
 
 \begin{table}[htbp]
 	\centering
