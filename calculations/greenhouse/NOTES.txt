@@ -1,0 +1,13 @@
+Chapter teaching-greenhouse: how the numbers and pictures were made
+==================================================================
+Calculations: ecceqm-<molecule>/ (N2, O2, CO2, H2O, CH4), ECCE-QM, B3LYP/6-31G*, run type GeoVib, 2 processors,
+launched with ecce-launch in an isolated ECCE 9.7.0 session with the ECCE-QM engine built from the 9.7.4 source
+(ECCE_ECCEQM); 9.7.4 or later is needed because of the CO2 wavenumbers (#1539). O2 is a triplet.
+Start structures: ecce-batch-smiles with N#N, O=O, O=C=O, O, C.
+Time, engine alone, 2 processors, nice 19: N2 6 s, O2 12 s, CO2 15 s, H2O 5 s, CH4 12 s.
+Checks: check/<molecule>-numeric.qmout, the same with ECCE_QM_NUMERIC_HESSIAN=1; they agree within 0.1 cm-1.
+O2 uses the numerical Hessian in both runs; check/o2_curvature.py is its independent check (1657.42 against 1657.46).
+Measured values: CO2 from NSRDS-NBS 39 no. 58; H2O and CH4 the same tables through the NIST Chemistry WebBook;
+N2 and O2 from we - 2 wexe of Huber and Herzberg (2358.57 - 2*14.324, 1580.19 - 2*11.98).
+Radiation at 288 K: Planck's law per unit of wavenumber, maximum near 565 cm-1; relative to it 667: 0.96, 1306: 0.29,
+1595: 0.12, 2349: 0.009.

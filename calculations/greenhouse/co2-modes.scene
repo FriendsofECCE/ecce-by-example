@@ -5,20 +5,19 @@ vibfocus
 vibvector
 viewall
 camera
-display slider sphscl 17
+display slider sphscl 15
+display slider cylrad 8
 vibmode 7
-vibscale 0.6
+vibscale 0.75
 saveimage PNGDIR/a-sym.png 2 white
 vibmode 8
-vibscale 0.6
+vibscale 0.75
 saveimage PNGDIR/a-asym.png 2 white
-rotatex 35
-rotate 25
+rotatex 45
+rotate 20
 vibmode 5
-vibscale 0.6
-vibdirs
+vibscale 0.75
 saveimage PNGDIR/a-b1.png 2 white
 vibmode 6
-vibscale 0.6
-vibdirs
+vibscale 0.75
 saveimage PNGDIR/a-b2.png 2 white

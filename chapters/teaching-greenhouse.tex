@@ -1,3 +1,113 @@
 \chapter{Greenhouse gases}
 \label{ch:t-greenhouse}
-\XXX[to be written: the IR-active bending and stretching modes of CO2, H2O and CH4 against N2 and O2]
+\index{Greenhouse gases}
+\index{Infrared spectrum!greenhouse gases}
+\index{Carbon dioxide}\index{Water}\index{Methane}\index{Nitrogen}\index{Oxygen}
+\runson{any laptop}{less than 30~seconds for each molecule with two processors}
+
+Nitrogen and oxygen make up 99\,\% of dry air and do not absorb infrared light, whereas carbon dioxide, water and methane do. This chapter shows why. A molecule absorbs infrared light only if its vibration changes its dipole moment, and ECCE shows both the vibration and the intensity of the absorption. The chapter gives the teacher a picture of each vibration of \chem{CO2}, a spectrum of \chem{CO2} and \chem{H2O}, and a table of all vibrations of the five molecules with their measured wavenumbers.
+
+\section*{This requires}
+\index{Requirements!nothing beyond ECCE}
+Nothing beyond ECCE. ECCE~9.7.4 or later is needed for the wavenumbers of \chem{CO2}, which some earlier versions calculated incorrectly.
+
+\section{Background}
+\index{Normal mode}\index{Infrared-active}\index{Harmonic approximation}
+The vibrations of a molecule can be described as a sum of \emph{normal modes}. In a normal mode all atoms move with the same frequency and pass through their equilibrium positions at the same time. A linear molecule with $N$ atoms has $3N-5$ normal modes and a bent one $3N-6$, so \chem{N2} and \chem{O2} have one each, \chem{H2O} three, \chem{CO2} four and \chem{CH4} nine. The frequency is given as a wavenumber, in cm$^{-1}$, which is the inverse of the wavelength of light with that frequency.
+
+The electric field of the light acts on the charges of the molecule. It can drive a vibration only if the dipole moment changes while the atoms move. The \emph{dipole moment change} of a mode is the rate at which the dipole moment changes as the atoms are displaced along the mode, and the intensity of the absorption is proportional to its square. A mode with a dipole moment change is called \emph{infrared-active}, and one without is inactive. The dipole moment of the molecule at rest does not matter for this rule.
+
+The calculation is \emph{harmonic}: it assumes that the energy rises with the square of the displacement, as for an ideal spring. A real bond becomes weaker as it is stretched, and its measured wavenumber is therefore usually somewhat lower than the harmonic one.
+
+\section{Procedure}
+\index{SMILES}\index{Vibrational Frequencies panel}\index{Spin multiplicity!oxygen}
+\begin{enumerate}
+	\item In the Organizer, choose \menu{File > New > Project...} and enter the name \texttt{Greenhouse}. With the project selected, choose \menu{File > New > ECCE-QM Calculation...} and enter the name \texttt{CO2}.
+	\item Press \ctrl{Builder}. Choose \menu{Tools > Add from SMILES...}, enter \texttt{O=C=O} and press \ctrl{OK}. Save the molecule with \menu{File > Save}.
+	\item In the Organizer, press \ctrl{Editor}. Set \menu{Theory} to \menu{DFT} and \menu{Runtype} to \menu{GeoVib}, which optimises the structure and then calculates the vibrations, and pick \menu{6-31G*} in the \menu{Quick Basis Menu}. The functional is B3LYP by default. Press \ctrl{Save}.
+	\item Press \ctrl{Launch...}, keep the machine \texttt{localhost}, set \menu{Processors} to 2 and press \ctrl{Launch}.
+	\item In the same project, make and launch the calculations \texttt{H2O}, \texttt{CH4}, \texttt{N2} and \texttt{O2} in the same way, with the SMILES \texttt{O}, \texttt{C}, \texttt{N\#N} and \texttt{O=O}. For \chem{O2}, also set \menu{Spin Mult.} to \menu{Triplet} in the Editor, because the molecule has two unpaired electrons.
+	\item Select \texttt{CO2}, press \ctrl{Viewer} and choose \menu{Properties > Vibrational spectra > Vibrational Frequencies}. Press \ctrl{Table} for the list of modes with their wavenumbers and intensities, and click a mode. \menu{Animation} shows the molecule moving, and \menu{Vectors} draws an arrow on each atom in the direction in which it moves.
+	\item Press \ctrl{Spectrum} and then \ctrl{Open in window...}. Enter 60 in the box \menu{Width}, press \ctrl{Compare...} and tick \texttt{H2O}. The spectra of the two molecules are drawn in the same diagram.
+\end{enumerate}
+
+\section{Vibrations and the dipole moment}
+\index{Dipole moment!change in a vibration}\index{Bending vibration}\index{Stretching vibration}
+\begin{figure}[htbp]
+	\centering
+	\begin{tabular}{@{}cc@{}}
+		\includegraphics[width=0.47\linewidth]{greenhouse/co2-sym-stretch.ecce-9.7.0.png} &
+		\includegraphics[width=0.47\linewidth]{greenhouse/co2-antisym-stretch.ecce-9.7.0.png} \\
+		(a) symmetric stretch, 1370~cm$^{-1}$, inactive & (b) antisymmetric stretch, 2434~cm$^{-1}$, active \\[3mm]
+		\includegraphics[width=0.47\linewidth]{greenhouse/co2-bend-1.ecce-9.7.0.png} &
+		\includegraphics[width=0.47\linewidth]{greenhouse/co2-bend-2.ecce-9.7.0.png} \\
+		(c) bend, 646~cm$^{-1}$, active & (d) bend, 646~cm$^{-1}$, active \\
+	\end{tabular}
+	\caption{The four normal modes of \chem{CO2}. Oxygen is red and carbon grey, and all pictures are drawn at the same scale. The arrows show the direction in which each atom moves and the relative size of its displacement; half a period later all of them point the other way. (a) and (b) are seen from the side, (c) and (d) obliquely. In (a) the two oxygen atoms move in opposite directions and the carbon atom is at rest, so the molecule remains symmetric. In (b), (c) and (d) the carbon atom moves against both oxygen atoms. Hence only these three modes change the dipole moment.}
+	\label{fig:gh-modes}
+\end{figure}
+
+A molecule of two equal atoms has no dipole moment, and it still has none when its bond is stretched, because its two ends remain equal. The only normal mode of \chem{N2} and of \chem{O2} is this stretch. The dipole moment does not change, and the calculated intensity is zero. Hence neither gas absorbs infrared light by its vibration.
+
+\chem{CO2} has no dipole moment at rest either, because its two bond dipoles are equal and point in opposite directions (Chapter~\ref{ch:t-dipoles}). Figure~\ref{fig:gh-modes} shows what each vibration does to this balance. In the symmetric stretch both bonds shorten and lengthen together, the bond dipoles continue to cancel, and the mode is inactive. In the antisymmetric stretch one bond shortens while the other lengthens, and the bond dipoles no longer cancel. In the bend the carbon atom moves to one side and the oxygen atoms to the other, and both bond dipoles acquire a component in the same direction. The antisymmetric stretch and the bend thus give the molecule a dipole moment that oscillates with the vibration, and both are infrared-active. The bend can take place in two perpendicular planes with the same wavenumber, and it therefore counts as two modes.
+
+\chem{H2O} is bent and has a dipole moment at rest. All its three modes change this dipole moment, and all are active. \chem{CH4} has none at rest, like \chem{CO2}. Its symmetric stretch, in which the four C--H bonds lengthen together, and one group of bends leave the dipole moment at zero. The remaining bends and stretches distort the molecule in such a way that the four bond dipoles no longer cancel, and they are active.
+
+\begin{table}[htbp]
+	\centering
+	\caption{The vibrations of five gases. Calculated: harmonic wavenumbers and infrared intensities, B3LYP/6-31G*. The number in brackets is the number of modes with the same wavenumber, and the intensity is given for each of them. Measured: \chem{CO2}, \chem{H2O} and \chem{CH4} from the tables of Shimanouchi \cite{shimanouchi1972,nistwebbook}; \chem{N2} and \chem{O2} from the constants of Huber and Herzberg \cite{huber1979,nistwebbook}.}
+	\label{tab:gh}
+	\begin{tabular}{@{}llrrrl@{}}
+		\toprule
+		& & \multicolumn{2}{c}{Wavenumber (cm$^{-1}$)} & Intensity & Infrared-\\
+		Molecule & Vibration & calculated & measured & (km/mol) & active\\
+		\midrule
+		\chem{N2} & stretch & 2457 & 2330 & 0 & no\\
+		\chem{O2} & stretch & 1657 & 1556 & 0 & no\\
+		\midrule
+		\chem{CO2} & bend (2) & 646 & 667 & 31 & yes\\
+		& symmetric stretch & 1370 & 1333 & 0 & no\\
+		& antisymmetric stretch & 2434 & 2349 & 544 & yes\\
+		\midrule
+		\chem{H2O} & bend & 1711 & 1595 & 79 & yes\\
+		& symmetric stretch & 3718 & 3657 & 2 & yes\\
+		& antisymmetric stretch & 3841 & 3756 & 20 & yes\\
+		\midrule
+		\chem{CH4} & bend (3) & 1373 & 1306 & 15 & yes\\
+		& bend (2) & 1593 & 1534 & 0 & no\\
+		& symmetric stretch & 3051 & 2917 & 0 & no\\
+		& stretch (3) & 3160 & 3019 & 26 & yes\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:gh} lists all vibrations of the five molecules, so that the calculated values can be compared with the measured ones. The calculated wavenumbers are 2 to 7\,\% higher than the measured ones, with one exception: the bend of \chem{CO2} is 3\,\% lower. The harmonic approximation explains part of the general excess. The exception shows that the approximate treatment of the electrons contributes to the error as well. The measured value for the symmetric stretch of \chem{CO2}, 1333~cm$^{-1}$, is a value chosen to represent two bands, at 1285 and 1388~cm$^{-1}$. Two bands are observed because this stretch mixes with a vibration in which the bend is excited twice. The errors do not affect which modes are active, since this is determined by the symmetry of the molecule.
+
+\section{The infrared spectrum}
+\index{Infrared spectrum!comparison of two calculations}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.95\linewidth]{greenhouse/co2-h2o-spectrum.ecce-9.7.0.png}
+	\caption{Calculated infrared spectra of \chem{CO2} (blue) and \chem{H2O} (pink), drawn with a line width of 60~cm$^{-1}$. The vertical lines give the intensity of each normal mode, and the curves are the sum of the broadened lines. \chem{CO2} has two bands, the antisymmetric stretch at 2434~cm$^{-1}$ and the bend at 646~cm$^{-1}$; its symmetric stretch at 1370~cm$^{-1}$ gives none. Hence only the modes that change the dipole moment appear in the spectrum.}
+	\label{fig:gh-spectrum}
+\end{figure}
+
+Figure~\ref{fig:gh-spectrum} shows the consequence for the spectrum. \chem{CO2} has four normal modes but only two bands, one from the two bends together and one from the antisymmetric stretch. The antisymmetric stretch is much the stronger: its intensity is 544~km/mol, against 62~km/mol for the two bends together. The two bends have the same wavenumber, and the curve at 646~cm$^{-1}$ is therefore higher than the line of a single mode. The bands of \chem{H2O} lie at other wavenumbers, so that the two gases absorb different parts of the infrared light.
+
+\section{Why the bend of carbon dioxide matters}
+\index{Thermal radiation}\index{Greenhouse effect}
+The Earth's surface emits infrared radiation, and a gas in the atmosphere can absorb only what is emitted. The spectrum of this radiation depends on the temperature of the surface. At 288~K, the mean temperature of the Earth's surface, Planck's law places the maximum of the radiation per unit of wavenumber near 565~cm$^{-1}$. The bend of \chem{CO2}, measured at 667~cm$^{-1}$, which corresponds to a wavelength of \SI{15}{\micro\metre}, lies close to this maximum, where the radiation has 96\,\% of its highest value. At the antisymmetric stretch, 2349~cm$^{-1}$, it has only about 1\,\%. The bend therefore matters for the radiation from the Earth, although the antisymmetric stretch is much stronger. For the active bends of \chem{CH4} at 1306~cm$^{-1}$ and of \chem{H2O} at 1595~cm$^{-1}$ the corresponding values are 29\,\% and 12\,\%.
+
+These calculations explain which molecules absorb and where, but they are not a climate model. The amounts of the gases in the atmosphere, which determine how much light is absorbed, are not included. The rotation of the molecules, which spreads each band over many narrow lines and lets water absorb far from its vibrations as well, is left out. The pressure of the air, which broadens these lines, is left out. The overlap between the absorption of water and that of the other gases, which reduces the effect of each, is not considered.
+
+\section{In class}
+Show the animation of the symmetric stretch of \chem{CO2} and ask whether the dipole moment changes, and then do the same for the antisymmetric stretch and the bend. The students can check their answers against the intensities in the table of the panel. The stretch of \chem{N2} can then be used to explain why the main component of the air does not absorb.
+
+\section{Conclusions}
+\begin{itemize}
+	\item A vibration absorbs infrared light only if it changes the dipole moment of the molecule. The stretch of \chem{N2} and of \chem{O2} does not, and these gases do not absorb.
+	\item \chem{CO2} has no dipole moment at rest, but its bend and its antisymmetric stretch give it one, and both are infrared-active. Its symmetric stretch is inactive.
+	\item The bend of \chem{CO2} at 667~cm$^{-1}$ lies close to the maximum of the radiation from the Earth's surface, and the much stronger antisymmetric stretch does not.
+	\item The calculated wavenumbers are 2 to 7\,\% higher than the measured ones, except for the bend of \chem{CO2}, which is 3\,\% lower.
+	\item The calculations show where each gas can absorb. They do not show how much it contributes to the temperature of the Earth.
+\end{itemize}
