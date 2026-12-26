@@ -59,6 +59,8 @@ PLAN = [
   "", "Transition state|IRC|QST2|QST3|Eyring equation|Rate constant|Imaginary frequency"),
  ("scans", "Potential energy scans and conformations", "Organic Chemistry > Conformations",
   "", "Potential energy scan|Relaxed scan|Conformations|Torsion"),
+ ("aspirin", "The shape of aspirin", "",
+  "ecce-se", "Conformers|Conformer search|ECCE-SE|Aspirin"),
  ("bond-dissociation", "Bond dissociation: RHF, UHF and CCSD", "Computational > H2 dissociation with RHF, UHF and CCSD",
   "", "Bond dissociation|RHF|UHF|CCSD|Spin contamination|Static correlation"),
  ("density-views", "Frontier orbitals and partial charges", "Getting Started",

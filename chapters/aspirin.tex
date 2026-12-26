@@ -1,0 +1,73 @@
+\chapter{The shape of aspirin}
+\label{ch:aspirin}
+\index{Conformers}
+\index{Conformer search!ECCE-SE}
+\index{Aspirin}
+\index{ECCE-SE}
+\runson{any laptop}{15~seconds for the search with two processors, and 6 to 11~minutes for each optimisation with ECCE-QM}
+\checkedwith{9.8.0-dev}{15db55911}
+\helppage{ecce-se}
+
+A geometry optimisation leads to the minimum nearest to the starting structure. A flexible molecule has several minima, called conformers, and the optimisation does not tell whether a lower one exists. This chapter determines the conformers of aspirin, acetylsalicylic acid, in two stages. The semi-empirical program ECCE-SE generates and optimises many starting structures within seconds, and ECCE-QM then calculates the best of them with density functional theory. The result can be compared with an experiment, since the conformers of aspirin have been observed in the gas phase~\cite{cabezas2012}.
+
+\section*{This requires}
+\index{Requirements!nothing beyond ECCE}
+Nothing beyond ECCE~9.8. ECCE-SE and ECCE-QM are included.
+
+\section{Background}
+\index{GFN2-xTB}\index{Torsion}\index{Carboxylic acid, syn and anti}
+Aspirin has a carboxylic acid group and an acetyl ester group on neighbouring carbon atoms of a benzene ring. Its shape is determined by three choices. The acid group can turn its C=O bond or its O--H bond towards the ester. The acetyl group can lean towards the acid group or away from it. The O--H bond of the acid can point to the same side as the C=O bond (\emph{syn}) or to the opposite side (\emph{anti}). The number of combinations is small enough to calculate all of them, provided that each calculation is fast.
+
+ECCE-SE uses the GFN2-xTB method~\cite{bannwarth2019}, which treats the valence electrons explicitly and replaces most integrals by parameterised expressions. Its run type \menu{Conformer Search} rotates the molecule about each single bond, optimises every starting structure, removes duplicates and lists the remaining conformers by energy. Two conformers that are mirror images of each other have the same energy and are listed as one.
+
+The energies of a semi-empirical method have errors of several kJ/mol, which is as large as the differences between conformers. The search therefore supplies candidates, and a more accurate method has to determine their order.
+
+\section{Procedure}
+\index{Conformer search!procedure}\index{SMILES}
+\begin{enumerate}
+	\item In the Organizer, choose \menu{File > New > Project...} and enter the name \texttt{Aspirin}. With the project selected, choose \menu{File > New > ECCE-SE Calculation...} and enter the name \texttt{conformers}.
+	\item Press \ctrl{Builder}. Choose \menu{Tools > Add from SMILES...}, enter \texttt{CC(=O)Oc1ccccc1C(=O)O} and press \ctrl{OK}. The molecule has 21~atoms. Save it.
+	\item In the Organizer, press \ctrl{Editor} and set \menu{Runtype} to \menu{Conformer Search}. \ctrl{Runtype Details...} shows the energy window, 25~kJ/mol, and the maximum number of starting structures, 200. Keep both and save.
+	\item Press \ctrl{Launch...}, keep the machine \texttt{localhost} and press \ctrl{Launch}. The search ends after about 15~seconds.
+	\item Press \ctrl{Viewer} and choose \menu{Properties > Geometry > Conformers}. The table lists seven conformers with their relative energies and populations. Select one to see its structure, or several to see them superimposed.
+	\item Select the first four conformers, which lie within 12~kJ/mol. Press \ctrl{New Calculation from Selected...}, choose \texttt{ECCE-QM} and press \ctrl{OK}. ECCE makes four calculations, \texttt{conformers\_conf1} to \texttt{conformers\_conf4}, with B3LYP/6-31G* and the run type \menu{Geometry}.
+	\item For each of them, open the \ctrl{Editor}, tick \menu{Density fitting} under \ctrl{Theory Details...}, save and launch.
+%STEP10
+\end{enumerate}
+
+\section{Results}
+\index{Conformers!relative energies}
+%FIGA
+\begin{table}[htbp]
+	\centering
+	\caption{The conformers of aspirin. ECCE-SE: GFN2-xTB, relative energies of the conformer search. ECCE-QM: B3LYP/6-31G* optimisations that start from the ECCE-SE structures. Energies in kJ/mol, relative to the lowest conformer of the same method. Conformers 3 and 4 change into conformers 1 and 2 during the ECCE-QM optimisation.}
+	\label{tab:aspirin}
+	\begin{tabular}{@{}cllcc@{}}
+		\toprule
+		Conformer & Towards the ester & Acetyl group & ECCE-SE & ECCE-QM\\
+		\midrule
+		1 & C=O of the acid & towards the acid & 0.0 & 0.0\\
+		2 & O--H of the acid & towards the acid & 6.6 & 3.4\\
+		3 & C=O of the acid & away from the acid & 7.2 & becomes 1\\
+		4 & O--H of the acid & away from the acid & 8.8 & becomes 2\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+The four lowest conformers of ECCE-SE are the four combinations of the first two choices (Table~\ref{tab:aspirin}). In all of them the O--H bond of the acid is \emph{syn} to its C=O bond, as in most carboxylic acids. The three conformers with the \emph{anti} arrangement lie 22 to 25~kJ/mol above the lowest one. Two of these have a short O--H$\cdots$O contact of 1.8~\AA\ with the ester group, but this hydrogen bond does not compensate for the unfavourable orientation of the acid group. The one with the contact to the ring oxygen of the ester was also optimised with ECCE-QM and lies 12~kJ/mol above the lowest conformer.
+
+The optimisation with ECCE-QM reduces the four conformers to two. Conformers 3 and 4 are minima with GFN2-xTB but not with B3LYP: during the optimisation the acetyl group turns, and they end in the structures of conformers 1 and 2, with the same energies to within 0.02~kJ/mol. In both remaining conformers the acid group lies in the plane of the ring and the ester group stands across it, with a torsion about the ring--oxygen bond of 73° and 77°. They differ in the orientation of the acid group, and conformer~1 is more stable by 3.4~kJ/mol. From this difference the populations at 298~K are ca 80 and 20\,\%.
+
+Two conformers were also found in the experiment. Aspirin was vaporised with a laser and cooled in a supersonic jet, and the rotational spectrum showed two different structures of the molecule~\cite{cabezas2012}.
+
+\section{What the search saves}
+\index{Starting structure}
+ECCE-QM was also started directly from the structure that the Builder makes from the SMILES. This optimisation ended in conformer~1 as well, after 88~steps and 19~minutes, whereas the optimisation that started from the ECCE-SE conformer required 29~steps and 6~minutes. A direct optimisation gives one conformer only. It does not show that a second one exists 3.4~kJ/mol higher, nor that the one found is the lowest. That it was the lowest in this case depended on the starting structure: another program converts the same SMILES into a different one, from which the same calculation ended in the \emph{anti} conformer at 12~kJ/mol.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Aspirin has two conformers within 12~kJ/mol. In the more stable one the C=O bond of the acid group points towards the ester, and in the other one, 3.4~kJ/mol higher, the O--H bond does.
+	\item The number of conformers agrees with the two structures observed in the gas phase.
+	\item A single optimisation gives the minimum nearest to its starting structure. A conformer search removes this dependence.
+	\item The fast method finds the candidates. The more accurate method determines which of them are minima and in which order they lie: here four candidates gave two conformers.
+	\item The energies are electronic energies of the isolated molecule. In water or in a crystal the order can be different.
+\end{itemize}
