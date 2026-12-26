@@ -38,12 +38,31 @@ The Diels--Alder reaction is a concerted cycloaddition: both new C--C bonds form
 All calculations use B3LYP with D3(BJ) dispersion and the def2-TZVP basis set, and all of them are in one project, since the transition-state search only offers calculations of its own project as reactant and product.
 \begin{enumerate}
 	\item Optimise the gauche (s-\emph{cis}) butadiene and ethene separately, with the run type \menu{GeoVib}, so that each is a minimum with its thermochemistry; Chapter~\ref{ch:scans} finds the gauche conformer of butadiene.
-	\item Build cyclohexene and optimise it with \menu{GeoVib}. Number the atoms of the reactant and the product in the same way (butadiene's terminal carbons and ethene's carbons are the ones that bond), since the search maps one structure onto the other.
-	\item Build the reactant complex: open a new calculation with the gauche butadiene in the Builder, add ethene with \menu{Tools > Add from SMILES...} (\texttt{C=C}), and move it to about 3.6~\AA\ above the middle of butadiene; \menu{Measure > Distance} shows the distance between two selected atoms. Optimise it with the run type \menu{Geometry}.
-	\item Make a new, empty ORCA calculation for the transition state. In the Calculation Editor, choose \menu{TS Search}, pick the reactant complex as the reactant, choose the run type \menu{Transition State (NEB-TS) + Frequencies}, and pick cyclohexene as the product. On \menu{Save}, ECCE writes the product's structure, renumbered onto the reactant's atom order, as an input file, and the input asks ORCA for a nudged-elastic-band search with 8 images followed by a transition-state optimisation and frequencies. Launch.
-	\item When the search has finished, check that it has exactly one imaginary frequency, select it and choose \menu{New from This > Continue from Last Geometry} with the run type \menu{IRC}, both directions, an analytic initial Hessian and up to 60 steps per direction. Launch.
+	\item Build cyclohexene. In a new ORCA calculation, open the \menu{Builder}, choose \menu{Tools > Add from SMILES...}, type \texttt{C1CCC=CC1} and click \menu{OK}. Optimise it with the run type \menu{GeoVib}.
+	\item Build the reactant complex from the optimised cyclohexene. The search maps the atoms of the reactant onto those of the product, and a complex made from the product has the same atom numbers. Atoms 1 and 2 become ethene and atoms 3 to 6 butadiene; when an atom is clicked, its number is shown at the bottom left of the Viewer.
+	% Tried in the windows of 9.7.0 on an imported B3LYP optimisation of cyclohexene: (a)-(e) and Save.
+	% UNTESTED: (f) Generate Bonds. Without it 9.7.0 saves the four orange markers as atoms (C6H10Nub4, 50 electrons).
+	% The source of GenBondsCmd deletes them. A crash (Bad Atom Index) was seen when Undo of a deletion
+	% was followed by Generate Bonds. UNTESTED too: Editor and launch after (f), and IRC and Energy Calculator in 5 and 6.
+	\begin{enumerate}
+		\item In the Organizer, right-click the finished calculation of cyclohexene, choose \menu{New from This > Continue from Last Geometry}, and click \menu{Builder}.
+		\item Two neighbouring carbon atoms of the ring carry one hydrogen atom each; they form the double bond (atoms 4 and 5). Atoms 1 and 2 are on the opposite side of the ring. Click the bond between atoms 1 and 6, hold Shift and click the bond between atoms 2 and 3, and choose \menu{Edit > Delete Selection}.
+		\item Tick \menu{Tools > Coordinates} if the panel is not shown, and open its tab \menu{Translate}. Click atom 5 and then \menu{Get Sel.} in the row \menu{From}; click atom 1 and then \menu{Get Sel.} in the row \menu{To}. The row \menu{By} now holds the vector from atom 5 to atom 1, which is 2.5~\AA\ long and points away from butadiene.
+		\item With atom 1 still selected, choose \menu{Edit > Select Molecule}; the Viewer reports 6 selected atoms. Scroll down in the panel, set \menu{Apply to} to \menu{Selection}, and click \menu{Translate} once.
+		\item Check the distances. Click atom 1, hold Shift and click atom 6, and choose \menu{Measure > Distance}; repeat this for atoms 2 and 3. Both distances are about 3.9~\AA\ (Figure~\ref{fig:rates-start}).
+		\item Choose \menu{Build > Generate Bonds}, which removes the orange markers of the open valences, and then \menu{File > Save}. The Organizer must show the formula C6H10. The bonds may stay drawn as single bonds, since ORCA uses only the positions of the atoms.
+		\item In the Calculation Editor, set \menu{Runtype} to \menu{Geometry}, save, and launch.
+	\end{enumerate}
+	\item Make a new, empty ORCA calculation for the transition state and open the Calculation Editor. Click \menu{TS Search...}, and choose the reactant complex under \menu{Reactant} and cyclohexene under \menu{Product}. Choose the same basis set, theory and functional as before, and set \menu{Runtype} to \menu{Transition State (NEB-TS) + Frequencies}. ECCE matches the atoms of the two structures; \menu{Show mapping} shows the result, in which every atom should be matched to the atom with its own number. On \menu{Save}, ECCE writes the product's structure as an input file, and the input asks ORCA for a nudged-elastic-band search with 8 images followed by a transition-state optimisation and frequencies. Launch.
+	\item When the search has finished, check that it has exactly one imaginary frequency. Right-click it in the Organizer and choose \menu{New from This > Continue from Last Geometry}. In the Calculation Editor, set \menu{Runtype} to \menu{IRC}, and in \menu{Runtype Details...} set \menu{Max Steps per direction} to 60, \menu{Direction} to \menu{Both} and \menu{Initial Hessian} to \menu{Analytic}. Launch.
 	\item Select the separated reactants, the transition state and cyclohexene, and choose \menu{Tools > Energy Calculator} for the activation and reaction quantities at 298.15~K.
 \end{enumerate}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=6.5cm]{reaction-rates/da-start.png}
+	\caption{The start structure of the reactant complex in the Builder, made from cyclohexene: butadiene (top) and ethene (bottom), before the optimisation. The dashed lines are the measured distances between the carbon atoms that will bond, 3.88 and 3.93~\AA. The orange spheres mark the open valences left by the two deleted bonds; step 3(f) removes them.}
+	\label{fig:rates-start}
+\end{figure}
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=6.5cm]{reaction-rates/da-ts.png}
