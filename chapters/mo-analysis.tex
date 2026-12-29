@@ -85,7 +85,29 @@ The orbitals that hold the molecule together are $5a_{1g}$ and $4t_{1u}$, four o
 The $3e_g$ pair is the set for which the d orbitals were invoked. In the model it is a non-bonding fluorine set, as the symmetry argument predicts. In the calculation 90\,\% of it is on the fluorine atoms and 10\,\% in the sulfur d functions, and its overlap with the non-bonding model orbital is 0.97. The fluorine lone pairs of $t_{2g}$ symmetry have 6\,\% d. Summed over all occupied orbitals, the sulfur d functions hold 0.9 of the 70 electrons. The Mulliken charges are $+1.71$ on sulfur and $-0.28$ on each fluorine, and the optimised S--F distance is 1.593~\AA.
 
 \section{What the d functions do}
-\XXX[6-31G comparison: S--F distance, bond order (Properties > Bond Orders), the $3e_g$ composition and overlaps; from the second calculation]
+The second calculation is the same optimisation in the 6-31G basis set, which has no d functions on sulfur (table~\ref{tab:mo-sf6-basis}). Its MO diagram looks the same: the same levels are matched, with overlaps between 0.80 and 0.98. The $3e_g$ pair is now entirely on the fluorine atoms, as it must be when no sulfur function of its symmetry exists, and the bonding orbitals $5a_{1g}$ and $4t_{1u}$ have more sulfur s and p character than before.
+
+\begin{table}[htbp]
+	\centering
+	\caption{\chem{SF6} optimised with and without d functions on sulfur (B3LYP). The bond order is the one ECCE-QM reports for each S--F bond; the shares are Mulliken shares of the orbital sets named.}
+	\label{tab:mo-sf6-basis}
+	\begin{tabular}{lrr}
+		\toprule
+		 & def2-SVP (with d) & 6-31G (no d) \\
+		\midrule
+		S--F distance (\AA) & 1.593 & 1.735 \\
+		S--F bond order & 0.96 & 0.67 \\
+		Mulliken charge on S & $+1.71$ & $+1.78$ \\
+		$5a_{1g}$: S s share & 34\,\% & 52\,\% \\
+		$4t_{1u}$: S p share & 23\,\% & 36\,\% \\
+		$3e_g$: S d share & 10\,\% & 0 \\
+		electrons in S d functions & 0.9 & 0 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Without d functions the bond order of each S--F bond is 0.67, which is the value the orbital count gives: four bonding orbitals with eight electrons, shared by six bonds, make $4/6 = 2/3$ of a bond each. The d functions change this considerably. They shorten each bond by 0.14~\AA\ and raise its bond order to 0.96, although they hold less than one of the 70 electrons. They do so by letting the electron density of sulfur polarise towards the six fluorine atoms, mostly in the orbitals of $e_g$ and $t_{2g}$ symmetry that the s and p functions cannot reach. The qualitative bonding is that of the s--p model in both calculations; the d functions are needed for the bond length and the bond order, not for the existence of the six bonds.
+\XXX[label of the bond-order property in the Properties list, to be read in the walk]
 
 \section{Conclusions}
 \begin{itemize}
@@ -94,5 +116,5 @@ The $3e_g$ pair is the set for which the d orbitals were invoked. In the model i
 	\item The d functions of the basis set take up 0.9 electrons, mostly in the $e_g$ and $t_{2g}$ fluorine sets (10\,\% and 6\,\% of each orbital). This is polarisation of the sulfur atom, not a pair of d orbitals used for bonding.
 	\item The molecule is strongly polar: $+1.71$ on sulfur and $-0.28$ on each fluorine.
 	\item The diagram does not give bond energies, and the Mulliken shares depend on the basis set; they divide the orbitals among the atoms by a convention and are not measured quantities.
+	\item Without d functions on sulfur each S--F bond has the bond order $2/3$ that the count of four bonding orbitals over six bonds predicts, and the bond is 0.14~\AA\ longer. The d functions shorten the bonds and raise their order to 0.96 by polarisation.
 \end{itemize}
-\XXX[conclusion on the 6-31G comparison]
