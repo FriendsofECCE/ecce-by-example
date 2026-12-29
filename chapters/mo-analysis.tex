@@ -66,20 +66,19 @@ Table~\ref{tab:mo-sf6} lists the valence orbitals of the calculation with their 
 		\midrule
 		$4a_{1g}$ & F 2s, with S 3s & $-37.83$ & 1 & 26\,\% & & & 74\,\% \\
 		$3t_{1u}$ & F 2s, with S 3p & $-34.42$ & 3 & & 8\,\% & & 92\,\% \\
-		$e_g$ & F 2s & $-33.00$ & 2 & & & 5\,\% & 95\,\% \\
+		$2e_g$ & F 2s & $-33.00$ & 2 & & & 5\,\% & 95\,\% \\
 		$5a_{1g}$ & $\sigma$, S 3s & $-22.18$ & 1 & 34\,\% & & & 66\,\% \\
 		$4t_{1u}$ & $\sigma$, S 3p & $-18.11$ & 3 & & 23\,\% & & 77\,\% \\
-		$t_{2g}$ & F 2p lone pairs & $-15.19$ & 3 & & & 6\,\% & 94\,\% \\
+		$1t_{2g}$ & F 2p lone pairs & $-15.19$ & 3 & & & 6\,\% & 94\,\% \\
 		$3e_g$ & F 2p, non-bonding & $-14.34$ & 2 & & & 10\,\% & 90\,\% \\
 		$5t_{1u}$ & F 2p lone pairs & $-12.92$ & 3 & & 5\,\% & & 95\,\% \\
-		$t_{2u}$, $t_{1g}$ & F 2p lone pairs & $-12.83$, $-11.81$ & 3+3 & & & & 100\,\% \\
+		$1t_{2u}$, $1t_{1g}$ & F 2p lone pairs & $-12.83$, $-11.81$ & 3+3 & & & & 100\,\% \\
 		\midrule
 		$6a_{1g}^*$ & $\sigma^*$, S 3s & $-2.27$ & 1 & 45\,\% & & & 55\,\% \\
 		$6t_{1u}^*$ & $\sigma^*$, S 3p & $+2.81$ & 3 & & 76\,\% & & 24\,\% \\
 		\bottomrule
 	\end{tabular}
 \end{table}
-\XXX[the diagram labels $4t_{1u}$ $\pi$(S 3p), the table $\sigma$: check which F 2p combination dominates; overlaps of the matched levels as a column; symmetry labels of the unmatched sets ($e_g$ of F 2s, $t_{2g}$, $t_{2u}$, $t_{1g}$) to be read from the MOs panel; $4a_{1g}$/$3t_{1u}$ naming as in the diagram]
 
 \begin{figure}[htbp]
 	\centering
@@ -93,7 +92,7 @@ Table~\ref{tab:mo-sf6} lists the valence orbitals of the calculation with their 
 
 The orbitals that hold the molecule together are $5a_{1g}$ and $4t_{1u}$, four orbitals with eight electrons. Both lie mostly on the fluorine atoms, with a third of $5a_{1g}$ and a quarter of $4t_{1u}$ in the sulfur s and p functions, as befits a bond between an electropositive and a strongly electronegative atom. Their antibonding partners $6a_{1g}^*$ and $6t_{1u}^*$ are the lowest empty orbitals and lie mostly on sulfur. The model describes all of them well: the overlaps of the matched levels lie between 0.85 and 0.97.
 
-The $3e_g$ pair is the set for which the d orbitals were invoked. In the model it is a non-bonding fluorine set, as the symmetry argument predicts. In the calculation 90\,\% of it is on the fluorine atoms and 10\,\% in the sulfur d functions, and its overlap with the non-bonding model orbital is 0.97. The fluorine lone pairs of $t_{2g}$ symmetry have 6\,\% d. Summed over all occupied orbitals, the sulfur d functions hold 0.9 of the 70 electrons. The Mulliken charges are $+1.71$ on sulfur and $-0.28$ on each fluorine, and the optimised S--F distance is 1.593~\AA.
+The $3e_g$ pair is the set for which the d orbitals were invoked. In the model it is a non-bonding fluorine set, as the symmetry argument predicts. In the calculation 90\,\% of it is on the fluorine atoms and 10\,\% in the sulfur d functions, and its overlap with the non-bonding model orbital is 0.97. The fluorine lone pairs $1t_{2g}$ have 6\,\% d. Summed over all occupied orbitals, the sulfur d functions hold 0.9 of the 70 electrons. The Mulliken charges are $+1.71$ on sulfur and $-0.28$ on each fluorine, and the optimised S--F distance is 1.593~\AA.
 
 \section{What the d functions do}
 The second calculation is the same optimisation in the 6-31G basis set, which has no d functions on sulfur (table~\ref{tab:mo-sf6-basis}). Its MO diagram looks the same: the same levels are matched, with overlaps between 0.80 and 0.98. The $3e_g$ pair is now entirely on the fluorine atoms, as it must be when no sulfur function of its symmetry exists, and the bonding orbitals $5a_{1g}$ and $4t_{1u}$ have more sulfur s and p character than before.
