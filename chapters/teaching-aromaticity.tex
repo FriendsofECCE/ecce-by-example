@@ -1,3 +1,103 @@
 \chapter{Benzene and aromaticity}
 \label{ch:t-aromaticity}
-\XXX[to be written: delocalised pi orbitals, equal bonds, and the stabilisation]
+\index{Aromaticity}
+\index{Benzene}
+\index{Resonance energy}
+\index{Hydrogenation enthalpy}
+\index{pi orbitals}
+\runson{any laptop}{about 10 minutes for the four calculations}
+\checkedwith{9.8.0-dev}{1b9967c1e}
+\helppage{mo-diagram}
+
+Benzene, \chem{C6H6}, is drawn with three double bonds, but it does not behave like a molecule with three double bonds: its six C--C bonds are equal, and it is harder to hydrogenate than three isolated double bonds would be. This chapter shows both facts with four calculations in ECCE. The six $\pi$ orbitals of benzene, read from its MO diagram, show where the electrons are, and the hydrogenation enthalpies of benzene and of cyclohexene give the stabilisation, the \emph{resonance energy}.
+
+\section*{This requires}
+Nothing beyond ECCE: all calculations are made with ECCE-QM, the program built into ECCE, on the computer ECCE runs on.
+
+\section{Background}
+Each carbon atom of benzene contributes one 2p orbital perpendicular to the ring. The six orbitals combine into six $\pi$ molecular orbitals. The lowest, $a_{2u}$, has no node across the ring and is bonding between every pair of neighbours. Above it lies a degenerate pair, $e_{1g}$, with one nodal plane each. The six $\pi$ electrons fill these three orbitals. The empty orbitals are a second degenerate pair, $e_{2u}$, with two nodal planes, and the highest, $b_{2g}$, which changes sign between every pair of neighbours. Because the occupied orbitals are spread over the whole ring, no bond is more double than another: the six C--C bonds are equal, and the molecule has the full symmetry of a regular hexagon, the point group $D_{6h}$.
+
+The stabilisation can be measured by a thermochemical cycle. Adding \chem{H2} to cyclohexene, \chem{C6H10}, which has one isolated double bond, gives cyclohexane, \chem{C6H12}. If benzene were three isolated double bonds, adding three \chem{H2} would release three times as much heat. It releases less, and the difference is the resonance energy:
+\[
+E_\mathrm{res} = 3\,\Delta H(\text{cyclohexene} \to \text{cyclohexane}) - \Delta H(\text{benzene} \to \text{cyclohexane}).
+\]
+
+\section{The calculations}
+Four geometry optimisations followed by vibrational calculations (run type GeoVib), with the B3LYP functional \cite{becke1993} and the def2-SVP basis set \cite{weigend2005}: benzene, cyclohexene, cyclohexane and \chem{H2}. The vibrational calculation confirms that each structure is a minimum (no imaginary frequency) and gives the enthalpy at 298~K.
+
+\section{Procedure}
+\begin{enumerate}
+	\item In the Organizer's tree, right-click the project in which you keep your calculations and choose \menu{New... > ECCE-QM Calculation...}. In the window \menu{New Calculation Name}, replace \texttt{Calculation} by \texttt{benzene} and click \menu{OK}.
+	\item Click the calculation once in the tree and click \menu{Editor} on the right-hand side of the Organizer. The Calculation Editor opens as a tab.
+	\item In the box \menu{Chemical System}, click \menu{Builder}. In the Builder, choose \menu{Tools > Add from SMILES...}, type \texttt{c1ccccc1} and click \menu{OK}, then click \menu{Clean}. Open the panel \menu{Symmetry} on the right and click \menu{Find}. Choose \menu{File > Save} and click the Editor's tab. The box \menu{Chemical System} shows \menu{Formula: C6H6}, \menu{Electrons: 42} and \menu{Symmetry: D6h} (figure~\ref{fig:arom-editor}).
+	\item In the box \menu{Basis Set}, click \menu{Quick Basis Menu} and choose \menu{def2-SVP}. Leave \menu{Theory:} at \menu{DFT} with \menu{DFT Functional B3LYP} and set \menu{Runtype:} to \menu{GeoVib}.
+	\item Click \menu{Save}, then \menu{Launch...}, and click \menu{Launch} at the bottom of the \menu{Launch} panel; if the button changes to \menu{Launch anyway}, click it once more. On a desktop computer with twelve cores the calculation took 95~seconds.
+	\item Make the three other calculations the same way, with the names and SMILES \texttt{cyclohexene} \texttt{C1CCC=CC1}, \texttt{cyclohexane} \texttt{C1CCCCC1} and \texttt{H2} \texttt{[H][H]}. They took 224, 248 and 23~seconds. For each, the vibrational calculation reports no imaginary frequency.
+	\item Click the finished benzene calculation in the Organizer's tree and choose \menu{Tools > Viewer...}. In the Viewer's \menu{Properties} list, click \menu{MO Diagram} under \menu{Orbitals}. In the diagram's window, click \menu{Options} and tick \menu{pi system only} (figure~\ref{fig:arom-diagram}).
+	\item To see an orbital, click \menu{MOs} under \menu{Orbitals} in the \menu{Properties} list and click the orbital's row. The surface starts at the value that encloses 90\,\% of the orbital (figure~\ref{fig:arom-mos}).
+	\item For each calculation, click \menu{Thermochemistry} under \menu{Energies} in the \menu{Properties} list and read the enthalpy $H$ at 298.15~K.
+\end{enumerate}
+\XXX[to confirm in a walk: step 7 (the walk set \menu{pi system only} without a click) and step 9 (the \menu{Thermochemistry} panel)]
+\index{MO diagram!pi system only}\index{Find Symmetry}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.5\linewidth]{aromaticity/editor-benzene.ecce-9.8.0-dev.png}
+	\caption{The Calculation Editor for benzene after the run: \menu{Symmetry: D6h}, def2-SVP with 114 basis functions, run type GeoVib.}
+	\label{fig:arom-editor}
+\end{figure}
+
+\section{Results}
+\subsection*{The $\pi$ orbitals}
+Figure~\ref{fig:arom-diagram} shows the MO diagram with only the $\pi$ system. On the left are the six combinations of the carbon 2p orbitals that the symmetry $D_{6h}$ allows, in the order the background predicts: $a_{2u}$, $e_{1g}$, $e_{2u}$, $b_{2g}$. On the right are the orbitals of the calculation matched to them, with overlaps of 0.95 to 0.99: the calculation keeps the shape of the simple model. The occupied $\pi$ orbitals lie at $-9.93$~eV ($1a_{2u}$) and $-6.87$~eV ($1e_{1g}$, the HOMO), and the empty ones at $-0.16$~eV ($1e_{2u}^*$, the LUMO) and $+4.11$~eV ($1b_{2g}^*$).
+
+The pictures (figure~\ref{fig:arom-mos}) show the nodes: none across the ring in $1a_{2u}$, one nodal plane in each orbital of $1e_{1g}$, two in each orbital of $1e_{2u}^*$, and a change of sign between every pair of neighbours in $1b_{2g}^*$. The three occupied orbitals together spread the six $\pi$ electrons evenly over the ring, which is why the optimised structure keeps the symmetry $D_{6h}$ and its six C--C bonds are equal.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{aromaticity/modiagram-pi-window.ecce-9.8.0-dev.png}
+	\caption{The MO diagram of benzene with \menu{pi system only}. Left: the combinations of the six carbon 2p orbitals; middle: the model orbitals; right: the orbitals of the B3LYP/def2-SVP calculation, with their energies in eV and their overlap with the model orbital.}
+	\label{fig:arom-diagram}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-017.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-020.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-021.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-022.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-023.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.16\linewidth]{aromaticity/pi-mo-029.ecce-9.8.0-dev.png}
+	\caption{The six $\pi$ orbitals of benzene, surfaces enclosing 90\,\% of each orbital. From left: $1a_{2u}$ (MO 17), the pair $1e_{1g}$ (MOs 20 and 21, the HOMO), the pair $1e_{2u}^*$ (MOs 22 and 23, the LUMO), and $1b_{2g}^*$ (MO 29).}
+	\label{fig:arom-mos}
+\end{figure}
+
+\subsection*{The resonance energy}
+Table~\ref{tab:arom-h} lists the hydrogenation enthalpies at 298~K. Cyclohexene releases 119.3~kJ/mol, so three isolated double bonds would release 357.9~kJ/mol. Benzene releases only 194.5~kJ/mol. The difference, 163~kJ/mol, is the resonance energy of benzene in this calculation. The measured hydrogenation enthalpies, about 120~kJ/mol for cyclohexene and 208~kJ/mol for benzene, give about 150~kJ/mol. The calculation reproduces the cyclohexene value closely and makes benzene somewhat too stable relative to cyclohexane; the conclusion, that benzene is stabilised by well over 100~kJ/mol, is the same.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Hydrogenation enthalpies at 298~K, B3LYP/def2-SVP, from the enthalpies $H$ of the four calculations.}
+	\label{tab:arom-h}
+	\begin{tabular}{lr}
+		\toprule
+		Reaction & $\Delta H$ / kJ\,mol$^{-1}$ \\
+		\midrule
+		cyclohexene + \chem{H2} $\to$ cyclohexane & $-119.3$ \\
+		benzene + 3\,\chem{H2} $\to$ cyclohexane & $-194.5$ \\
+		three isolated double bonds, $3 \times (-119.3)$ & $-357.9$ \\
+		resonance energy & $163.4$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Limits}
+The resonance energy depends on the reference: cyclohexene is the usual choice, but a reference with conjugated, non-aromatic double bonds gives a smaller value. The calculated enthalpies use the harmonic approximation and one functional with a small basis set; the error in each hydrogenation enthalpy is some 10~kJ/mol, enough to shift the resonance energy by tens of kJ/mol but not to change its sign or size class.
+
+\section{Conclusions}
+\begin{itemize}
+	\item The six $\pi$ orbitals of benzene computed with B3LYP match the Hückel picture with overlaps of 0.95 to 0.99: one orbital without a node, two pairs, and one orbital with a node between every pair of neighbours.
+	\item The three occupied $\pi$ orbitals spread the electrons evenly over the ring; the optimised molecule has the symmetry $D_{6h}$ and six equal C--C bonds.
+	\item Benzene releases 163~kJ/mol less heat on hydrogenation than three isolated double bonds would; the measured value is about 150~kJ/mol.
+	\item In ECCE the orbitals are read in the MO diagram with \menu{pi system only} and in the panel \menu{MOs}, and the enthalpies in the panel \menu{Thermochemistry}.
+\end{itemize}
