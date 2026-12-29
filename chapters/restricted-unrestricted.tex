@@ -5,14 +5,145 @@
 \index{ROHF}
 \index{Open shells}
 \index{Spin contamination}
-\eccexample{Examples > Getting Started}
+\index{Broken symmetry}
+\index{Spin density}
+\runson{any laptop}{under half a minute for each calculation}
+\checkedwith{9.8.0-dev}{1b9967c1e}
+\helppage{ecce-qm}
 
-\XXX[ chapter to be written]
+A Hartree--Fock or DFT calculation describes the electrons by orbitals, and it has to decide whether an electron with spin $\alpha$ and one with spin $\beta$ share the same spatial orbital. In a \emph{restricted} calculation they do: each occupied orbital holds a pair, or one electron in an open shell. In an \emph{unrestricted} calculation the $\alpha$ and $\beta$ electrons have orbitals of their own. This chapter shows two cases in which the choice changes the answer. The first is the hydrogen molecule pulled apart, where the restricted description fails completely. The second is the methyl radical, where only the unrestricted description gives a negative spin density on the hydrogen atoms. Both choices are made in one place in ECCE, the box \menu{Open shells} of the Theory Details.
+
+\section*{This requires}
+Nothing beyond ECCE: all calculations are made with ECCE-QM, the program built into ECCE, on the computer ECCE runs on.
 
 \section{Background}
+In a closed-shell molecule every occupied orbital holds two electrons of opposite spin. The restricted method (RHF, or RKS in DFT) keeps the two electrons of a pair in the same spatial orbital, and the result is a pure spin state, a singlet.
 
-\section{What ECCE shows}
+For an open shell, such as a radical with one unpaired electron, there are two choices. The \emph{restricted open-shell} method (ROHF, ROKS) keeps the paired electrons in common orbitals and puts the unpaired electron in a singly occupied orbital (SOMO). The wavefunction is a pure spin state: for a doublet $\langle S^2\rangle = S(S+1) = 0.75$. The \emph{spin density}, the difference $\rho_\alpha - \rho_\beta$ between the densities of the two spins, is then the density of the SOMO and is positive everywhere. The \emph{unrestricted} method (UHF, UKS) lets every $\alpha$ orbital differ from its $\beta$ partner. Its energy is lower, because the method has more freedom, and its spin density can be negative in places, because the paired $\alpha$ and $\beta$ electrons no longer cancel exactly. The price is that the wavefunction is no longer a pure spin state: $\langle S^2\rangle$ is larger than $S(S+1)$, and the excess is called \emph{spin contamination}.
+
+A broken bond is a special case of an open shell. At large distance the two electrons of \chem{H2} sit one on each atom, a diradical. A restricted calculation cannot describe this, because it keeps both electrons in one bonding orbital, and that orbital product contains the ionic structures $\mathrm{H^+H^-}$ and $\mathrm{H^-H^+}$ with the same weight as the covalent one at any distance. An unrestricted calculation can let the $\alpha$ electron gather on one atom and the $\beta$ electron on the other. This solution breaks the symmetry between the two atoms and is called the \emph{broken-symmetry} singlet. It exists only beyond a certain bond length; at shorter distances the unrestricted calculation returns the restricted solution.
+\index{Coulson--Fischer point}
+
+\section{The calculations}
+All calculations use the B3LYP functional \cite{becke1993} with the def2-SVP basis set \cite{weigend2005}.
+\begin{description}
+	\item[Closed-shell scan.] The H--H distance of \chem{H2} from 0.6 to 3.0~\AA{} in 12 steps of 0.2~\AA, restricted (RKS).
+	\item[Broken-symmetry scan.] The same scan with \menu{Broken-symmetry singlet} switched on.
+	\item[Methyl radical.] Geometry optimisations of \chem{CH3}, once restricted open-shell (ROKS) and once unrestricted (UKS).
+\end{description}
+A scan in an Energy calculation is a \emph{rigid} scan: only the scanned distance changes, and nothing else is optimised. A diatomic molecule has nothing else to optimise, so the rigid scan is its potential-energy curve.
 
 \section{Procedure}
+\subsection*{The closed-shell scan of \chem{H2}}
+\begin{enumerate}
+	\item In the Organizer's tree, right-click the project in which you keep your calculations and choose \menu{New... > ECCE-QM Calculation...}. In the window \menu{New Calculation Name}, replace \texttt{Calculation} by \texttt{H2-closed} and click \menu{OK}.
+	\item Click the calculation once in the tree and click \menu{Editor} on the right-hand side of the Organizer. The Calculation Editor opens as a tab.
+	\item In the box \menu{Chemical System}, click \menu{Builder}. In the Builder, choose \menu{Tools > Add from SMILES...}, type \texttt{[H][H]} and click \menu{OK}, then click \menu{Clean}. The two atoms are now 0.708~\AA{} apart.
+	\item Click the first hydrogen atom and choose \menu{Edit > Distort Bonds...}. In the window \menu{Distort Bonds}, type \texttt{-0.108} in the field \menu{All the same:}, click \menu{Fill} and then \menu{Apply}, and close the window. The atoms are now 0.600~\AA{} apart.
+	\item Choose \menu{Tools > Geometry Constraints}; the panel \menu{Geometry Constraints} opens on the right. Click the first hydrogen atom, Shift+click the second, and click \menu{Scan...}. In the window \menu{Edit Value}, \menu{Bond length (\AA):} shows 0.6. Tick \menu{Scan: step this value, relaxing the rest}, set \menu{Steps:} to 12 and \menu{Step size (\AA):} to 0.2, and click \menu{OK}. The panel's table shows one row, \menu{Bond H1--H2 0.6000 \AA, scan 12 $\times$ 0.2 \AA} (figure~\ref{fig:spin-constraint}). Choose \menu{File > Save}.
+	\item Click the Editor's tab. In the box \menu{Basis Set}, click \menu{Quick Basis Menu} and choose \menu{def2-SVP}. Leave \menu{Theory:} at \menu{DFT} with \menu{DFT Functional B3LYP}, and leave \menu{Runtype:} at \menu{Energy}. The message box under the buttons reads \menu{Rigid scan: H1-H2 from 0.6 to 3 \AA{} in 12 steps, used by this Energy run}.
+	\item Click \menu{Save}, then \menu{Launch...}. The right-hand side shows the \menu{Launch} panel with \menu{Machine: localhost}. Click \menu{Launch} at the bottom of the panel; if the button changes to \menu{Launch anyway}, click it once more. The calculation turns \emph{running} and then \emph{completed} in the Organizer.
+	\item Click the finished calculation in the Organizer's tree and choose \menu{Tools > Viewer...}. In the Viewer's \menu{Properties} list, click \menu{Rigid Scan} under \menu{Geometry}. The panel plots the energy against the H--H distance (figure~\ref{fig:spin-scans}, left).
+\end{enumerate}
+
+\subsection*{The broken-symmetry scan}
+\begin{enumerate}[resume]
+	\item Repeat steps 1 to 6 with the name \texttt{H2-BS}. Before saving, click \menu{Theory Details...}; the right-hand side of the Editor shows \menu{ECCE-QM Editor: Theory Details}. In the box \menu{Open shells}, tick \menu{Broken-symmetry singlet (diradical, stretched bond)} (figure~\ref{fig:spin-theory}, left). The two radio buttons above it are greyed out: a singlet has no unpaired electron, so there is no open shell to treat either way.
+	\item Save, launch and open the Rigid Scan as in steps 7 and 8 (figure~\ref{fig:spin-scans}, right).
+	\item To read $\langle S^2\rangle$, click \menu{$\langle S^2\rangle$} under \menu{Summary} in the Viewer's \menu{Properties} list.
+\end{enumerate}
+
+\subsection*{The methyl radical}
+\begin{enumerate}[resume]
+	\item Make a calculation \texttt{CH3-ROKS} as in steps 1 to 3, with the SMILES \texttt{[CH3]}. After \menu{File > Save} in the Builder, the box \menu{Chemical System} of the Editor shows \menu{Electrons: 9}, \menu{Open Shells: 1} and \menu{Spin Mult.: Doublet}.
+	\item Choose \menu{def2-SVP} as in step 6 and set \menu{Runtype:} to \menu{Geometry}. In \menu{Theory Details...}, the box \menu{Open shells} has \menu{Restricted open-shell (ROHF/ROKS)} selected; leave it. Save and launch as in step 7.
+	\item Make a second calculation \texttt{CH3-UKS} the same way, but select \menu{Unrestricted (UHF/UKS)} in the box \menu{Open shells} (figure~\ref{fig:spin-theory}, right).
+	\item Open each finished calculation in the Viewer. Click \menu{Surfaces} under \menu{Orbitals} in the \menu{Properties} list, choose \menu{Spin Density} in the field choice at the bottom of the panel and click \menu{Compute}. Set \menu{Isovalue} to 0.002. The panel lists the SOMO and the Mulliken spin population of every atom (figure~\ref{fig:spin-panel}), and the Viewer draws the spin density, red where $\alpha$ spin is in excess and green where $\beta$ spin is (figure~\ref{fig:spin-density}).
+\end{enumerate}
+\XXX[to confirm in a walk: step 11 (the \menu{$\langle S^2\rangle$} panel), step 12 (\menu{Spin Mult.} set without a click); both scans in one plot of the \menu{Rigid Scan} panel]
+\index{Add from SMILES}\index{Distort Bonds}\index{Rigid scan}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\linewidth]{spin/scan-constraint.ecce-9.8.0-dev.png}
+	\caption{The Builder after step~5: the two hydrogen atoms 0.600~\AA{} apart, and the scan of the H1--H2 bond in the panel \menu{Geometry Constraints}.}
+	\label{fig:spin-constraint}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.49\linewidth]{spin/theory-broken-symmetry.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.49\linewidth]{spin/theory-unrestricted.ecce-9.8.0-dev.png}
+	\caption{The box \menu{Open shells} in the Theory Details. Left: \chem{H2}, a singlet, with \menu{Broken-symmetry singlet} ticked. Right: \chem{CH3}, a doublet, with \menu{Unrestricted (UHF/UKS)} selected.}
+	\label{fig:spin-theory}
+\end{figure}
 
 \section{Results}
+\subsection*{Breaking the bond of \chem{H2}}
+Figure~\ref{fig:spin-scans} shows the two scans as ECCE draws them, and table~\ref{tab:spin-h2} compares their energies. Up to 1.4~\AA{} the two calculations give the same energy to all printed digits: the unrestricted calculation finds no solution below the restricted one and returns it. At 1.6~\AA{} the broken-symmetry solution is 3.7~kJ/mol lower, and from there the two curves part. The distance at which the unrestricted solution first appears, here between 1.4 and 1.6~\AA, is the \emph{Coulson--Fischer point}.
+
+Beyond it the restricted curve keeps rising. At 3.0~\AA{} it lies 184~kJ/mol above the broken-symmetry curve and has not levelled off, because the restricted wavefunction keeps the ionic structures, whose energy grows with the distance. The broken-symmetry curve levels off at the energy of two hydrogen atoms, $2 \times (-0.4985)~E_\mathrm{h}$ with this functional and basis set. Its depth, from the energy at 0.74~\AA{} to that at 3.0~\AA, is 446~kJ/mol, close to the experimental dissociation energy of \chem{H2}, 458~kJ/mol.
+
+The price is paid in the spin. Table~\ref{tab:spin-h2} also lists $\langle S^2\rangle$ from broken-symmetry calculations at single distances. It is 0 up to 1.2~\AA, 0.19 at 1.6~\AA{} and 0.98 at 3.0~\AA. A value near 1 means that the broken-symmetry wavefunction is an equal mixture of the singlet ($\langle S^2\rangle = 0$) and the triplet ($\langle S^2\rangle = 2$): the energy is right, the spin state is not.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.49\linewidth]{spin/scan-closed.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.49\linewidth]{spin/scan-broken-symmetry.ecce-9.8.0-dev.png}
+	\caption{The panel \menu{Rigid Scan} for the two \chem{H2} scans, energy relative to the lowest point of each scan. Left: closed shell; the curve rises to 628~kJ/mol at 3.0~\AA{} and is still rising. Right: broken-symmetry singlet; the curve levels off at 444~kJ/mol. The energy axes of the two plots differ.}
+	\label{fig:spin-scans}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{\chem{H2}, B3LYP/def2-SVP. Energy of the broken-symmetry calculation relative to the closed-shell one at the distances of the scans, and $\langle S^2\rangle$ of broken-symmetry calculations at single distances.}
+	\label{tab:spin-h2}
+	\begin{tabular}{rrr}
+		\toprule
+		$r$(H--H) / \AA & $E_\mathrm{BS} - E_\mathrm{closed}$ / kJ\,mol$^{-1}$ & $\langle S^2\rangle$ \\
+		\midrule
+		0.6--1.4 & 0.0 & \\
+		0.74 & & 0.00 \\
+		1.2 & 0.0 & 0.00 \\
+		1.6 & $-3.7$ & 0.19 \\
+		1.8 & $-23.3$ & \\
+		2.0 & $-52.2$ & 0.70 \\
+		2.4 & $-114.3$ & \\
+		2.5 & & 0.93 \\
+		2.8 & $-164.9$ & \\
+		3.0 & $-184.4$ & 0.98 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection*{The methyl radical}
+Both calculations of \chem{CH3} give a doublet. The restricted open-shell calculation gives $\langle S^2\rangle = 0.750$, exactly $S(S+1)$, and the unrestricted one 0.754, so the spin contamination is small. The unrestricted energy is 3.9~kJ/mol lower.
+
+The spin densities differ in kind (figure~\ref{fig:spin-density}). In the restricted calculation the spin density is the density of the SOMO, a carbon 2p orbital, and it is positive everywhere: the Mulliken spin population of carbon is 0.984, and the small remainder, also positive, is on the hydrogen atoms. In the unrestricted calculation carbon carries 1.143 and each hydrogen $-0.048$ (figure~\ref{fig:spin-panel}). The unpaired $\alpha$ electron on carbon draws the $\alpha$ electrons of the C--H bonds toward carbon and leaves a small excess of $\beta$ spin at the hydrogen atoms. This \emph{spin polarisation} is observed: the hyperfine coupling of the protons in the EPR spectrum of the methyl radical is negative, which requires negative spin density at the hydrogen nuclei. A restricted open-shell calculation cannot show it.
+\index{Spin polarisation}\index{Mulliken spin population}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.45\linewidth]{spin/spin-roks.ecce-9.8.0-dev.png}\hfill
+	\includegraphics[width=0.45\linewidth]{spin/spin-uks.ecce-9.8.0-dev.png}
+	\caption{Spin density of \chem{CH3} at the isovalue 0.002, red for $\alpha$ excess and green for $\beta$ excess. Left: restricted open-shell, positive everywhere. Right: unrestricted, with small regions of $\beta$ excess around the hydrogen atoms.}
+	\label{fig:spin-density}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.5\linewidth]{spin/surfaces-panel-uks.ecce-9.8.0-dev.png}
+	\caption{The panel \menu{Surfaces} with \menu{Spin Density} for the unrestricted \chem{CH3}: the SOMO, and the Mulliken spin population of each atom and of each element.}
+	\label{fig:spin-panel}
+\end{figure}
+
+\section{Limits}
+A broken-symmetry calculation gives a good energy for a stretched bond or a diradical, but its wavefunction mixes spin states. Properties that depend on the spin state, such as a singlet--triplet gap, then need a spin-projection correction or a multireference method; ECCE-QM offers neither. Spin contamination in an unrestricted DFT calculation of an ordinary radical is usually small, as for \chem{CH3}; a value of $\langle S^2\rangle$ far above $S(S+1)$ is a sign that the result needs checking. Mulliken spin populations depend on the basis set; the sign of the spin on the hydrogen atoms of \chem{CH3} does not.
+
+\section{Conclusions}
+\begin{itemize}
+	\item A restricted calculation cannot break a bond: the closed-shell energy of \chem{H2} at 3.0~\AA{} is 184~kJ/mol above that of two hydrogen atoms and still rising.
+	\item The broken-symmetry singlet appears between 1.4 and 1.6~\AA, reaches the right dissociation limit with a bond energy of 446~kJ/mol, and has $\langle S^2\rangle$ near 1 at large distance, an equal mixture of singlet and triplet.
+	\item For the methyl radical, restricted open-shell and unrestricted DFT give nearly the same energy, but only the unrestricted calculation shows the negative spin density at the hydrogen atoms that the EPR spectrum requires.
+	\item In ECCE these choices are made in one box, \menu{Open shells} in the Theory Details, and the results are read in the Viewer's panels \menu{Rigid Scan}, \menu{$\langle S^2\rangle$} and \menu{Surfaces}.
+\end{itemize}
