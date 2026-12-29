@@ -17,6 +17,8 @@ os.environ["ECCE_TEST_ANY_BUILD"] = "1"; os.environ["ECCE_TEST_XDISPLAYS"] = "15
 BASIS = os.environ.get("SF6_BASIS", "def2-SVP")   # 6-31G: no d functions on S
 import isolate, xdisplay  # noqa: E402
 
+STOPALL = False
+
 shutil.rmtree(STATE, ignore_errors=True); os.makedirs(STATE); os.makedirs(OUT, exist_ok=True)
 settings = isolate.apply(INSTALL, STATE)
 os.environ["ECCE_NO_REAP"] = "1"; os.environ["GTK_THEME"] = "Adwaita"
@@ -188,7 +190,11 @@ def steps():
         s = state(calc)
         if s != last:
             say("  %6.0f s state %s" % (time.time() - t0, s)); last = s
-        if s.lower() in ("complete", "failed", "killed", "unknown") and time.time() - t0 > 20:
+        if s.lower() in ("complete", "completed") and time.time() - t0 > 20:
+            break
+        # Any other end state (Unsuccessful, Failed, Killed, ...) stops the walk at once.
+        if s.lower() not in ("ready", "created", "submitted", "pending", "queued", "running", "") and time.time() - t0 > 20:
+            say("  ended %s: not Complete" % s); globals()["STOPALL"] = True
             break
         time.sleep(5)
     say("  WALL launch->%s %.0f s" % (last, time.time() - t0))
@@ -340,3 +346,6 @@ def run():
 
 
 run()
+if STOPALL:
+    print("WALK FAILED: the calculation did not complete")
+    sys.exit(3)
