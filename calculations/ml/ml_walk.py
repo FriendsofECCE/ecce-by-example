@@ -496,7 +496,11 @@ def screen_session():
     for c in order:
         cp = os.path.join(fol, c)
         t0 = time.time()
-        a = org("launchselected " + URL(cp).replace(" ", "%20"), 120)
+        # Calculations made by Create sites carry no machine (Launch Selected
+        # would open the Launcher for each); the walk names the machine.
+        a = org("launchselected on=localhost " + URL(cp).replace(" ", "%20"), 120) or ""
+        if "skipped" in a or "not launched" in a:
+            say("  launch refused: %s" % a[:300]); globals()["STOPALL"] = True; return
         last, wall = wait_done(cp, c, t0, CALC_LIMIT)
         say("  WALL site %s %s %.0f s" % (c, last, wall))
         RESULTS.setdefault("S_" + c, {}).update(wall=wall, state=last, calc=cp)
