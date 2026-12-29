@@ -1,51 +1,112 @@
-\chapter{Machine-learned potentials (MACE)}
+\chapter{Machine-learned potentials with ECCE-ML}
 \label{ch:mlp}
+\index{ECCE-ML}
 \index{MACE}
 \index{Machine-learned potentials}
 \index{ML potential}
 \index{Site screening}
 \eccexample{Examples > Materials Chemistry}
-\checkedwith{9.5.3-dev}{4c8b4b851}
+\runson{any laptop for the ECCE-ML parts, seconds each; a cluster for the DFT check of the best site}{about 15 minutes, plus the queue time of the DFT job}
+\checkedwith{9.8.0-dev}{06fb31079}
 \helppage{mlp}
 
-Periodic DFT gives energies, forces and stresses of a crystal that we can trust, but at a cost of minutes to hours per structure, and a question such as where an ion sits best in a large oxide cell, or which of thirty substitution patterns is most stable, needs hundreds of structures. Machine-learned interatomic potentials fill this gap. A neural network trained on a very large set of DFT calculations predicts the energy, the forces and the stress of a new structure in seconds, close to what DFT would have given for structures like those it was trained on. ECCE runs the MACE potentials, trained on the crystals of the Materials Project and similar databases, as an ordinary code. This chapter relaxes the silicon cell of Chapter~\ref{ch:qe-settings} with MACE and hands the result to Quantum ESPRESSO, the screening pattern the rest of the materials chapters use.
+Periodic DFT gives energies, forces and stresses of a crystal that we can trust, at a cost of minutes to hours per structure. A question such as where an atom sits best in a large cell, or which of thirty substitution patterns is the most stable, needs many structures, and DFT on each of them is too slow. Machine-learned interatomic potentials fill this gap. A neural network trained on a very large set of DFT calculations predicts the energy, the forces and the stress of a new structure in a fraction of a second, close to what DFT would have given for structures like those it was trained on.
+
+ECCE runs these potentials with its own program, ECCE-ML, as an ordinary code called MLP (MACE). This chapter uses it twice. First it relaxes the silicon crystal and compares the lattice constant with Quantum ESPRESSO and with experiment, which shows what the potential reproduces. Then it screens the interstitial sites of a lithium atom in silicon, the first step of lithium uptake in a silicon battery anode, and hands the best site to DFT. The second part is the pattern for every screening task: rank many structures with the potential, and check the few that matter with DFT.
 
 \section*{This requires}
-\index{Requirements!MACE}
-A Python environment with PyTorch and MACE on the machine that runs the job, which ECCE builds for you (below). About 1.5~GB of disk for the CPU version, and a C++ compiler for ECCE's own optimiser and dynamics program (on Debian, \texttt{sudo apt install python3-venv g++}).
+\index{Requirements!ECCE-ML}
+ECCE-ML is part of ECCE and needs no installation. It reads the model file from the folder \texttt{.cache/mace} in the home folder of the machine that runs the job; the help page on MLP (MACE) lists the model files and the pages they are downloaded from. The DFT steps need Quantum ESPRESSO, as in Chapter~\ref{ch:qe-settings}.
 
 \section{Background}
 \index{Machine-learned potentials}\index{MACE}
-MACE describes each atom by its neighbourhood within a cutoff radius and passes messages between neighbouring atoms, so that the energy is a sum of atomic contributions that depend on the arrangement of atoms around each one. The forces and the stress are exact derivatives of that energy, which is what makes geometry optimisation, cell relaxation, vibrations and molecular dynamics possible with it. The \emph{foundation} models ECCE uses, \texttt{medium-mpa-0} by default, were trained on hundreds of thousands of DFT calculations of inorganic crystals across most of the periodic table, so they work out of the box for a wide range of solids without being fitted to the system at hand.
+MACE describes each atom by its neighbourhood within a cutoff radius and passes messages between neighbouring atoms, so that the energy is a sum of atomic contributions that each depend on the arrangement of the atoms around one atom. The forces and the stress are exact derivatives of that energy, which is what makes geometry optimisation, cell relaxation, vibrations and molecular dynamics possible with it. The \emph{foundation} models, \texttt{medium-mpa-0} by default, were trained on hundreds of thousands of DFT calculations of inorganic crystals across most of the periodic table, so they work for a wide range of solids without being fitted to the system at hand.
 
-Two limits follow from how they were made. First, the energies are approximations of DFT energies of one particular kind (PBE and PBE+$U$ for the default model), good enough to \emph{rank} structures that are alike, but not results to report or to compare with energies from any other method. Second, the MACE-MP models know nothing of charge or spin: a charged or open-shell structure is treated as neutral and closed-shell, and ECCE says so in the editor. They are therefore for screening, and the few structures that matter go on to DFT.
+Two limits follow from how they were made. First, the energies approximate DFT energies of one particular kind, PBE and PBE+$U$ for the default model. They are good enough to \emph{rank} structures that are alike, but they are not results to report or to compare with energies from any other method; the Calculation Editor says so under the settings (``MLP energies are for screening, not for reporting''). Second, these models know nothing of charge or spin: a charged or open-shell structure is treated as neutral and closed-shell. A machine-learned potential is therefore a screening tool, and the structures that matter go on to DFT.
 
-\section{Setting it up}
-\index{MLP!Set up}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{mlp/theory-details.ecce-9.8.0-dev.png}
+	\caption{Theory Details of an MLP (MACE) calculation. \menu{Program} is ECCE-ML, which comes with ECCE; \menu{MACE model} chooses the model file, \menu{Precision} the floating-point precision, and \menu{D3 dispersion} adds a dispersion correction to the model's energy.}
+	\label{fig:mlp-theory}
+\end{figure}
+
+\section{Silicon: the potential against DFT and experiment}
+\index{Cell relaxation!ECCE-ML}
 \begin{enumerate}
-	\item In \menu{Register Machines}, select the machine that will run the jobs (\texttt{localhost} to begin with), open the \menu{Codes} tab and select \menu{MLP (MACE)}.
-	\item Press \menu{Set up...} next to \menu{Program}. Keep the folder \texttt{\textasciitilde/ecce-mlp} and the \menu{CPU} build unless the machine has an NVIDIA GPU.
-	\item ECCE creates a Python environment there, installs PyTorch, MACE and ASE, downloads the default model into the environment, so that compute nodes need no internet access later, builds its own optimiser and dynamics program, and sets \menu{Program} to the environment's Python. The window shows the step and the last line of the log; most of the several minutes is the PyTorch download.
-	\item Choose \menu{Save}.
+	\item In the Organizer, make a project \texttt{ML-Silicon}, select it, and choose \menu{Tools > Electronic Structure Editor...}. In the Calculation Editor, click \menu{MLP} in the \menu{Code} row.
+	\item Click \menu{Builder} and build the silicon crystal in the Periodic Builder: $a = 5.43$~\AA, space group \texttt{Fd-3m}, a silicon atom at the origin, \menu{Generate}. Close the Builder; the editor shows the formula \texttt{Si8}.
+	\item Keep \menu{Theory} \menu{MACE}. \menu{Theory Details...} shows the program ECCE-ML and the model \texttt{medium-mpa-0} (Figure~\ref{fig:mlp-theory}); keep them.
+	\item Set \menu{Runtype} to \menu{Geometry}, open \menu{Runtype Details...}, tick \menu{Optimize the cell}, and keep \menu{Force limit:} at 0.05~eV/\AA.
+	\item Click \menu{Save}, then \menu{Launch...}, choose \texttt{localhost} and launch. The relaxation converges in 7 steps; one energy with forces and stress takes 7~ms.
+	\item For the comparison, make a second calculation in the same project with \menu{Quantum ESPRESSO} in the \menu{Code} row, the same cell, the default PBE settings of Chapter~\ref{ch:qe-settings}, and the run type \menu{Geometry}; under \menu{Runtype Details...} tick \menu{Optimize cell (variable cell)}. It finishes in 43~s on 12 cores.
+	\XXX[walk: steps 1-2 were done by the walk's script hooks (new calculation, cell from a file); confirm the Builder clicks and the formula Si8 by hand]
+	\item For each calculation, open the Viewer and read the final cell under \menu{Properties > Geometry > Unit Cell}.
 \end{enumerate}
-On a cluster the set-up runs on the login node over the machine's connection; choose a folder the compute nodes can read.
 
-\section{Relaxing silicon}
-\index{Cell relaxation}
+\begin{table}[htbp]
+	\centering
+	\caption{Lattice constant of silicon.}
+	\label{tab:mlp-si}
+	\begin{tabular}{lc}
+		\toprule
+		Method & $a$ (\AA) \\
+		\midrule
+		ECCE-ML, \texttt{medium-mpa-0} & 5.466 \\
+		Quantum ESPRESSO, PBE & 5.469 \\
+		Experiment & 5.431 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+The potential and the DFT method agree to 0.003~\AA\ (Table~\ref{tab:mlp-si}), and both are 0.6~\% larger than the experimental lattice constant. That is the point of the comparison: the potential reproduces what the DFT method it learned from would give, including that method's own error, here the slight overestimate of bond lengths typical of PBE, and not the experiment. The potential cannot be better than its training data; what it gains is speed.
+
+\section{Lithium in silicon: screening the sites}
+\index{Site screening}\index{Screen Adsorption Sites}
+A lithium atom entering crystalline silicon sits in one of the empty spaces of the diamond lattice. There are two kinds: the tetrahedral site, surrounded by four silicon atoms, and the larger-looking hexagonal site, between six. ECCE finds such voids in a host cell, puts one atom in each, calculates them all with the same settings, and ranks them.
 \begin{enumerate}
-	\item Make an MLP calculation \texttt{si-mace} in the same project as the silicon of Chapter~\ref{ch:qe-settings}, and build the same cell in the Builder (Periodic Builder, $a = 5.43$~\AA, \texttt{Fd-3m}, \menu{Generate}); or select \texttt{si-scf} and use \menu{New from This > Continue in Another Code...} with MLP (MACE), which brings the structure and its cell along.
-	\item In the Calculation Editor, keep the theory \menu{MACE} with the model \texttt{medium-mpa-0}, and choose the run type \menu{Geometry}. Under \menu{Runtype Details...}, tick \menu{Relax the cell as well as the atoms}, and keep the force limit of 0.05~eV/\AA.
-	\item Launch. The relaxation of eight atoms takes seconds.
-	\item In the Viewer, the Geometry Trace shows the steps, and \menu{Properties > Geometry > Unit Cell} shows the final cell: \menu{a}, \menu{b}, \menu{c}, the angles, the volume and the density, each beside its value in the first step.
+	\item Make a project \texttt{ML-LiSi} and an MLP calculation in it, as above. In the Builder, generate the silicon crystal and make a $2\times2\times2$ supercell, so that the formula reads \texttt{Si64}; a lithium atom in the 8-atom cell would be too close to its own periodic images.
+	\item Set \menu{Runtype} to \menu{Geometry} and leave \menu{Optimize the cell} unticked: the host keeps its cell and only the atoms move. Save; this calculation is the host, and it need not be launched.
+	\item In the Organizer, right-click the calculation and choose \menu{Follow-up Calculations > Screen Adsorption Sites (MACE)...}. In the dialog (Figure~\ref{fig:mlp-screen}), keep \menu{One atom per void}, type \texttt{Li} as \menu{Element}, and keep the minimum distance to host atoms of 1.6~\AA\ and between sites of 1.0~\AA. Click \menu{OK}.
+	\item ECCE makes a folder \texttt{Calculation sites} with three calculations: \texttt{host} and one per symmetry-distinct void, \texttt{site-01} and \texttt{site-02}. Each has the run type, the model and the cell of the calculation we started from.
+	\item Select the folder, right-click and choose \menu{Run Control > Launch Selected...}, and launch on \texttt{localhost}. Each calculation takes about 20~s.
+	\item When they have finished, right-click the folder and choose \menu{Site Screening Results}. ECCE makes the calculation \texttt{Calculation sites results} with $E - E(\text{host})$ of each site. Select it and choose \menu{Tools > Viewer...}; the \menu{Sites} panel shows the ranking (Figure~\ref{fig:mlp-sites}).
 \end{enumerate}
-\XXX[run: confirm that Continue in Another Code offers MLP (MACE) and Quantum ESPRESSO here and carries the cell; the MACE lattice constant of silicon with medium-mpa-0, number of steps and time; figure: the trace]
 
-What we expect is a lattice constant close to the PBE value of about 5.47 to 5.48~\AA, since the model was trained on PBE data, and therefore slightly larger than the measured 5.43~\AA. That is the point of the comparison: MACE reproduces what the DFT method it learned from would give, including that method's own errors, and not the experiment.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.45\linewidth]{mlp/screen-dialog.ecce-9.8.0-dev.png}
+	\caption{The Screen Adsorption Sites dialog for lithium in the 64-atom silicon cell. ECCE places one lithium atom in each empty space at least 1.6~\AA\ from every silicon atom, keeps only sites 1.0~\AA\ or more apart, and calculates the host with the same settings.}
+	\label{fig:mlp-screen}
+\end{figure}
 
-\section{Handing over to DFT}
-\index{Screening}
-With the relaxed cell, select \texttt{si-mace} and choose \menu{New from This > Continue in Another Code...} with Quantum ESPRESSO. The new calculation starts from the MACE structure and cell, and a short DFT relaxation from there takes fewer steps than one from the experimental cell. For one silicon crystal the saving is small, but the same hand-off over a hundred candidate structures, ranked by MACE and with only the best few refined by DFT, is where a machine-learned potential earns its place. Note that only the structures are carried over; the MACE and DFT energies are never compared with each other.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{mlp/sites-panel.ecce-9.8.0-dev.png}
+	\caption{The Sites panel of the screening results: $E - E(\text{host})$ for each site, lowest first, its Boltzmann population at 298~K, and its environment, the nearest host atoms with their distance and number. The tetrahedral site (four Si at 2.37~\AA) lies 0.43~eV below the hexagonal site (six Si at 2.27~\AA).}
+	\label{fig:mlp-sites}
+\end{figure}
 
-\section{Vibrations and dynamics}
-\index{Molecular dynamics!MACE}
-The same calculation with the run type \menu{Vibration} gives harmonic frequencies by finite differences, and \menu{Molecular Dynamics} runs NVT dynamics with a Bussi thermostat, or NVE, with ECCE's own integrator, for times far beyond what DFT dynamics can reach. Both inherit the model's accuracy: they are good for structures close to its training data, and a sign of trouble is a structure that drifts into arrangements no crystal database contains.
+The tetrahedral site, \texttt{site-01}, has four silicon neighbours at 2.37~\AA\ and $E - E(\text{host}) = -1.601$~eV; the hexagonal site, \texttt{site-02}, has six at 2.27~\AA\ and $-1.171$~eV. Only the difference between the sites is meaningful: $E - E(\text{host})$ contains the energy of the lithium atom itself, which is the same for both. The tetrahedral site is lower by 0.43~eV and holds all of the population at room temperature. This is the known order. A lithium atom moving through silicon hops from one tetrahedral site to the next through a hexagonal site, so the hexagonal site is close to the top of the barrier, and the difference of 0.43~eV is an estimate of the barrier to diffusion, of the size that DFT calculations of this system give.
+
+\section{Checking the best site with DFT}
+\index{New Calculations in Another Code}
+\begin{enumerate}
+	\item Make a project \texttt{ML-LiSi-QE} for the DFT calculations. Select \texttt{site-01} in \texttt{Calculation sites} and choose \menu{Tools > New Calculations in Another Code...}. Choose \menu{Quantum ESPRESSO} and the project \texttt{ML-LiSi-QE}, and click \menu{OK}.\XXX[confirm the labels of the New in Another Code dialog; the walk used its script hook]
+	\item ECCE makes \texttt{site-01\_qe1}, with the relaxed structure and the cell of \texttt{site-01}, and opens it in the Calculation Editor. Keep the PBE settings, and set \menu{Runtype} to \menu{Energy}.
+	\item Do the same with \texttt{site-02} and with \texttt{host}, so that the DFT ranking can be set beside the one from the potential.
+	\item Launch the three on a cluster. With 65 atoms, an energy cutoff of 40~Ry and a $2\times2\times2$ k-point grid, each one is a job of hours, not seconds.
+\end{enumerate}
+\XXX[run: the three QE energies (site-01, site-02, host) on a cluster or at Gamma only; the DFT difference between the sites, set beside 0.43 eV; wall times]
+
+Only the structures are carried over from ECCE-ML to Quantum ESPRESSO; the energies of the two codes are never compared with each other, only the order and the differences each gives on its own.
+
+\section{Limits}
+\begin{itemize}
+	\item The energies are approximations of PBE energies for structures like those in the training data. A structure far from them, a molecule on a surface, a strongly distorted cell, an unusual oxidation state, can be wrong without any warning sign.
+	\item Charge and spin are ignored, so a charged defect or a magnetic structure needs DFT from the start.
+	\item The ranking is only as good as the set of candidates: a site the void search does not find, or that needs the host to rearrange, is not in the list.
+\end{itemize}
+
+\section{Conclusions}
+For silicon the potential reproduces the PBE lattice constant to 0.003~\AA\ in a few milliseconds per step, and with it the PBE overestimate of 0.6~\% against experiment. Screening the interstitial sites of lithium takes three calculations of 20~s each and puts the tetrahedral site 0.43~eV below the hexagonal one. The DFT calculation then checks the one or two structures that the potential ranks highest. That division of labour, the potential to rank, DFT to check, is how a machine-learned potential earns its place: it never replaces the DFT result, it decides which DFT calculations are worth running.
