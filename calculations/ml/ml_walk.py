@@ -227,7 +227,8 @@ def si_builder(a, rep=None, tag="X"):
              "pbc create", "wait 1000", "pbc type Lattice", "pbc cell %.5f %.5f %.5f 90 90 90" % (a, a, a),
              "wait 1000", "pbc spacegroup Fd-3m", "pbc generate", "wait 2500", "pbc info", "info"]
     if rep:
-        lines += ["pbc replicate %d %d %d" % (rep, rep, rep), "wait 3500", "pbc info", "info"]
+        # Replicate only draws the copies; Super Lattice makes them one cell of 64 atoms.
+        lines += ["pbc replicate %d %d %d" % (rep, rep, rep), "wait 3500", "pbcpress super", "wait 3500", "pbc info", "info"]
     lines += ["pbc showlattice on", "wait 1500", "background 1 1 1", "shot B1-%s-cell" % tag,
               "saveimage %s/structure-%s.png 2 white" % (OUT, tag), "save", "wait 5000", "quit"]
     return lines
@@ -430,7 +431,7 @@ def do_si_mlp():
     calc, wall, last = make_calc("SIMLP", "ML-Silicon", "mlp_es", build=si_builder(A0, tag="SIMLP"),
                                  ed=mlp_ed(True), label="Si a=%.3f, Geometry + Optimize the cell" % A0)
     if calc and last and last.lower().startswith("complete"):
-        RESULTS["SIMLP"]["calc"] = calc
+        RESULTS.setdefault("SIMLP", {})["calc"] = calc
         abc = RESULTS["SIMLP"].get("abc")
         if abc:
             RESULTS["A_MLP"] = abc[0]
@@ -447,7 +448,7 @@ def do_si_qe():
     calc, wall, last = make_calc("SIQE", "ML-Silicon", "qe_es", build=si_builder(A0, tag="SIQE"), ed=QE_ED,
                                  label="Si a=%.3f, PBE, Geometry + Optimize cell (vc-relax)" % A0)
     if calc:
-        RESULTS["SIQE"]["calc"] = calc
+        RESULTS.setdefault("SIQE", {})["calc"] = calc
 
 
 def do_host():
@@ -456,7 +457,7 @@ def do_host():
     calc, _, _ = make_calc("HOST", "ML-LiSi", "mlp_es", build=si_builder(a, rep=2, tag="HOST"),
                            ed=mlp_ed(False), launch=False, label="Si64, Geometry, cell fixed")
     if calc:
-        RESULTS["HOST"]["calc"] = calc
+        RESULTS.setdefault("HOST", {})["calc"] = calc
 
 
 def dirs_of(folderpath):
@@ -513,8 +514,8 @@ def screen_session():
     try:
         import json
         data = json.loads(j[j.index("{"):])
-        RESULTS["SCREEN"]["rows"] = data["rows"]
-        RESULTS["SCREEN"]["results"] = data.get("results")
+        RESULTS.setdefault("SCREEN", {})["rows"] = data["rows"]
+        RESULTS.setdefault("SCREEN", {})["results"] = data.get("results")
         for rr in data["rows"]:
             say("  RANK %-10s %-10s dE=%s eV  TE=%s Eh  %s" % (rr["name"], rr.get("state", ""), rr.get("de_ev"),
                                                           rr.get("te_hartree"), rr.get("environment")))
