@@ -4,14 +4,95 @@
 \index{Molecular orbitals}
 \index{Orbital symmetry}
 \index{Bond order}
-\eccexample{Examples > Inorganic Chemistry}
+\index{Hypervalent molecules}
+\index{Sulfur hexafluoride}
+\runson{any laptop}{under a minute for each of the two calculations}
+\checkedwith{9.8.0-dev}{629bf1269}
 \helppage{mo-diagram}
-\XXX[ chapter to be written]
+
+Sulfur hexafluoride, \chem{SF6}, is octahedral, and a Lewis structure of it puts twelve electrons around the sulfur atom. The older textbook explanation gives sulfur six sp$^3$d$^2$ hybrids, which needs two of its empty 3d orbitals. The molecular orbital explanation needs no d orbitals: the sulfur 3s and 3p orbitals combine with suitable combinations of the six fluorine orbitals, four bonding orbitals hold the six S--F bonds together, and the remaining electron pairs stay on the fluorine atoms. This chapter makes the calculation and reads its MO diagram in ECCE, which draws exactly this construction next to the orbitals of the calculation, and then asks what the d functions of the basis set do. The same steps give the MO diagram of any molecule with a central atom.
+
+\section*{This requires}
+Nothing beyond ECCE: both calculations are made with ECCE-QM, the program built into ECCE, on the computer ECCE runs on.
 
 \section{Background}
+In an octahedron the six fluorine atoms are equivalent, and so are their orbitals. Each fluorine has one 2p orbital that points at the sulfur atom. The six of them can be added and subtracted in six independent ways, and the octahedral symmetry sorts these combinations into three sets: one totally symmetric combination ($a_{1g}$), a set of three ($t_{1u}$) and a set of two ($e_g$). These are the \emph{ligand combinations}, or fragment orbitals. A sulfur orbital can combine only with a ligand combination of the same symmetry. The 3s orbital has the symmetry $a_{1g}$ and the three 3p orbitals have $t_{1u}$, so they form bonding and antibonding orbitals with the $a_{1g}$ and $t_{1u}$ combinations. The two $e_g$ combinations have no partner among the sulfur s and p orbitals; only the sulfur d orbitals $d_{z^2}$ and $d_{x^2-y^2}$ have that symmetry.
 
-\section{What ECCE shows}
+Without d orbitals the bonding therefore rests on four orbitals, $a_{1g}$ and $t_{1u}$, with eight electrons shared over six bonds, and the $e_g$ pair stays on the fluorine atoms as a non-bonding set. Each S--F bond is then weaker than an ordinary single bond, and the fluorine atoms carry negative charge. Whether the sulfur d orbitals take part is a question the calculation can answer: the composition of each orbital states how much of it lies in the d functions of the sulfur atom.
+\index{Ligand combinations}\index{Fragment orbitals}
+
+\section{The calculations}
+The first calculation is a geometry optimisation with the B3LYP functional \cite{becke1993} and the def2-SVP basis set \cite{weigend2005}. def2-SVP has one set of d functions on sulfur. They are \emph{polarisation functions}: they allow the electron density of an atom to shift and bend in the molecule, and a basis set of this size contains them whether or not the atom is thought to use d orbitals. The second calculation repeats the optimisation with the 6-31G basis set, which has no d functions on sulfur, so that the effect of the d functions can be seen.
 
 \section{Procedure}
+\begin{enumerate}
+	\item In the Organizer's tree, right-click the project in which you keep your calculations and choose \menu{New... > ECCE-QM Calculation...}. In the window \menu{New Calculation Name}, replace \texttt{Calculation} by \texttt{SF6} and click \menu{OK}. The calculation appears in the project's table in the state \emph{Created}.
+	\item Click the calculation once in the tree and click \menu{Editor} on the right-hand side of the Organizer. The Calculation Editor opens as a tab \menu{SF6 -- ECCE-QM Editor}.
+	\item In the box \menu{Chemical System}, click \menu{Builder}. The Builder opens as another tab. Choose \menu{Tools > Add from SMILES...}, type \texttt{FS(F)(F)(F)(F)F} and click \menu{OK}. The Builder draws an octahedral molecule, and the line at the bottom of the 3-D view reads \menu{7 atoms, OH}. Choose \menu{File > Save} and click the tab \menu{SF6 -- ECCE-QM Editor}. The box \menu{Chemical System} now shows \menu{Formula: F6S}, \menu{Atoms: 7}, \menu{Electrons: 70} and \menu{Symmetry: Oh}.
+	\item In the box \menu{Basis Set}, click \menu{Quick Basis Menu} and choose \menu{def2-SVP}. \menu{Name:} then shows def2-SVP and \menu{Functions:} 102.
+	\item In the box \menu{ECCE-QM Settings}, leave \menu{Theory:} at \menu{DFT} (the line under it reads \menu{DFT Functional B3LYP}) and set \menu{Runtype:} to \menu{Geometry}.
+	\item Click \menu{Save}, then \menu{Launch...}. The right-hand side of the editor shows the \menu{Launch} panel with \menu{Machine: localhost}. Click \menu{Launch} at the bottom of the panel. The calculation turns \emph{running} and then \emph{completed} in the Organizer; on a desktop computer with six cores this took 27~seconds.
+	\item Click the finished calculation once in the Organizer's tree and choose \menu{Tools > Viewer...}. In the Viewer's \menu{Properties} list, click \menu{MO Diagram}. The diagram opens in its own window (figure~\ref{fig:mo-sf6-diagram}). ECCE chooses the sulfur atom as the centre by itself; the box \menu{Atom:} at the bottom of the window shows \menu{(automatic)}.
+	\item Click a level in the diagram to read a description of it under the diagram. To see an orbital in three dimensions, choose \menu{Properties > MOs} in the Viewer and click the orbital's row. The surface starts at the value that encloses 90\,\% of the orbital (\menu{Start at: 90 \% of the orbital}).
+	\item For the comparison, right-click the finished calculation in the Organizer and choose \menu{Duplicate with Final Geometry}. Open the copy in the Editor as in step~2, choose \menu{6-31G} in \menu{Quick Basis Menu}, and repeat steps~6 and~7.
+\end{enumerate}
+\XXX[steps 1, 8 and 9 to be confirmed in the walk on the merged build; status-line warning of Add from SMILES is ticket \#1583, fix pending]
+\index{MO diagram!opening}\index{Add from SMILES}
 
-\section{Results}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{sf6/modiagram-window.ecce-9.8.0-dev.png}
+	\caption{The MO diagram of \chem{SF6} (B3LYP/def2-SVP) as ECCE draws it. From left to right: the valence orbitals of sulfur, the molecular orbitals of the model, the combinations of the six fluorine orbitals, and the orbitals of the calculation matched to the model, each with its energy in eV and its overlap with the model orbital. Dashed lines join each model orbital to the orbitals it is made from.}
+	\label{fig:mo-sf6-diagram}
+\end{figure}
+\XXX[figure to be retaken after \#1582 (label of the merged $e_g$+$t_{1u}$ ligand level)]
+
+\section{Reading the diagram}
+The diagram has four columns (figure~\ref{fig:mo-sf6-diagram}). On the left are the valence orbitals of the centre atom, sulfur 3s and 3p. Right of the middle are the combinations of the fluorine orbitals, sorted by symmetry, each with a small sketch of its signs. Between them are the molecular orbitals of a model, made from these two sets by extended Hückel theory. This simple method needs no calculation of its own and builds the orbitals from s and p orbitals only. A dashed line joins each model orbital to the orbitals it is made from, and a heavy line marks a large share. Each model orbital carries a construction label: $\sigma$(S 3s) for a bonding orbital made with the sulfur 3s orbital, $\sigma^*$ for its antibonding partner, and nb (F 2p) for an orbital that stays on the fluorine atoms.
+
+The column on the far right is the calculation. ECCE matches each orbital of the calculation to a model orbital and writes their overlap, a number between 0 and 1; an overlap close to 1 means that the model describes the computed orbital well. The energies in this column are those of the calculation, in eV, and the scale on the right belongs to them; the scale on the left belongs to the model.
+
+\section{The bonding in \texorpdfstring{\chem{SF6}}{SF6}}
+Table~\ref{tab:mo-sf6} lists the valence orbitals of the calculation with their composition; the levels matched in the diagram are among them.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Valence orbitals of \chem{SF6} (B3LYP/def2-SVP): energy, number of orbitals in the set, and the shares of the sulfur s, p and d functions and of the fluorine atoms (Mulliken). Occupied orbitals above the line, the two lowest empty sets below.}
+	\label{tab:mo-sf6}
+	\begin{tabular}{llrrrrrr}
+		\toprule
+		Set & Character & $E$ (eV) & $n$ & S s & S p & S d & F \\
+		\midrule
+		$4a_{1g}$ & F 2s, with S 3s & $-37.83$ & 1 & 26\,\% & & & 74\,\% \\
+		$3t_{1u}$ & F 2s, with S 3p & $-34.42$ & 3 & & 8\,\% & & 92\,\% \\
+		$e_g$ & F 2s & $-33.00$ & 2 & & & 5\,\% & 95\,\% \\
+		$5a_{1g}$ & $\sigma$, S 3s & $-22.18$ & 1 & 34\,\% & & & 66\,\% \\
+		$4t_{1u}$ & $\sigma$, S 3p & $-18.11$ & 3 & & 23\,\% & & 77\,\% \\
+		$t_{2g}$ & F 2p lone pairs & $-15.19$ & 3 & & & 6\,\% & 94\,\% \\
+		$3e_g$ & F 2p, non-bonding & $-14.34$ & 2 & & & 10\,\% & 90\,\% \\
+		$5t_{1u}$ & F 2p lone pairs & $-12.92$ & 3 & & 5\,\% & & 95\,\% \\
+		$t_{2u}$, $t_{1g}$ & F 2p lone pairs & $-12.83$, $-11.81$ & 3+3 & & & & 100\,\% \\
+		\midrule
+		$6a_{1g}^*$ & $\sigma^*$, S 3s & $-2.27$ & 1 & 45\,\% & & & 55\,\% \\
+		$6t_{1u}^*$ & $\sigma^*$, S 3p & $+2.81$ & 3 & & 76\,\% & & 24\,\% \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\XXX[overlaps of the matched levels as a column; symmetry labels of the unmatched sets ($e_g$ of F 2s, $t_{2g}$, $t_{2u}$, $t_{1g}$) to be read from the MOs panel; $4a_{1g}$/$3t_{1u}$ naming as in the diagram]
+
+The orbitals that hold the molecule together are $5a_{1g}$ and $4t_{1u}$, four orbitals with eight electrons. Both lie mostly on the fluorine atoms, with a third of $5a_{1g}$ and a quarter of $4t_{1u}$ in the sulfur s and p functions, as befits a bond between an electropositive and a strongly electronegative atom. Their antibonding partners $6a_{1g}^*$ and $6t_{1u}^*$ are the lowest empty orbitals and lie mostly on sulfur. The model describes all of them well: the overlaps of the matched levels lie between 0.85 and 0.97.
+
+The $3e_g$ pair is the set for which the d orbitals were invoked. In the model it is a non-bonding fluorine set, as the symmetry argument predicts. In the calculation 90\,\% of it is on the fluorine atoms and 10\,\% in the sulfur d functions, and its overlap with the non-bonding model orbital is 0.97. The fluorine lone pairs of $t_{2g}$ symmetry have 6\,\% d. Summed over all occupied orbitals, the sulfur d functions hold 0.9 of the 70 electrons. The Mulliken charges are $+1.71$ on sulfur and $-0.28$ on each fluorine, and the optimised S--F distance is 1.593~\AA.
+
+\section{What the d functions do}
+\XXX[6-31G comparison: S--F distance, bond order (Properties > Bond Orders), the $3e_g$ composition and overlaps; from the second calculation]
+
+\section{Conclusions}
+\begin{itemize}
+	\item The MO diagram of \chem{SF6} is the one the symmetry argument predicts: sulfur 3s and 3p combine with the $a_{1g}$ and $t_{1u}$ fluorine combinations into four bonding orbitals, and the $e_g$ combination stays on the fluorine atoms.
+	\item A model built from s and p orbitals alone matches the computed orbitals with overlaps of 0.85 to 0.97, so the bonding is described without sulfur d orbitals.
+	\item The d functions of the basis set take up 0.9 electrons, mostly in the $e_g$ and $t_{2g}$ fluorine sets (10\,\% and 6\,\% of each orbital). This is polarisation of the sulfur atom, not a pair of d orbitals used for bonding.
+	\item The molecule is strongly polar: $+1.71$ on sulfur and $-0.28$ on each fluorine.
+	\item The diagram does not give bond energies, and the Mulliken shares depend on the basis set; they divide the orbitals among the atoms by a convention and are not measured quantities.
+\end{itemize}
+\XXX[conclusion on the 6-31G comparison]
