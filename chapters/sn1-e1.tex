@@ -1,0 +1,134 @@
+\chapter{Carbocations: S\textsubscript{N}1 and E1}
+\label{ch:sn1-e1}
+\index{Carbocations}
+\index{SN1@S\textsubscript{N}1}
+\index{E1}
+\index{Hydride shift}
+\index{Zaitsev's rule}
+\index{Hyperconjugation}
+\index{Energy Calculator}
+\eccexample{Examples > Organic Chemistry > SN1 and E1}
+\runson{any laptop: the calculations are stored with ECCE}{a few minutes to open and compare them}
+\checkedwith{9.8.0-dev}{39799b209}
+\helppage{energy-calculator}
+
+The unimolecular reactions S\textsubscript{N}1 and E1 share their first step: the leaving group departs on its own and leaves a carbocation. What happens next, and how fast, is decided by that cation. A nucleophile can add to it (S\textsubscript{N}1), it can lose a proton from a neighbouring carbon to give an alkene (E1), or it can rearrange first. This chapter uses the calculations that ship with ECCE to answer three questions the textbook rules are built on: why tertiary cations form much more easily than primary ones, why carbocations rearrange so readily, and why E1 gives mostly the more substituted alkene (Zaitsev's rule).
+
+\section*{This requires}
+\index{Requirements!nothing beyond ECCE}
+Nothing beyond ECCE: the calculations are in the example set \menu{Organic Chemistry > SN1 and E1}, so nothing has to be run.
+
+\section{Background}
+A carbocation has a carbon atom with only three neighbours and an empty p orbital. Alkyl groups stabilise it: the C--H and C--C bonds next to the cationic carbon can donate electron density into the empty orbital (hyperconjugation), and the more alkyl groups the carbon carries, the more such bonds there are. The usual order of stability is therefore tertiary > secondary > primary > methyl.
+
+Stability is measured here by the energy of moving a hydride ion, \ce{H-}, from a hydrocarbon to the methyl cation:
+\begin{equation*}
+	\ce{R+ + CH4 -> RH + CH3+}.
+\end{equation*}
+The larger the reaction enthalpy, the more stable \ce{R+} is compared with \ce{CH3+}. Writing the reaction this way keeps the same number and kind of bonds on both sides, so most of the error of the method cancels.
+
+Once formed, a carbocation can move a hydrogen atom with its bonding pair from the neighbouring carbon to the cationic one, a 1,2-hydride shift. The example set holds the shift in the 2,3-dimethyl-2-butyl cation, \ce{(CH3)2C+-CH(CH3)2}, where the shift turns the cation into an identical one: the reaction path is symmetric, and the barrier is read directly from it.
+
+In E1, a proton leaves from a carbon next to the cationic centre. When there is more than one such carbon, more than one alkene can form; the 2-butyl cation, for example, can give 1-butene or (\textit{E})- or (\textit{Z})-2-butene. Zaitsev's rule says that the more substituted alkene dominates. The stabilities of the four \ce{C4H8} alkenes show why.
+
+\section{The calculations}
+All calculations use ECCE-QM with the B3LYP functional \cite{becke1993}, D3(BJ) dispersion and the def2-SVP basis set \cite{weigend2005}, in the gas phase. The example set holds:
+\begin{description}
+	\item[\texttt{methyl\_cation}, \texttt{ethyl\_cation}, \texttt{isopropyl\_cation}, \texttt{tert\_butyl\_cation}] the four cations, optimised, with frequencies;
+	\item[\texttt{methane\_opt}, \texttt{ethane\_opt}, \texttt{propane\_opt}, \texttt{isobutane\_opt}] the corresponding alkanes;
+	\item[\texttt{hydride\_shift\_ts}, \texttt{hydride\_shift\_irc}] the transition state of the hydride shift, with frequencies, and the IRC from it in both directions;
+	\item[\texttt{butene\_1}, \texttt{butene\_2\_E}, \texttt{butene\_2\_Z}, \texttt{methylpropene}] the four \ce{C4H8} alkenes.
+\end{description}
+
+\section{Procedure}
+\index{Energy Calculator}\index{Vibrational Frequencies panel}\index{IRC Path panel}
+\begin{enumerate}
+	\item In the Organizer, choose \menu{File > Open Example Calculations}. In the window that opens, set \menu{Example set:} to \menu{Organic Chemistry} and click \menu{OK}. In the tree on the left, open \menu{Examples > Organic\_Chemistry > SN1\_and\_E1}.
+	\item Click \texttt{tert\_butyl\_cation} once and choose \menu{Tools > Energy Calculator...}. In the box \menu{Side A}, choose \texttt{tert\_butyl\_cation} in the first row; click \menu{Add calculation} and choose \texttt{methane\_opt} in the new row. In the box \menu{Side B}, choose \texttt{isobutane\_opt}, click \menu{Add calculation} and choose \texttt{methyl\_cation} (figure~\ref{fig:sn1-calculator}). In the box \menu{Energies}, the row \menu{H (298 K)} gives the reaction enthalpy in the column \menu{B - A}: 351.7~kJ/mol.
+	\item Change the calculations to \texttt{isopropyl\_cation} and \texttt{propane\_opt}, and then to \texttt{ethyl\_cation} and \texttt{ethane\_opt}, keeping \texttt{methane\_opt} and \texttt{methyl\_cation}. Note \menu{H (298 K)} each time.
+	\item For the alkenes, remove the second row on each side with its \menu{$\times$} button, choose \texttt{methylpropene} on side A and, in turn, \texttt{butene\_2\_E}, \texttt{butene\_2\_Z} and \texttt{butene\_1} on side B. \menu{B - A} is then each alkene's enthalpy relative to methylpropene. Click \menu{Close}.
+	\item Click \texttt{hydride\_shift\_ts} and choose \menu{Tools > Viewer...}. Click \menu{Properties} above the list on the right and, under \menu{Vibrational spectra}, click \menu{Vibrational Frequencies}. The box under the spectrum describes the selected mode: mode~7 is the only imaginary one (figure~\ref{fig:sn1-ts}).
+	\item Click \texttt{hydride\_shift\_irc} and choose \menu{Tools > Viewer...}. Under \menu{Properties}, click \menu{IRC Path}: the panel plots the energy along the path (figure~\ref{fig:sn1-irc}), and its playback buttons play the structures along it.
+\end{enumerate}
+\XXX[to confirm in a walk: steps 2 to 4 were made through the Energy Calculator's script command (the rows chosen without clicks), and the \menu{$\times$} button of step 4]
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{sn1-e1/energy-calculator-tbu.ecce-9.8.0-dev.png}
+	\caption{The Energy Calculator for \ce{(CH3)3C+ + CH4 -> (CH3)3CH + CH3+}. Side A holds the reactants, side B the products; the column \menu{B - A} gives the reaction energy in kJ/mol, kcal/mol and eV, for the electronic energy (E), with zero-point energy, and as enthalpy and Gibbs energy at 298~K.}
+	\label{fig:sn1-calculator}
+\end{figure}
+
+\section{Results}
+\subsection*{Carbocation stability}
+Table~\ref{tab:sn1-cations} lists the hydride-transfer enthalpies. Each methyl group added to the cationic carbon stabilises the cation, by 187~kJ/mol for the first, 95~kJ/mol for the second and 70~kJ/mol for the third. The effect is large: the tert-butyl cation is 352~kJ/mol more stable than the methyl cation. This is why S\textsubscript{N}1 and E1 happen at tertiary and secondary carbon atoms, while a methyl or primary substrate reacts by S\textsubscript{N}2 or E2 (chapter~\ref{ch:mechanisms}) instead.
+
+The structures show the empty p orbital at work. In the isopropyl and tert-butyl cations the cationic carbon is planar: the three angles around it add up to 360.0°, as for an sp\textsuperscript{2} centre, and its C--C bonds, 1.44 and 1.46~Å, are shorter than the 1.53~Å of an alkane, because the neighbouring C--H bonds donate into the empty orbital. The ethyl cation is different. Its optimised structure is bridged: one hydrogen atom sits between the two carbon atoms, 1.33~Å from each, and the C--C distance is 1.38~Å. A primary cation is so poorly stabilised that, isolated, it prefers to share a hydrogen atom between both carbons; a primary carbocation is hardly a real intermediate at all.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Enthalpy of \ce{R+ + CH4 -> RH + CH3+} at 298~K from the Energy Calculator, B3LYP-D3(BJ)/def2-SVP. A larger value means a more stable cation.}
+	\label{tab:sn1-cations}
+	\begin{tabular}{llr}
+		\toprule
+		Cation & & $\Delta H$ / kJ\,mol$^{-1}$ \\
+		\midrule
+		methyl & \ce{CH3+} & 0 \\
+		ethyl (primary, bridged) & \ce{C2H5+} & 186.6 \\
+		isopropyl (secondary) & \ce{(CH3)2CH+} & 282.0 \\
+		tert-butyl (tertiary) & \ce{(CH3)3C+} & 351.7 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection*{The hydride shift}
+The transition state has one imaginary frequency, 554.3\,i~cm$^{-1}$; the Viewer describes the mode as an H--C--C bend (48\,\%) mixed with a C--C torsion (24\,\%), the hydrogen atom moving from one carbon to the other (figure~\ref{fig:sn1-ts}). In the transition state the migrating hydrogen sits symmetrically between the two carbon atoms, much as the bridging hydrogen in the ethyl cation.
+
+The IRC (figure~\ref{fig:sn1-irc}) is symmetric: both ends are the same cation, and the barrier is 19.9~kJ/mol in electronic energy. With the Eyring equation a barrier this small is crossed about $10^9$ times per second at room temperature, so a hydride shift that turns a secondary cation into a tertiary one is faster than almost any other step available to the cation. This is why rearranged products are so common in S\textsubscript{N}1 and E1 reactions.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.85\linewidth]{sn1-e1/ts-vibrations.ecce-9.8.0-dev.png}
+	\caption{The transition state of the hydride shift in the 2,3-dimethyl-2-butyl cation, with the panel \menu{Vibrational Frequencies}. The yellow arrow shows the motion of the migrating hydrogen atom in the imaginary mode, 554.3\,i~cm$^{-1}$, described under the spectrum.}
+	\label{fig:sn1-ts}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{sn1-e1/irc-hydride-shift.ecce-9.8.0-dev.png}
+	\caption{The energy along the IRC of the hydride shift, relative to the ends. The path is symmetric because the shift turns the cation into an identical one; the barrier is 19.9~kJ/mol.}
+	\label{fig:sn1-irc}
+\end{figure}
+
+\subsection*{The alkenes of E1}
+Table~\ref{tab:sn1-alkenes} lists the four \ce{C4H8} alkenes relative to the most stable one, methylpropene. The order follows the number of alkyl groups on the double bond: the two disubstituted 2-butenes lie 3 and 7~kJ/mol above methylpropene, the monosubstituted 1-butene 18~kJ/mol above it. Of the two 2-butenes, the \textit{E} isomer is 4~kJ/mol more stable than the \textit{Z} isomer, in which the two methyl groups are on the same side and crowd each other. The measured enthalpies of formation give the same order, with 1-butene about 17~kJ/mol above methylpropene.
+
+These differences carry over to the transition states of the proton loss, since the double bond is already partly formed there. When the 2-butyl cation loses a proton, the path to 2-butene is therefore lower than the one to 1-butene, and (\textit{E})-2-butene is the main product: Zaitsev's rule.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Enthalpy and Gibbs energy of the \ce{C4H8} alkenes at 298~K relative to methylpropene, from the Energy Calculator, B3LYP-D3(BJ)/def2-SVP.}
+	\label{tab:sn1-alkenes}
+	\begin{tabular}{llrr}
+		\toprule
+		Alkene & substitution & $\Delta H$ / kJ\,mol$^{-1}$ & $\Delta G$ / kJ\,mol$^{-1}$ \\
+		\midrule
+		methylpropene & 1,1-disubstituted & 0 & 0 \\
+		(\textit{E})-2-butene & 1,2-disubstituted & 2.9 & 2.2 \\
+		(\textit{Z})-2-butene & 1,2-disubstituted & 7.2 & 5.5 \\
+		1-butene & monosubstituted & 17.6 & 15.4 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Limits}
+All calculations are for isolated ions in the gas phase. In solution, where S\textsubscript{N}1 and E1 actually take place, the solvent stabilises small cations most, so the differences between methyl, primary, secondary and tertiary cations become smaller, but their order stays the same. The ethyl cation's bridged structure is a gas-phase result as well. The barrier of the hydride shift is an electronic energy from the ends of the IRC, which are close to, but not exactly, the optimised cation. The alkene energies say which product is more stable; the product ratio of a real E1 reaction also depends on the barriers of the proton loss, which are not in the example set.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Each methyl group on the cationic carbon stabilises a carbocation strongly: tertiary 352, secondary 282 and primary 187~kJ/mol more than methyl, by hydride transfer.
+	\item Secondary and tertiary cations are planar at the cationic carbon; the primary ethyl cation is bridged by a hydrogen atom.
+	\item A 1,2-hydride shift has a barrier of only 20~kJ/mol, which is why S\textsubscript{N}1 and E1 products are often rearranged.
+	\item The more substituted alkene is the more stable one, (\textit{E})-2-butene by 15~kJ/mol over 1-butene: Zaitsev's rule.
+	\item In ECCE reaction energies are built in \menu{Tools > Energy Calculator...} from stored calculations, and transition states are checked in the panels \menu{Vibrational Frequencies} and \menu{IRC Path}.
+\end{itemize}

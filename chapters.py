@@ -86,6 +86,8 @@ PLAN = [
   "localised-orbitals", "Localised orbitals|Hybridisation|Bond order|s character|Pipek-Mezey localisation"),
  ("mechanisms", "Reaction mechanisms: substitution against elimination", "Organic Chemistry > Substitution vs elimination",
   "ecce-qm energy-calculator", "Reaction mechanisms|SN2|E2|Transition state|IRC|Energy Calculator|Imaginary frequency"),
+ ("sn1-e1", "Carbocations: SN1 and E1", "Organic Chemistry > SN1 and E1",
+  "energy-calculator", "Carbocations|SN1|E1|Hydride shift|Zaitsev's rule|Hyperconjugation|Energy Calculator"),
  ("crest", "Conformer searches with CREST: from one structure to a refined ensemble", "Workflows > Aminopyridine protonation",
   "crest", "CREST|Conformer search|Boltzmann weights|Coupled codes"),
  ("xtb", "Fast calculations with xTB", "Getting Started",
