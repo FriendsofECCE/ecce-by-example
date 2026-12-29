@@ -1,3 +1,92 @@
 \chapter{Colour from conjugation}
 \label{ch:t-conjugation-colour}
-\XXX[to be written: longer conjugated chains absorb at longer wavelengths: the polyenes]
+\index{Conjugation}
+\index{Polyenes}
+\index{UV/Vis spectrum}
+\index{TD-DFT}
+\index{HOMO--LUMO gap}
+\runson{any laptop}{under a minute for each of the eight calculations}
+\checkedwith{9.8.0-dev}{1b9967c1e}
+\helppage{ecce-qm}
+
+Carrots are orange and tomatoes are red because of long chains of alternating single and double bonds: $\beta$-carotene has eleven conjugated double bonds, lycopene eleven as well. Ethene, with one double bond, absorbs only far in the ultraviolet. This chapter follows the absorption from ethene to octatetraene, one double bond at a time, and shows why it moves to longer wavelengths: the gap between the highest occupied and the lowest empty $\pi$ orbital shrinks as the chain grows.
+
+\section*{This requires}
+Nothing beyond ECCE: all calculations are made with ECCE-QM, the program built into ECCE, on the computer ECCE runs on.
+
+\section{Background}
+In a chain of $n$ conjugated double bonds, the $2n$ carbon 2p orbitals form $2n$ $\pi$ orbitals, and the $2n$ $\pi$ electrons fill the lower half. The longer the chain, the more closely the orbitals are spaced, so the HOMO rises, the LUMO falls, and the gap between them shrinks. The strong absorption of a polyene is the excitation of one electron from the HOMO to the LUMO; its energy follows the gap, and its wavelength $\lambda = hc/E$ grows with the chain. The absorption also becomes stronger, because the transition moves charge along a longer chain.
+
+\section{The calculations}
+Four polyenes, all planar and all-trans: ethene (\chem{C2H4}), 1,3-butadiene (\chem{C4H6}), 1,3,5-hexatriene (\chem{C6H8}) and 1,3,5,7-octatetraene (\chem{C8H10}). For each, a geometry optimisation is followed by an energy calculation at the optimised geometry with the lowest six singlet excited states by time-dependent DFT (TD-DFT). Both use the B3LYP functional \cite{becke1993} and the def2-SVP basis set \cite{weigend2005}.
+
+\section{Procedure}
+\begin{enumerate}
+	\item In the Organizer's tree, right-click the project in which you keep your calculations and choose \menu{New... > ECCE-QM Calculation...}. In the window \menu{New Calculation Name}, replace \texttt{Calculation} by \texttt{octatetraene} and click \menu{OK}.
+	\item Click the calculation once in the tree and click \menu{Editor} on the right-hand side of the Organizer.
+	\item In the box \menu{Chemical System}, click \menu{Builder}. In the Builder, choose \menu{Tools > Add from SMILES...}, type \texttt{C=C/C=C/C=C/C=C} and click \menu{OK}, then click \menu{Clean}. Choose \menu{File > Save} and click the Editor's tab. The box \menu{Chemical System} shows \menu{Formula: C8H10} and \menu{Symmetry: C2h}, the symmetry of the planar all-trans chain.
+	\item Choose \menu{def2-SVP} in \menu{Quick Basis Menu}, leave \menu{Theory:} at \menu{DFT} with B3LYP, and set \menu{Runtype:} to \menu{Geometry}. Click \menu{Save}, then \menu{Launch...} and \menu{Launch} (click \menu{Launch anyway} if the button changes). On a desktop computer with twelve cores this took 80~seconds.
+	\item When the calculation is \emph{completed}, select it in the Organizer and choose \menu{Edit > Duplicate with Final Geometry}. Open the copy in the Editor and set \menu{Runtype:} to \menu{Energy}.
+	\item Click \menu{Theory Details...}. In the box \menu{Excited States}, tick \menu{Calculate excited states}, set \menu{Number of states:} to 6, leave \menu{Spin:} at \menu{Singlets}, and set \menu{Method:} to \menu{Full (TD-DFT, TD-HF)} (figure~\ref{fig:conj-theory}). Save and launch as in step~4; this took 26~seconds.
+	\item Open the finished energy calculation with \menu{Tools > Viewer...}. In the \menu{Properties} list, click \menu{UV/Vis Spectrum} under \menu{Electronic spectra} (figure~\ref{fig:conj-uvvis}). The table lists each state with its energy, wavelength and oscillator strength $f$.
+	\item To see the HOMO and LUMO, click \menu{MOs} under \menu{Orbitals} and click their rows (figure~\ref{fig:conj-mos}).
+	\item Repeat steps 1 to 7 for ethene (\texttt{C=C}), butadiene (\texttt{C=C/C=C}) and hexatriene (\texttt{C=C/C=C/C=C}).
+\end{enumerate}
+\XXX[to confirm in a walk: the SMILES with / in steps 3 and 9 (the walk used them through a script); the four spectra in one plot with \menu{Compare:}]
+\index{Duplicate with Final Geometry}\index{Excited states}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\linewidth]{conjugation/theory-excited.ecce-9.8.0-dev.png}
+	\caption{The Calculation Editor for the excited-state calculation of octatetraene, with \menu{Calculate excited states} ticked in the Theory Details. \menu{Number of states:} and \menu{Method:} lie to the right of \menu{Spin:} and may need the horizontal scroll bar of the pane.}
+	\label{fig:conj-theory}
+\end{figure}
+
+\section{Results}
+Table~\ref{tab:conj} lists the orbital energies and the strong ($f > 0.3$) absorption of each polyene. In every molecule the strong absorption is the lowest excited state, S$_1$, and the other five states are weak or dark. From ethene to octatetraene the HOMO rises by 1.9~eV and the LUMO falls by 2.0~eV, the gap halves from 7.65 to 3.75~eV, and the absorption moves from 152 to 304~nm, about 50~nm for each double bond added. The oscillator strength grows from 0.37 to 1.47.
+
+The orbitals explain why (figure~\ref{fig:conj-mos}). The HOMO of octatetraene has a node across each single bond of the formula: it is bonding within each double bond and antibonding across each single bond. The LUMO has the opposite pattern, bonding across the single bonds. Exciting an electron from one to the other is spread over the whole chain, and each added double bond adds one more bonding and one more antibonding interaction, which brings the two orbitals closer.
+
+None of these molecules is coloured: all four absorb in the ultraviolet. Extending the trend, a chain of about eight to eleven double bonds reaches the visible, which is what $\beta$-carotene, absorbing near 450~nm, shows. Measured absorption maxima are about 165~nm for ethene and 217~nm for butadiene; the calculation places them within about 15~nm, and the agreement holds for hexatriene and octatetraene as well.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Polyenes, B3LYP/def2-SVP at the optimised geometry: orbital energies, the HOMO--LUMO gap, and the strong absorption (state S$_1$) from TD-DFT.}
+	\label{tab:conj}
+	\begin{tabular}{lrrrrrr}
+		\toprule
+		Molecule & $n$ & HOMO / eV & LUMO / eV & gap / eV & S$_1$ / eV ($\lambda$ / nm) & $f$ \\
+		\midrule
+		ethene & 1 & $-7.42$ & $0.24$ & 7.65 & 8.15 (152) & 0.37 \\
+		butadiene & 2 & $-6.39$ & $-0.85$ & 5.55 & 5.94 (209) & 0.67 \\
+		hexatriene & 3 & $-5.86$ & $-1.42$ & 4.43 & 4.80 (259) & 1.06 \\
+		octatetraene & 4 & $-5.53$ & $-1.78$ & 3.75 & 4.08 (304) & 1.47 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\linewidth]{conjugation/uvvis-octatetraene.ecce-9.8.0-dev.png}
+	\caption{The panel \menu{UV/Vis Spectrum} for octatetraene: one strong absorption at 304~nm (S$_1$, $f = 1.47$), drawn as a stick and as a band of width 0.3~eV; the other five states have $f \le 0.0002$.}
+	\label{fig:conj-uvvis}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[height=6cm]{conjugation/octatetraene-homo.ecce-9.8.0-dev.png}\hspace{2em}
+	\includegraphics[height=6cm]{conjugation/octatetraene-lumo.ecce-9.8.0-dev.png}
+	\caption{The HOMO (left) and LUMO (right) of octatetraene, surfaces enclosing 90\,\% of each orbital. The HOMO is bonding within the four double bonds and antibonding across the single bonds; the LUMO is the reverse.}
+	\label{fig:conj-mos}
+\end{figure}
+
+\section{Limits}
+TD-DFT with B3LYP describes the strong absorption of short polyenes well, but for long chains it places it too low in energy, and it misses a dark state of double-excitation character that lies near S$_1$ in the longer polyenes. The calculations are for single molecules in the gas phase; a solvent shifts the bands by a few nanometres. The band width in the plot (0.3~eV) is a choice for display, not a result.
+
+\section{Conclusions}
+\begin{itemize}
+	\item Each added double bond raises the HOMO and lowers the LUMO; the gap falls from 7.65~eV in ethene to 3.75~eV in octatetraene.
+	\item The strong absorption follows the gap, from 152~nm to 304~nm, about 50~nm per double bond, and it becomes stronger, from $f = 0.37$ to 1.47.
+	\item Four double bonds are not enough for colour; the trend reaches the visible at about eight to eleven, as in the carotenoids.
+	\item In ECCE excited states are switched on in \menu{Excited States} of the Theory Details and read in the panel \menu{UV/Vis Spectrum}.
+\end{itemize}
